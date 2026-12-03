@@ -34,7 +34,7 @@ export default function TextSeo() {
     },
     {
       name: "Piotr L.",
-      text: "Problem z karaluchami rozwiązany w 100%. Polecam firmę. Szybko, konkretnie i bez zbędnych kosztów.",
+      text: "Problem z pluskwami  rozwiązany w 100%. Polecam firmę. Szybko, konkretnie i bez zbędnych kosztów.",
     },
     {
       name: "Monika S.",
