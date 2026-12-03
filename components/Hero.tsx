@@ -75,8 +75,8 @@ export default function Hero() {
 
 
           {/* ZDJĘCIE – MOBILE I DESKTOP */}
-          <div className="relative w-full lg:col-start-2 lg:row-span-2 lg:row-start-1">
-
+{/* ZDJĘCIE – MOBILE I DESKTOP */}
+<div className="relative mx-auto w-[95%] lg:w-full lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <div className="relative z-10 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg lg:rounded-[32px] lg:shadow-2xl">
 
               <img
