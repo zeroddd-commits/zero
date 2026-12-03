@@ -9,7 +9,6 @@ import FAQ from "@/components/FAQ";
 import Miasta from "@/components/Miasta";
 import Zaufali2 from "@/components/Zaufali2";
 import MethodsSection from "@/components/MethodsSection";
-import PreparationSection from "@/components/PreparationSection";
 import WhyUsSection from "@/components/WhyUsSection";
 import SafetySection from "@/components/SafetySection";
 import ImageScroller from "@/components/ImageScroller";
@@ -26,7 +25,6 @@ export default function Home() {
       <WhyUsSection />
       <MethodsSection />
       <SafetySection />
-      <PreparationSection />
       <Miasta />
       <Metody />
       <ImageScroller />

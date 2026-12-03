@@ -1,65 +1,90 @@
+import { Check, Phone } from "lucide-react";
+
 export default function PricingPreview() {
   const prices = [
     {
-      title: "Usuwanie pluskiew",
-      price: "od 300 zł",
-      desc: "Mieszkania, domy, hotele",
+      title: "Oprysk szczegółowy",
+      price: "Od 400 zł / zabieg",
+      desc: "Precyzyjne zwalczanie pluskiew",
+      featured: false,
       features: [
-        "Inspekcja miejsca",
-        "Dobór metody zwalczania",
-        "Oprysk kontaktowy",
-        "Możliwość powtórki",
+        "Inspekcja miejsc bytowania pluskiew",
+        "Indywidualny dobór preparatu",
+        "Precyzyjny oprysk kontaktowy",
+        "Zalecenia po wykonaniu zabiegu",
       ],
     },
     {
-      title: "Prusaki i karaluchy",
-      price: "od 180–250 zł",
-      desc: "Kuchnie, łazienki, lokale",
+      title: "Zamgławianie ULV",
+      price: "Od 400 zł / zabieg",
+      desc: "Chemiczna metoda odpluskwiania",
+      featured: false,
       features: [
-        "Identyfikacja źródła",
-        "Żelowanie i oprysk",
-        "Zabezpieczenie newralgicznych miejsc",
+        "Profesjonalne zamgławianie ULV",
+        "Rozprowadzenie preparatu",
+        "Dobór metody do warunków lokalowych",
+        "Zalecenia po wykonaniu zabiegu",
       ],
     },
     {
-      title: "Dezynsekcja",
-      price: "od 200 zł",
-      desc: "Owady biegające i latające",
+      title: "Parowanie",
+      price: "Od 400 zł / zabieg",
+      desc: "Termiczne zwalczanie pluskiew",
+      featured: false,
       features: [
-        "Zwalczanie mrówek i much",
-        "Oprysk powierzchniowy",
-        "Działanie prewencyjne",
+        "Działanie wysoką temperaturą",
+        "Zwalczanie pluskiew i ich jaj",
+        "Parowanie materaców i mebli",
+        "Precyzyjna praca w kryjówkach",
       ],
     },
     {
-      title: "Oprysk ULV",
-      price: "od 200–300 zł",
-      desc: "Silne infestacje i dezynfekcja",
+      title: "Metoda łączona",
+      price: "Od 450 zł / zabieg",
+      desc: "Kompleksowe usuwanie pluskiew",
+      featured: true,
       features: [
-        "Zamgławianie ULV",
-        "Penetracja trudno dostępnych miejsc",
-        "Silne działanie biobójcze",
+        "Połączenie kilku metod zwalczania",
+        "Indywidualny plan odpluskwiania",
+        "Działanie w miejscach bytowania",
+        "Dobór liczby zabiegów do problemu",
       ],
     },
   ];
 
   return (
-    <section id="cennik" className="bg-white pt-12 pb-16 scroll-mt-16">
+    <section
+      id="cennik"
+      className="scroll-mt-16 bg-white pb-16 pt-12"
+    >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* HEADER */}
-        <div className="mb-12 max-w-2xl">
-          <h3 className="text-3xl font-extrabold text-zinc-900">
-            Cennik usług DDD – szybka wycena telefoniczna
-          </h3>
+        <div className="mb-10 max-w-3xl">
 
-          <p className="mt-3 text-zinc-600 text-base">
-            Orientacyjne ceny usług. Finalna wycena zależy od skali problemu i rodzaju obiektu.
+          <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
+            Przejrzyste ceny
+          </span>
+
+          <h2 className="mt-5 text-3xl font-extrabold text-zinc-900 sm:text-4xl">
+            Cennik usuwania pluskiew
+          </h2>
+
+          <p className="mt-4 text-base leading-7 text-zinc-600">
+            Koszt odpluskwiania zależy od powierzchni
+            mieszkania, liczby pomieszczeń, stopnia
+            rozprzestrzenienia się pluskiew oraz zastosowanej
+            metody. Oferujemy bezpłatną wycenę telefoniczną
+            jeszcze przed umówieniem zabiegu.
           </p>
 
-          <p className="mt-2 text-sm font-semibold text-blue-600">
-            📞 Zadzwoń: 555 555 555
-          </p>
+          <a
+            href="tel:+48572512543"
+            className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-600 transition hover:text-blue-700"
+          >
+            <Phone size={18} />
+            Zadzwoń: 572 512 543
+          </a>
         </div>
 
         {/* GRID */}
@@ -67,38 +92,84 @@ export default function PricingPreview() {
           {prices.map((item) => (
             <div
               key={item.title}
-              className="rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-600 hover:shadow-lg"
+              className={`relative flex h-full flex-col rounded-2xl bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+                item.featured
+                  ? "border-2 border-blue-600 shadow-md"
+                  : "border border-zinc-200 hover:border-blue-600"
+              }`}
             >
-              {/* TITLE */}
-              <h4 className="text-lg font-bold text-zinc-900">
-                {item.title}
-              </h4>
 
-              <p className="mt-1 text-sm text-zinc-500">
+              {/* TITLE */}
+              <h3 className="text-xl font-bold text-zinc-900">
+                {item.title}
+              </h3>
+
+              <p className="mt-2 text-sm leading-6 text-zinc-500">
                 {item.desc}
               </p>
 
               {/* PRICE */}
-              <p className="mt-4 text-2xl font-extrabold text-blue-600">
-                {item.price}
-              </p>
+              <div className="mt-5 flex min-h-[65px] items-center">
+                <p className="text-2xl font-extrabold text-blue-600">
+                  {item.price}
+                </p>
+              </div>
+
+              {/* SEPARATOR */}
+              <div className="my-4 h-px bg-zinc-200" />
 
               {/* FEATURES */}
-              <ul className="mt-4 space-y-2 text-sm text-zinc-600">
+              <ul className="space-y-4 text-sm text-zinc-600">
                 {item.features.map((feature) => (
-                  <li key={feature} className="flex gap-2">
-                    <span className="text-blue-600">•</span>
-                    {feature}
+                  <li
+                    key={feature}
+                    className="flex items-start gap-2"
+                  >
+                    <Check
+                      size={17}
+                      className="mt-0.5 shrink-0 text-blue-600"
+                    />
+
+                    <span className="leading-6">
+                      {feature}
+                    </span>
                   </li>
                 ))}
               </ul>
 
               {/* CTA */}
-              <div className="mt-6 text-sm font-semibold text-blue-600">
-                Zapytaj o szczegóły →
+              <div className="mt-auto pt-8">
+                <a
+                  href="tel:+48572512543"
+                  className={`block w-full rounded-xl px-4 py-3 text-center text-sm font-semibold transition ${
+                    item.featured
+                      ? "bg-blue-600 text-white hover:bg-blue-700"
+                      : "border border-blue-200 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white"
+                  }`}
+                >
+                  Zapytaj o wycenę
+                </a>
               </div>
+
             </div>
           ))}
+        </div>
+
+        {/* INFORMACJA POD CENNIKIEM */}
+        <div className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-6">
+          <h3 className="font-semibold text-zinc-900">
+            Od czego zależy cena odpluskwiania?
+          </h3>
+
+          <p className="mt-2 text-sm leading-7 text-zinc-600">
+            Każdy przypadek występowania pluskiew jest inny.
+            Na koszt usługi wpływa metraż mieszkania,
+            liczba pomieszczeń, stopień rozprzestrzenienia się
+            insektów oraz zakres niezbędnych zabiegów.
+            Podczas bezpłatnej rozmowy telefonicznej pomożemy
+            dobrać odpowiednią metodę i przedstawimy
+            indywidualną wycenę.
+          </p>
         </div>
 
       </div>

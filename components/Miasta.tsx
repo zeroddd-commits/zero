@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight, MapPin, Phone } from "lucide-react";
 
 const linkedCities = [
   { name: "Rzeszów", slug: "rzeszow" },
@@ -36,81 +37,108 @@ const otherCities = [
   "Strzyżów",
 ];
 
-const slugify = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/ą/g, "a")
-    .replace(/ć/g, "c")
-    .replace(/ę/g, "e")
-    .replace(/ł/g, "l")
-    .replace(/ń/g, "n")
-    .replace(/ó/g, "o")
-    .replace(/ś/g, "s")
-    .replace(/ż/g, "z")
-    .replace(/ź/g, "z")
-    .replace(/\s+/g, "-");
-
 export default function Pluskwy() {
   return (
-    <section className="relative overflow-hidden bg-white py-0">
-      {/* tło */}
+    <section className="relative overflow-hidden bg-white py-8">
+
+      {/* TŁO */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(37,99,235,0.05),transparent_45%)]" />
 
       <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="rounded-3xl bg-zinc-950 px-6 py-10 shadow-2xl lg:px-14">
+
+        <div className="rounded-3xl bg-zinc-950 px-6 py-12 shadow-2xl lg:px-14">
 
           {/* HEADER */}
           <div className="text-center">
-            <h2 className="text-4xl font-bold tracking-tight text-white">
-              Usuwamy pluskwy w Stalowej Woli i okolicach
+
+            <span className="inline-flex items-center gap-2 rounded-full border border-blue-500/20 bg-blue-500/10 px-4 py-1.5 text-xs font-medium text-blue-400">
+              <MapPin size={14} />
+              Obszar działania
+            </span>
+
+            <h2 className="mt-5 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              Gdzie oferujemy usuwanie pluskiew?
             </h2>
 
-            <p className="mx-auto mt-3 max-w-2xl text-zinc-400">
-              Świadczymy usługi dezynsekcji, deratyzacji i dezynfekcji na terenie
-              Podkarpacia, Lubelszczyzny i Świętokrzyskiego.
+            <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-zinc-400">
+              Realizujemy profesjonalne zabiegi odpluskwiania
+              na terenie województwa podkarpackiego, lubelskiego
+              i świętokrzyskiego. Dojeżdżamy do mieszkań, domów,
+              hoteli oraz firm, zapewniając szybką i dyskretną obsługę.
             </p>
+
           </div>
 
           {/* GŁÓWNE MIASTA */}
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+
             {linkedCities.map((city) => (
               <Link
                 key={city.slug}
                 href={`/pluskwy/${city.slug}`}
-                className="group rounded-xl border border-zinc-800 bg-zinc-900/40 px-4 py-3 text-sm text-zinc-200 transition hover:border-yellow-400/50 hover:bg-zinc-900"
+                className="group flex items-center justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-900/60 px-4 py-4 text-sm font-medium text-zinc-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 hover:bg-blue-500/10 hover:text-white"
               >
-                <span className="flex items-center justify-between">
-                  {city.name}
-                  <span className="text-yellow-400 transition-transform group-hover:translate-x-1">
-                    →
-                  </span>
-                </span>
+
+                <span>{city.name}</span>
+
+                <ArrowRight
+                  size={16}
+                  className="shrink-0 text-blue-400 transition-transform group-hover:translate-x-1"
+                />
+
               </Link>
             ))}
+
           </div>
 
           {/* INNE MIASTA */}
-          <div className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/30 p-5">
-            <p className="text-center text-xs font-semibold uppercase tracking-widest text-yellow-400">
-              Działamy również w wielu innych miejscowościach
-            </p>
+          <div className="mt-10 rounded-2xl border border-zinc-800 bg-zinc-900/40 p-6">
 
-            <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <h3 className="text-center text-xs font-semibold uppercase tracking-widest text-blue-400">
+              Usuwamy pluskwy również w innych miejscowościach
+            </h3>
+
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
+
               {otherCities.map((city) => (
                 <span
                   key={city}
-                  className="rounded-full border border-zinc-700 bg-zinc-950 px-3 py-1 text-xs text-zinc-300"
+                  className="rounded-full border border-zinc-700 bg-zinc-950 px-4 py-1.5 text-xs text-zinc-300"
                 >
                   {city}
                 </span>
               ))}
+
             </div>
 
-            <p className="mt-5 text-center text-sm text-zinc-500">
-              Nie widzisz swojej miejscowości? Skontaktuj się — dojeżdżamy szerzej.
+            <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-6 text-zinc-400">
+              Nie widzisz swojej miejscowości na liście?
+              Obsługujemy również mniejsze miasta, wsie
+              i okoliczne miejscowości. Skontaktuj się z nami,
+              aby sprawdzić możliwość dojazdu.
             </p>
+
           </div>
+
+          {/* CTA */}
+          <div className="mt-8 flex flex-col items-center gap-3">
+
+            <a
+              href="tel:+48572512543"
+              className="inline-flex items-center justify-center gap-3 rounded-xl bg-blue-600 px-7 py-4 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500"
+            >
+              <Phone size={18} />
+              Zadzwoń: 572 512 543
+            </a>
+
+            <p className="text-xs text-zinc-400">
+              Bezpłatna wycena telefoniczna • Kontakt 24/7
+            </p>
+
+          </div>
+
         </div>
+
       </div>
     </section>
   );

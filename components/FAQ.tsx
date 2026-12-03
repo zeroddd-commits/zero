@@ -1,135 +1,216 @@
 "use client";
-import React, { useState } from "react";
+
+import { useState, useId } from "react";
 
 const faqLeft = [
   {
-    q: "Czym jest dezynsekcja?",
-    a: "Dezynsekcja to profesjonalny proces zwalczania owadów i insektów bytujących w budynkach mieszkalnych, usługowych oraz przemysłowych. Najczęściej dotyczy takich szkodników jak pluskwy, prusaki, karaluchy, mrówki czy pchły. Zabieg polega na zastosowaniu specjalistycznych metod chemicznych lub fizycznych, które mają na celu nie tylko eliminację dorosłych osobników, ale również ograniczenie rozwoju populacji poprzez działanie na jaja i larwy. Dzięki temu możliwe jest skuteczne przerwanie cyklu rozwojowego szkodników.",
+    q: "Na czym polega profesjonalne usuwanie pluskiew?",
+    a: "Profesjonalne usuwanie pluskiew polega na zwalczaniu owadów w miejscach ich występowania oraz przerwaniu ich cyklu rozwojowego. Wykorzystujemy metody termiczne i chemiczne, takie jak parowanie, zamgławianie ULV oraz oprysk szczegółowy. Sposób odpluskwiania dobieramy indywidualnie do skali problemu, rodzaju pomieszczeń oraz miejsc bytowania insektów.",
   },
   {
-    q: "Czy dezynsekcja jest bezpieczna?",
-    a: "Tak, prawidłowo przeprowadzona dezynsekcja jest w pełni bezpieczna dla ludzi oraz zwierząt domowych. Wykorzystujemy wyłącznie certyfikowane preparaty biobójcze dopuszczone do użytku profesjonalnego. Po wykonaniu zabiegu należy odpowiednio wywietrzyć pomieszczenia zgodnie z zaleceniami, co pozwala na szybki i bezpieczny powrót do normalnego użytkowania przestrzeni. Dodatkowo każdorazowo dobieramy metodę tak, aby zminimalizować wpływ na otoczenie.",
+    q: "Czy odpluskwianie jest bezpieczne?",
+    a: "Zabiegi odpluskwiania wykonujemy zgodnie z procedurami bezpieczeństwa oraz zaleceniami producentów stosowanych preparatów. Przed rozpoczęciem prac informujemy klientów o sposobie przygotowania mieszkania, wymaganym czasie opuszczenia pomieszczeń oraz zasadach bezpiecznego powrotu do domu.",
   },
   {
-    q: "Ile trwa zabieg?",
-    a: "Czas trwania dezynsekcji zależy od kilku czynników, takich jak powierzchnia obiektu, stopień infestacji oraz zastosowana metoda zwalczania. Standardowo zabieg trwa od 30 minut do około 2 godzin. W przypadku większych obiektów lub silnego namnażania się szkodników czas ten może się nieznacznie wydłużyć, aby zapewnić pełną skuteczność działania preparatów.",
+    q: "Ile trwa zabieg usuwania pluskiew?",
+    a: "Standardowy zabieg odpluskwiania trwa zazwyczaj od 30 minut do około 2 godzin. Czas realizacji zależy od powierzchni mieszkania, liczby pomieszczeń, stopnia rozprzestrzenienia się pluskiew oraz zastosowanej metody zwalczania. Orientacyjny czas wykonania usługi podajemy podczas rozmowy telefonicznej.",
   },
   {
-    q: "Czy trzeba opuścić mieszkanie?",
-    a: "Tak, podczas wykonywania zabiegu dezynsekcji konieczne jest opuszczenie mieszkania przez wszystkich domowników oraz zwierzęta. Zaleca się również pozostanie poza lokalem przez kilka godzin po zakończeniu prac, aż do momentu pełnego przewietrzenia pomieszczeń. Takie działanie gwarantuje maksymalne bezpieczeństwo oraz skuteczność zastosowanych środków.",
+    q: "Czy podczas odpluskwiania trzeba opuścić mieszkanie?",
+    a: "W przypadku zabiegów chemicznych domownicy oraz zwierzęta powinni opuścić mieszkanie na czas wykonywania prac i okres wskazany przez technika. Dokładny czas bezpiecznego powrotu zależy od zastosowanej metody oraz rodzaju użytych preparatów. Wszystkie zalecenia przekazujemy przed rozpoczęciem zabiegu.",
   },
   {
-    q: "Czy wystarczy jeden zabieg?",
-    a: "W wielu przypadkach jeden profesjonalnie wykonany zabieg jest wystarczający do całkowitej eliminacji problemu. Jednak w sytuacjach, gdy infestacja jest zaawansowana lub dotyczy pluskiew, często zaleca się wykonanie serii 2–3 zabiegów w określonych odstępach czasu. Pozwala to na skuteczne wyeliminowanie również osobników, które mogły wykluć się po pierwszej interwencji.",
+    q: "Ile zabiegów potrzeba, aby pozbyć się pluskiew?",
+    a: "Liczba zabiegów zależy od stopnia zaawansowania problemu oraz zastosowanych metod zwalczania pluskiew. Często konieczne jest wykonanie dwóch lub trzech zabiegów w odpowiednich odstępach czasu. Pozwala to zwalczać również osobniki, które mogły wykluć się z jaj po pierwszej interwencji.",
   },
   {
-    q: "Jak przygotować mieszkanie?",
-    a: "Przed dezynsekcją należy odpowiednio przygotować mieszkanie, aby zwiększyć skuteczność zabiegu. Zaleca się zabezpieczenie żywności, wyniesienie lub szczelne zamknięcie naczyń oraz odsunięcie mebli od ścian. Ważne jest również odsłonięcie miejsc potencjalnego bytowania owadów, takich jak listwy przypodłogowe, okolice łóżek, szafek i szczelin. Dzięki temu preparat może dotrzeć do wszystkich kluczowych miejsc.",
+    q: "Jak przygotować mieszkanie do odpluskwiania?",
+    a: "Odpowiednie przygotowanie mieszkania ma duże znaczenie dla skuteczności zabiegu. Należy zapewnić dostęp do łóżek, materaców, mebli oraz listew przypodłogowych, zabezpieczyć żywność i przedmioty osobiste zgodnie z otrzymanymi zaleceniami. Nie należy przenosić niezabezpieczonych rzeczy do innych pomieszczeń. Szczegółową instrukcję przygotowania mieszkania przekazujemy przed wizytą.",
   },
   {
-    q: "Czy pluskwy wracają?",
-    a: "Pluskwy mogą pojawić się ponownie, jednak wyłącznie w przypadku ich ponownego zawleczenia z zewnątrz, np. podczas podróży, w bagażu, ubraniach lub używanych meblach. Sam proces dezynsekcji skutecznie eliminuje istniejącą populację, jednak nie chroni przed nowym kontaktem z insektami. Dlatego ważne jest również stosowanie działań profilaktycznych.",
+    q: "Czy pluskwy mogą wrócić po odpluskwianiu?",
+    a: "Celem profesjonalnego odpluskwiania jest wyeliminowanie istniejącej populacji pluskiew. Ponowne pojawienie się owadów może wynikać z ich zawleczenia z zewnątrz lub przetrwania części populacji wymagającej kolejnego zabiegu. Dlatego istotne jest przestrzeganie zaleceń technika oraz wykonanie wszystkich zaplanowanych zabiegów.",
   },
   {
-    q: "Czy zabieg działa na jaja?",
-    a: "Tak, nowoczesne metody dezynsekcji są opracowane w taki sposób, aby działały nie tylko na dorosłe owady, ale również na ich jaja oraz larwy. Dzięki temu możliwe jest przerwanie całego cyklu rozwojowego szkodników, co znacząco zwiększa skuteczność zabiegu i ogranicza ryzyko nawrotu problemu.",
+    q: "Czy odpluskwianie niszczy również jaja pluskiew?",
+    a: "Skuteczność działania na jaja pluskiew zależy od zastosowanej metody. Odpowiednio wykonany zabieg gorącą parą pozwala eliminować jaja w miejscach, do których dociera wymagana temperatura. Nie wszystkie preparaty chemiczne działają bezpośrednio na jaja, dlatego stosujemy odpowiednio dobrane techniki oraz w razie potrzeby planujemy kolejne zabiegi.",
   },
   {
-    q: "Jak szybko działa dezynsekcja?",
-    a: "Pierwsze efekty działania preparatów można zauważyć już w ciągu kilku godzin od wykonania zabiegu. Pełny efekt następuje zazwyczaj w ciągu kilku dni, kiedy preparat działa na wszystkie stadia rozwojowe owadów. W przypadku niektórych gatunków proces ten może być stopniowy, co jest całkowicie normalne i świadczy o skuteczności działania.",
+    q: "Po jakim czasie od zabiegu znikają pluskwy?",
+    a: "Pierwsze efekty odpluskwiania mogą być widoczne już w dniu wykonania zabiegu. W przypadku metod chemicznych proces eliminacji owadów może następować stopniowo. Czas potrzebny do całkowitego rozwiązania problemu zależy od liczebności populacji, zastosowanych metod oraz konieczności przeprowadzenia kolejnych zabiegów.",
   },
   {
-    q: "Czy można spać po zabiegu?",
-    a: "Tak, po zakończeniu zabiegu i dokładnym wywietrzeniu pomieszczeń można bezpiecznie wrócić do normalnego użytkowania, w tym również do spania. Przestrzeń jest wówczas wolna od oparów i bezpieczna dla domowników, zgodnie z zaleceniami stosowania preparatów.",
+    q: "Czy po odpluskwianiu można spać we własnym łóżku?",
+    a: "Powrót do normalnego użytkowania sypialni jest możliwy po upływie czasu wskazanego przez technika oraz wykonaniu wszystkich zaleconych czynności, w tym odpowiedniego wietrzenia, jeśli jest wymagane. Nie należy korzystać z pomieszczeń wcześniej, niż pozwalają na to zalecenia dotyczące zastosowanych preparatów.",
   },
 ];
 
 const faqRight = [
   {
-    q: "Ile kosztuje dezynsekcja?",
-    a: "Koszt dezynsekcji zależy od wielu czynników, takich jak rodzaj szkodnika, powierzchnia obiektu oraz stopień infestacji. Standardowe ceny zaczynają się od około 200–300 zł za podstawowe interwencje. W przypadku większych obiektów lub zaawansowanych problemów wycena ustalana jest indywidualnie po analizie sytuacji.",
+    q: "Ile kosztuje usuwanie pluskiew?",
+    a: "Cena odpluskwiania zależy od powierzchni mieszkania, liczby pomieszczeń, stopnia występowania pluskiew oraz wybranej metody zwalczania. Oferujemy bezpłatną wycenę telefoniczną, dzięki której możesz poznać przewidywany koszt usługi jeszcze przed umówieniem wizyty. Aktualne informacje o cenach znajdziesz również w naszym cenniku.",
   },
   {
-    q: "Czy prusaki są groźne?",
-    a: "Tak, prusaki stanowią realne zagrożenie sanitarne, ponieważ mogą przenosić bakterie, wirusy oraz zanieczyszczać żywność. Ich obecność w pomieszczeniach często wiąże się z ryzykiem rozprzestrzeniania chorób oraz pogorszeniem higieny otoczenia.",
+    q: "Skąd biorą się pluskwy w mieszkaniu?",
+    a: "Pluskwy najczęściej trafiają do mieszkań wraz z bagażem podróżnym, używanymi meblami, odzieżą oraz innymi przedmiotami. W budynkach wielorodzinnych mogą również przemieszczać się pomiędzy lokalami. Ich obecność nie świadczy o braku higieny. Problem może wystąpić zarówno w starszych mieszkaniach, jak i nowoczesnych apartamentach.",
   },
   {
-    q: "Jak rozpoznać pluskwy?",
-    a: "Obecność pluskiew można rozpoznać po charakterystycznych objawach, takich jak swędzące ukąszenia pojawiające się po nocy, drobne plamki krwi na pościeli oraz ciemne ślady odchodów w okolicach łóżka i materaca. Często można również zauważyć same owady w szczelinach mebli.",
+    q: "Jak rozpoznać obecność pluskiew w domu?",
+    a: "Do charakterystycznych oznak obecności pluskiew należą ciemne ślady odchodów na materacu, niewielkie plamki krwi na pościeli, pozostawione wylinki oraz widoczne owady w szczelinach łóżek i mebli. Swędzące zmiany skórne pojawiające się po nocy mogą również sugerować obecność pluskiew, jednak same ugryzienia nie wystarczają do potwierdzenia ich występowania.",
   },
   {
-    q: "Czy trzeba wyrzucać meble?",
-    a: "W większości przypadków nie ma konieczności wyrzucania mebli. Odpowiednio przeprowadzony zabieg dezynsekcji pozwala skutecznie oczyścić wyposażenie i zlikwidować szkodniki nawet w trudno dostępnych miejscach, takich jak szczeliny czy wnętrza konstrukcji mebli.",
+    q: "Czy przy pluskwach trzeba wyrzucać łóżko i materac?",
+    a: "W większości przypadków nie ma konieczności wyrzucania łóżka, materaca ani pozostałych mebli. Profesjonalne metody odpluskwiania umożliwiają zwalczanie owadów w wielu trudno dostępnych miejscach. Decyzję o ewentualnym usunięciu wyposażenia warto podjąć dopiero po konsultacji ze specjalistą, ponieważ wynoszenie niezabezpieczonych mebli może prowadzić do rozprzestrzenienia się pluskiew.",
   },
   {
-    q: "Czy stosujecie oprysk?",
-    a: "Tak, stosujemy różne metody zwalczania szkodników, w tym oprysk chemiczny oraz zamgławianie ULV. Dobór metody zawsze zależy od rodzaju problemu oraz warunków panujących w danym obiekcie, co pozwala osiągnąć maksymalną skuteczność.",
+    q: "Jakie metody zwalczania pluskiew stosujecie?",
+    a: "Wykorzystujemy parowanie, zamgławianie ULV, oprysk szczegółowy oraz metodę łączoną. Każda z tych technik ma określone zastosowanie. Dobieramy sposób działania do warunków panujących w mieszkaniu, miejsc bytowania pluskiew oraz stopnia rozprzestrzenienia się populacji.",
   },
   {
-    q: "Czy działa od razu?",
-    a: "Działanie preparatów rozpoczyna się natychmiast po aplikacji, jednak pełen efekt widoczny jest w czasie. Część owadów ginie od razu, natomiast pozostałe eliminowane są stopniowo w ciągu kolejnych godzin i dni.",
+    q: "Gdzie najczęściej ukrywają się pluskwy?",
+    a: "Pluskwy najczęściej ukrywają się w pobliżu miejsc, w których człowiek śpi lub odpoczywa. Można je znaleźć w szwach materaców, konstrukcjach łóżek, zagłówkach, kanapach, szczelinach mebli oraz przy listwach przypodłogowych. Przy bardziej zaawansowanym problemie mogą występować również w innych częściach mieszkania.",
   },
   {
-    q: "Czy zwalczacie karaluchy?",
-    a: "Tak, skutecznie zwalczamy karaluchy oraz inne owady biegające. Stosujemy metody dostosowane do ich biologii i miejsc bytowania, co pozwala na trwałe usunięcie problemu nawet w trudno dostępnych przestrzeniach.",
+    q: "Czy domowe sposoby na pluskwy są skuteczne?",
+    a: "Domowe sposoby mogą pomóc ograniczyć liczbę pluskiew, jednak samodzielne wyeliminowanie całej populacji jest często trudne ze względu na liczne kryjówki owadów oraz ich jaja. Nieprawidłowe stosowanie preparatów może dodatkowo utrudnić późniejsze zwalczanie. W przypadku potwierdzonej obecności pluskiew warto skorzystać z profesjonalnej pomocy.",
   },
   {
-    q: "Czy jest gwarancja?",
-    a: "W wielu przypadkach oferujemy gwarancję skuteczności wykonanej usługi. Warunki gwarancji zależą od rodzaju szkodnika oraz zakresu wykonanych prac i są ustalane indywidualnie przed zabiegiem.",
+    q: "Czy udzielacie gwarancji na usuwanie pluskiew?",
+    a: "Oferujemy gwarancję na wykonane usługi odpluskwiania zgodnie z ustalonymi warunkami. Jej szczegóły przedstawiamy przed rozpoczęciem prac. Okres gwarancji nie oznacza, że zabieg działa wyłącznie przez określony czas. Celem odpluskwiania jest usunięcie istniejącej populacji owadów, natomiast warunki gwarancji określają zakres naszej odpowiedzialności po wykonaniu usługi.",
   },
   {
-    q: "Jak długo działa efekt?",
-    a: "Efekt dezynsekcji utrzymuje się długoterminowo, pod warunkiem braku ponownego zawleczenia szkodników. Dodatkowo zastosowane preparaty mogą działać ochronnie przez pewien czas po wykonaniu zabiegu.",
+    q: "Czy usuwanie pluskiew odbywa się dyskretnie?",
+    a: "Tak. Szanujemy prywatność naszych klientów i rozumiemy, że obecność pluskiew może być dla wielu osób krępującym problemem. Dojeżdżamy nieoznakowanym samochodem oraz wykonujemy zabiegi z zachowaniem dyskrecji. Nie informujemy sąsiadów ani osób postronnych o celu naszej wizyty.",
   },
   {
-    q: "Czy jest pilna pomoc?",
-    a: "Tak, oferujemy również szybkie interwencje w nagłych przypadkach, szczególnie przy silnej infestacji pluskiew lub karaluchów. Staramy się realizować zgłoszenia w możliwie najkrótszym czasie.",
+    q: "Czy można zamówić odpluskwianie jeszcze tego samego dnia?",
+    a: "Tak, w zależności od dostępności terminów oraz lokalizacji klienta możemy wykonać zabieg usuwania pluskiew jeszcze tego samego dnia. Jesteśmy dostępni telefonicznie przez całą dobę, również w weekendy. Skontaktuj się z nami, aby uzyskać bezpłatną wycenę i ustalić najbliższy możliwy termin realizacji.",
   },
 ];
 
 function AccordionItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
+  const id = useId();
 
   return (
-    <div className="border-b border-zinc-200 py-4">
+    <div className="border-b border-zinc-200 py-5">
       <button
+        type="button"
+        id={`${id}-button`}
+        aria-expanded={open}
+        aria-controls={`${id}-answer`}
         onClick={() => setOpen(!open)}
-        className="w-full flex justify-between text-left"
+        className="group flex w-full items-center justify-between gap-5 text-left"
       >
-        <span className="font-semibold text-zinc-900">{q}</span>
-        <span>{open ? "−" : "+"}</span>
+        <span
+          className={`font-semibold transition-colors ${
+            open
+              ? "text-blue-600"
+              : "text-zinc-900 group-hover:text-blue-600"
+          }`}
+        >
+          {q}
+        </span>
+
+        <span
+          aria-hidden="true"
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-lg font-medium transition-colors ${
+            open
+              ? "bg-blue-600 text-white"
+              : "bg-zinc-100 text-zinc-600 group-hover:bg-blue-50 group-hover:text-blue-600"
+          }`}
+        >
+          {open ? "−" : "+"}
+        </span>
       </button>
 
-      {open && (
-        <p className="mt-3 text-sm text-zinc-600 leading-relaxed">
+      <div
+        id={`${id}-answer`}
+        aria-labelledby={`${id}-button`}
+        hidden={!open}
+      >
+        <p className="mt-4 pr-8 text-sm leading-7 text-zinc-600">
           {a}
         </p>
-      )}
+      </div>
     </div>
   );
 }
 
 export default function Faq() {
   return (
-    <section className="mt-24 pb-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <h2 className="text-3xl font-bold text-zinc-900 text-center mb-12">
-          FAQ – Najczęściej zadawane pytania
-        </h2>
+    <section
+      id="faq"
+      className="scroll-mt-8 bg-white py-16"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-        <div className="grid gap-12 lg:grid-cols-2">
-          <div>
-            {faqLeft.map((item, i) => (
-              <AccordionItem key={i} q={item.q} a={item.a} />
-            ))}
-          </div>
+        {/* HEADER */}
+        <div className="mx-auto mb-12 max-w-3xl text-center">
 
-          <div>
-            {faqRight.map((item, i) => (
-              <AccordionItem key={i} q={item.q} a={item.a} />
-            ))}
-          </div>
+          <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
+            Pytania i odpowiedzi
+          </span>
+
+          <h2 className="mt-5 text-3xl font-bold text-zinc-900 sm:text-4xl">
+            Najczęściej zadawane pytania o usuwanie pluskiew
+          </h2>
+
+          <p className="mt-4 leading-7 text-zinc-600">
+            Dowiedz się, jak wygląda profesjonalne odpluskwianie,
+            ile kosztuje zabieg, jak przygotować mieszkanie oraz
+            czego możesz spodziewać się po wykonaniu usługi.
+          </p>
         </div>
+
+        {/* FAQ GRID */}
+        <div className="grid items-start gap-x-12 lg:grid-cols-2">
+
+          <div>
+            {faqLeft.map((item) => (
+              <AccordionItem
+                key={item.q}
+                q={item.q}
+                a={item.a}
+              />
+            ))}
+          </div>
+
+          <div>
+            {faqRight.map((item) => (
+              <AccordionItem
+                key={item.q}
+                q={item.q}
+                a={item.a}
+              />
+            ))}
+          </div>
+
+        </div>
+
+        {/* CTA */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-blue-100 bg-blue-50/60 p-6 text-center sm:flex-row sm:text-left lg:p-8">
+
+          <div>
+            <h3 className="text-xl font-bold text-zinc-900">
+              Masz dodatkowe pytania dotyczące pluskiew?
+            </h3>
+
+            <p className="mt-2 text-sm leading-6 text-zinc-600">
+              Zadzwoń do nas. Odpowiemy na Twoje pytania
+              i przygotujemy bezpłatną wycenę odpluskwiania.
+            </p>
+          </div>
+
+          <a
+            href="tel:+48572512543"
+            className="shrink-0 whitespace-nowrap rounded-xl bg-blue-600 px-7 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-700"
+          >
+            Zadzwoń: 572 512 543
+          </a>
+
+        </div>
+
       </div>
     </section>
   );

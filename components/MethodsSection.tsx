@@ -1,65 +1,64 @@
-"use client";
-
 export default function MethodsSection() {
   const methods = [
     {
-      title: "Zwalczanie pluskiew - parowanie, ULV, oprysk, metoda łączona",
-      pests: "Pluskwy domowe",
-      desc: "Zwalczanie pluskiew wymaga precyzyjnego i wieloetapowego działania, ponieważ owady te ukrywają się głęboko w szczelinach ścian, łóżek, materaców, tapicerowanych mebli oraz listew przypodłogowych. Stosujemy profesjonalne metody chemiczne oraz opryskowe, które pozwalają skutecznie dotrzeć do wszystkich miejsc bytowania pluskiew i przerwać ich cykl rozwojowy. Dzięki temu eliminujemy nie tylko dorosłe osobniki, ale również larwy i jaja.",
+      title: "Zwalczanie pluskiew gorącą parą",
+      type: "Metoda termiczna",
+      desc: "Parowanie to metoda zwalczania pluskiew wykorzystująca działanie wysokiej temperatury. Gorąca para pozwala eliminować dorosłe osobniki, nimfy oraz jaja w miejscach, do których dociera odpowiednia temperatura. Zabieg wykonujemy szczególnie dokładnie w obrębie materaców, szwów tapicerki, konstrukcji łóżek oraz szczelin mebli. Metoda termiczna stanowi również wartościowe uzupełnienie innych technik odpluskwiania.",
     },
     {
-      title: "Zwalczanie prusaków - Żelowanie, Zamgławianie ULV, Oprysk",
-      pests: "Prusaki",
-      desc: "Prusaki to jedne z najszybciej rozmnażających się szkodników, które najczęściej pojawiają się w kuchniach, łazienkach oraz pomieszczeniach o podwyższonej wilgotności. Stosujemy skuteczne metody żelowe, które działają na zasadzie tzw. efektu domina – przenoszone są w kolonii, eliminując całe gniazdo. Uzupełniamy je opryskami kontaktowymi, co pozwala na szybkie ograniczenie populacji i trwałe pozbycie się problemu.",
+      title: "Zamgławianie ULV",
+      type: "Metoda chemiczna",
+      desc: "Zamgławianie ULV polega na rozprowadzaniu profesjonalnego preparatu owadobójczego w postaci bardzo drobnych kropelek. Technika ta umożliwia równomierne rozprowadzenie środka w odpowiednio przygotowanym pomieszczeniu. Zamgławianie stosujemy jako element profesjonalnego zwalczania pluskiew, uwzględniając rozmieszczenie ich kryjówek, wielkość pomieszczeń oraz stopień infestacji.",
     },
     {
-      title: "Zwalczanie karaluchów - Zamgławianie ULV, Oprysk szczegółowy, Żelowanie",
-      pests: "Karaluchy",
-      desc: "Karaluchy są wyjątkowo odporne i potrafią przetrwać nawet w bardzo trudnych warunkach, dlatego ich skuteczne zwalczanie wymaga kompleksowego i profesjonalnego podejścia. Stosujemy sprawdzone metody dezynsekcji, łącząc różne techniki oraz preparaty, aby dotrzeć do wszystkich miejsc, w których mogą ukrywać się owady. Działamy nie tylko na dorosłe osobniki, ale również na jaja i młode stadia rozwojowe, dzięki czemu skutecznie przerywamy cykl rozmnażania i minimalizujemy ryzyko ponownego pojawienia się problemu.",
+      title: "Oprysk szczegółowy",
+      type: "Precyzyjna aplikacja preparatu",
+      desc: "Oprysk szczegółowy polega na precyzyjnym nanoszeniu odpowiednio dobranych preparatów owadobójczych w miejscach występowania pluskiew. Szczególną uwagę poświęcamy konstrukcjom łóżek, szczelinom mebli, listwom przypodłogowym oraz innym potencjalnym kryjówkom insektów. W zależności od zastosowanego preparatu metoda może zapewniać również działanie resztkowe po zakończeniu zabiegu.",
     },
     {
-      title: "Kompleksowa dezynsekcja",
-      pests: "Pluskwy, karaluchy, prusaki",
-      desc: "Masz problem z pluskwami, karaluchami lub prusakami? Oferujemy kompleksową dezynsekcję mieszkań, domów, lokali użytkowych oraz obiektów przemysłowych. Działamy na terenie Rzeszowa, Stalowej Woli, Sandomierza, Lublina, Kraśnika, Ostrowca Świętokrzyskiego, Biłgoraja, Tarnobrzega, Leżajska, Niska oraz okolicznych miejscowości. Każde zlecenie analizujemy indywidualnie, dobierając metodę do stopnia infestacji oraz rodzaju obiektu, aby zapewnić maksymalną skuteczność i bezpieczeństwo.",
+      title: "Metoda łączona – kompleksowe odpluskwianie",
+      type: "Połączenie metod zwalczania pluskiew",
+      desc: "Metoda łączona wykorzystuje zalety kilku technik zwalczania pluskiew, takich jak parowanie, zamgławianie ULV oraz oprysk szczegółowy. Poszczególne działania dobieramy indywidualnie do skali problemu, rodzaju obiektu oraz miejsc bytowania insektów. Takie podejście pozwala działać zarówno na dostępne kryjówki pluskiew, jak i ograniczać rozwój ich populacji. W razie potrzeby planujemy również kolejne zabiegi.",
     },
   ];
 
   return (
-    <section className="py-16 bg-slate-50">
+    <section className="bg-slate-50 py-16">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        
+
         {/* HEADER */}
         <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
-            Profesjonalne metody zwalczania szkodników
+            Profesjonalne metody odpluskwiania
           </span>
 
           <h2 className="mt-5 text-3xl font-bold text-zinc-900 sm:text-4xl">
-            Skuteczna dezynsekcja: pluskwy, prusaki i karaluchy
+            Jak skutecznie zwalczamy pluskwy?
           </h2>
 
           <p className="mt-4 leading-7 text-zinc-600">
-            Zapewniamy profesjonalne zwalczanie szkodników z wykorzystaniem
-            sprawdzonych i bezpiecznych metod dezynsekcji. Każde zlecenie
-            traktujemy indywidualnie, analizując skalę problemu oraz warunki w
-            obiekcie. Dzięki temu możemy dobrać najskuteczniejsze rozwiązanie i
-            zapewnić długotrwały efekt.
+            Skuteczne usuwanie pluskiew wymaga odpowiedniej wiedzy,
+            precyzji oraz właściwego doboru metod dezynsekcji.
+            Wykorzystujemy profesjonalne techniki termiczne
+            i chemiczne, dostosowując sposób odpluskwiania
+            do skali problemu, miejsc występowania insektów
+            oraz warunków panujących w danym obiekcie.
           </p>
         </div>
 
         {/* GRID */}
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          {methods.map((item, i) => (
+          {methods.map((item) => (
             <div
-              key={i}
-              className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 transition-all duration-300 hover:border-blue-600 hover:bg-white hover:shadow-xl"
+              key={item.title}
+              className="group rounded-2xl border border-zinc-200 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-blue-600 hover:shadow-xl"
             >
-              <h3 className="text-xl font-semibold text-zinc-900">
+              <h3 className="text-xl font-semibold text-zinc-900 transition-colors group-hover:text-blue-600">
                 {item.title}
               </h3>
 
               <p className="mt-2 text-sm font-medium text-blue-600">
-                Dotyczy: {item.pests}
+                {item.type}
               </p>
 
               <p className="mt-4 leading-7 text-zinc-700">

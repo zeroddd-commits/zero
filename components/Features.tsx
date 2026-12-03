@@ -1,52 +1,55 @@
 import Link from "next/link";
 import {
-  Bug,
-  ShieldCheck,
-  SprayCan,
+  House,
+  Hotel,
+  Building2,
   ArrowRight,
 } from "lucide-react";
 
 export default function Services() {
   const services = [
+{
+  title: "Odpluskwianie mieszkań i domów",
+  description:
+    "Profesjonalne usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+  icon: House,
+  href: "/#cennik",
+},
     {
-      title: "Usuwanie pluskiew",
+      title: "Odpluskwianie hoteli",
       description:
-        "Skuteczna likwidacja pluskiew w mieszkaniach, domach, hotelach i apartamentach.",
-      icon: Bug,
-      href: "uslugi/pluskwy",
+        "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+      icon: Hotel,
+      href: "/uslugi/dlafirm",
     },
     {
-      title: "Prusaki i karaluchy",
+      title: "Usuwanie pluskiew dla firm",
       description:
-        "Profesjonalne zwalczanie prusaków i karaluchów w lokalach mieszkalnych i gastronomicznych.",
-      icon: ShieldCheck,
-      href: "uslugi/prusaki",
-    },
-    {
-      title: "Dezynsekcja",
-      description:
-        "Usuwanie owadów biegających i latających – pluskwy, prusaki, mrówki i inne.",
-      icon: SprayCan,
-      href: "uslugi/pluskwy",
+        "Profesjonalne odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+      icon: Building2,
+      href: "/uslugi/dlafirm",
     },
   ];
 
   return (
     <section className="bg-white py-16">
-      <div className="mx-auto max-w-7xl px-6">
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         {/* HEADER */}
-        <div className="mb-10 max-w-2xl">
+        <div className="mb-10 max-w-3xl">
           <h2 className="text-3xl font-bold text-zinc-900">
-            Nasze usługi DDD
+            Profesjonalne usuwanie pluskiew
           </h2>
-          <p className="mt-3 text-sm leading-6 text-zinc-600">
-            Oferujemy skuteczne zwalczanie szkodników w mieszkaniach, domach i obiektach użytkowych.
+
+          <p className="mt-3 text-base leading-7 text-zinc-600">
+            Specjalizujemy się w zwalczaniu pluskiew domowych.
+            Realizujemy zabiegi odpluskwiania dla klientów
+            indywidualnych, firm oraz obiektów noclegowych.
           </p>
         </div>
 
         {/* SERVICES GRID */}
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
             const Icon = service.icon;
 
@@ -54,22 +57,23 @@ export default function Services() {
               <Link
                 key={service.title}
                 href={service.href}
-                className="group rounded-2xl border border-zinc-200 bg-white p-6 transition hover:-translate-y-1 hover:border-blue-600 hover:shadow-lg"
+                className="group flex h-full flex-col rounded-2xl border border-zinc-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:border-blue-600 hover:shadow-lg"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
                   <Icon size={22} />
                 </div>
 
-                <h3 className="text-lg font-semibold text-zinc-900 group-hover:text-blue-600">
+                <h3 className="text-lg font-semibold text-zinc-900 transition-colors group-hover:text-blue-600">
                   {service.title}
                 </h3>
 
-                <p className="mt-2 text-sm text-zinc-600">
+                <p className="mt-3 text-sm leading-6 text-zinc-600">
                   {service.description}
                 </p>
 
-                <div className="mt-4 flex items-center gap-2 text-sm font-medium text-blue-600">
+                <div className="mt-auto flex items-center gap-2 pt-5 text-sm font-medium text-blue-600">
                   Zobacz szczegóły
+
                   <ArrowRight
                     size={16}
                     className="transition group-hover:translate-x-1"

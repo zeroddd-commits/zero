@@ -39,3 +39,6 @@ body {
 .animate-fade {
   animation: fade .6s ease;
 }
+html {
+  scroll-behavior: smooth;
+}
