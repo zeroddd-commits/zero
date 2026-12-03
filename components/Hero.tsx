@@ -36,13 +36,13 @@ export default function Hero() {
 
           <h1 className="text-[30px] font-black leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:mb-6 lg:text-5xl lg:leading-tight">
 
- {/* NAGŁÓWEK MOBILE */}
+{/* NAGŁÓWEK MOBILE */}
 <span className="block lg:hidden">
-  <span className="block whitespace-nowrap text-[clamp(20px,6.2vw,30px)] text-slate-900">
+  <span className="block whitespace-nowrap text-[clamp(20px,6.6vw,32px)] text-slate-900">
     Dezynsekcja – skuteczne
   </span>
 
-  <span className="block text-blue-600">
+  <span className="block text-[clamp(23px,7vw,34px)] text-blue-600">
     usuwanie pluskiew.
   </span>
 </span>
