@@ -34,17 +34,35 @@ export default function Hero() {
           {/* NAGŁÓWEK */}
           <div className="text-center lg:col-start-1 lg:row-start-1 lg:self-end lg:text-left">
 
-            <h1 className="text-[30px] font-black leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:mb-6 lg:text-5xl lg:leading-tight">
-              Skuteczne{" "}
+          <h1 className="text-[30px] font-black leading-[1.15] tracking-tight text-slate-900 sm:text-4xl lg:mb-6 lg:text-5xl lg:leading-tight">
 
-              <span className="block text-blue-600">
-                usuwanie pluskiew.
-              </span>
+  {/* NAGŁÓWEK MOBILE */}
+  <span className="block lg:hidden">
+    <span className="block text-slate-900">
+      Dezynsekcja –
+    </span>
 
-              <span className="hidden lg:block">
-                Profesjonalne odpluskwianie.
-              </span>
-            </h1>
+    <span className="block text-slate-900">
+      skuteczne
+    </span>
+
+    <span className="block text-blue-600">
+      usuwanie pluskiew.
+    </span>
+  </span>
+
+  {/* NAGŁÓWEK DESKTOP */}
+  <span className="hidden lg:block">
+    Skuteczne
+
+    <span className="block text-blue-600">
+      usuwanie pluskiew.
+    </span>
+
+    Profesjonalne odpluskwianie.
+  </span>
+
+</h1>
 
             {/* OPIS TYLKO NA KOMPUTERZE */}
             <p className="mb-8 hidden max-w-xl text-lg leading-relaxed text-slate-600 lg:block">
