@@ -56,6 +56,7 @@ export default function Hero() {
     Skuteczne usuwanie pluskiew.
 
     <span className="block text-blue-600">
+      usuwanie pluskiew.
     </span>
 
     Profesjonalne odpluskwianie.
