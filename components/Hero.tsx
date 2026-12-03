@@ -53,10 +53,9 @@ export default function Hero() {
 
   {/* NAGŁÓWEK DESKTOP */}
   <span className="hidden lg:block">
-    Skuteczne
+    Skuteczne usuwanie pluskiew.
 
     <span className="block text-blue-600">
-      usuwanie pluskiew.
     </span>
 
     Profesjonalne odpluskwianie.
