@@ -49,7 +49,7 @@ export default function Hero() {
 
   {/* NAGŁÓWEK DESKTOP */}
   <span className="hidden lg:block">
-    Skuteczne usuwanie pluskiew.
+    Skuteczne
 
     <span className="block text-blue-600">
       usuwanie pluskiew.
