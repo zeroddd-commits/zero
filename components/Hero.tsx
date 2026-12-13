@@ -211,7 +211,7 @@ export default function Hero() {
 
           <p className="text-sm leading-7 text-slate-700 lg:text-base xl:text-[17px]">
 
-            Świadczymy profesjonalne usługi usuwania pluskiew w{" "}
+            Świadczymy usługi usuwania pluskiew w{" "}
 
             {cities.map((city, index) => (
 

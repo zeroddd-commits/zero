@@ -17,19 +17,16 @@ export default function Whyus() {
             <div className="mt-6 space-y-4 text-zinc-600 leading-relaxed text-base">
 
               <p>
-                <strong>Usuwanie pluskiew</strong> to profesjonalna usługa polegająca na całkowitym zwalczaniu pluskiew domowych z mieszkań, domów, hoteli, akademików oraz innych obiektów.
-                Pluskwy są wyjątkowo uciążliwymi pasożytami żywiącymi się ludzką krwią.
-                Ukrywają się w łóżkach, materacach, ramach łóżek, listwach przypodłogowych, meblach oraz szczelinach ścian, dlatego ich samodzielne usunięcie jest niezwykle trudne.
+                <strong>Odpluskwianie to specjalistyczny</strong> zabieg dezynsekcji, którego celem jest wyeliminowanie pluskiew domowych oraz przerwanie ich cyklu rozwojowego.
               </p>
 
               <p>
-                Skuteczna <strong>dezynsekcja pluskiew</strong> wymaga zastosowania profesjonalnych metod, takich jak opryski ciśnieniowe, zamgławianie ULV czy zwalczanie wysoką temperaturą.
+                Skuteczna <strong>dezynsekcja pluskiew</strong> wymaga zastosowania zaawansowanych metod, takich jak opryski ciśnieniowe, zamgławianie ULV czy zwalczanie wysoką temperaturą.
                 Odpowiednio dobrane preparaty pozwalają zlikwidować zarówno dorosłe osobniki, jak i larwy oraz jaja, dzięki temu skutecznie zwalczamy pluskwy i ograniczamy ryzyko ponownego pojawienia się problemu.
               </p>
 
               <p>
-                Profesjonalne <strong>usuwanie pluskiew</strong> to gwarancja bezpieczeństwa domowników, szybkiej eliminacji szkodników oraz ograniczenia ryzyka ponownej infestacji.
-                Im szybciej zostanie przeprowadzona dezynsekcja, tym łatwiej zatrzymać rozwój kolonii i uniknąć rozprzestrzenienia się owadów na kolejne pomieszczenia.
+            Podczas odpluskwiania szczególną uwagę zwracamy na bezpieczeństwo domowników, skuteczność zabiegu oraz ograniczenie ryzyka ponownego pojawienia się pluskiew.
               </p>
             </div>
           </div>
@@ -55,9 +52,8 @@ export default function Whyus() {
                 Pluskwy najczęściej ukrywają się w materacach, łóżkach, tapicerowanych meblach, listwach przypodłogowych i szczelinach ścian.
                 Z czasem populacja szybko się zwiększa, a problem staje się coraz trudniejszy do opanowania.
               </p>
-
-              <p>
-                Dlatego po zauważeniu pierwszych objawów warto jak najszybciej zamówić profesjonalne zwalczanie pluskiew, które pozwala skutecznie usunąć wszystkie stadia rozwoju owadów.
+<p>
+                Dlatego po zauważeniu pierwszych objawów warto jak najszybciej zamówić zwalczanie pluskiew, które pozwala skutecznie usunąć wszystkie stadia rozwoju owadów.
               </p>
 
               <p>

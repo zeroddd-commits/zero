@@ -20,7 +20,7 @@ export default function PricingPreview() {
       desc: "Chemiczna metoda odpluskwiania",
       featured: false,
       features: [
-        "Profesjonalne zamgławianie ULV",
+        "Zamgławianie ULV",
         "Rozprowadzenie preparatu",
         "Dobór metody do warunków lokalowych",
         "Zalecenia po wykonaniu zabiegu",

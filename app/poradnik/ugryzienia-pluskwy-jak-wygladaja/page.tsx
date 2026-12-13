@@ -123,7 +123,7 @@ const articles = [
   {
     title: "Jak szybko pozbyć się pluskiew?",
     description:
-      "Poznaj profesjonalne metody zwalczania pluskiew domowych.",
+      "Poznaj skuteczne metody zwalczania pluskiew domowych.",
     href: "/poradnik/jak-pozbyc-sie-pluskiew-domowych-szybko",
   },
 ];

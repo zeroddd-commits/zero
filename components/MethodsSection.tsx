@@ -8,7 +8,7 @@ export default function MethodsSection() {
     {
       title: "Zamgławianie ULV",
       type: "Metoda chemiczna",
-      desc: "Zamgławianie ULV polega na rozprowadzaniu profesjonalnego preparatu owadobójczego w postaci bardzo drobnych kropelek. Technika ta umożliwia równomierne rozprowadzenie środka w odpowiednio przygotowanym pomieszczeniu. Zamgławianie stosujemy jako element profesjonalnego zwalczania pluskiew, uwzględniając rozmieszczenie ich kryjówek, wielkość pomieszczeń oraz stopień infestacji.",
+      desc: "Zamgławianie ULV polega na rozprowadzaniu preparatu owadobójczego w postaci bardzo drobnych kropelek. Technika ta umożliwia równomierne rozprowadzenie środka w odpowiednio przygotowanym pomieszczeniu. Zamgławianie stosujemy jako element zwalczania pluskiew, uwzględniając rozmieszczenie ich kryjówek, wielkość pomieszczeń oraz stopień infestacji.",
     },
     {
       title: "Oprysk szczegółowy",
@@ -29,7 +29,7 @@ export default function MethodsSection() {
         {/* HEADER */}
         <div className="max-w-3xl">
           <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
-            Profesjonalne metody odpluskwiania
+           Metody odpluskwiania
           </span>
 
           <h2 className="mt-5 text-3xl font-bold text-zinc-900 sm:text-4xl">
@@ -39,7 +39,7 @@ export default function MethodsSection() {
           <p className="mt-4 leading-7 text-zinc-600">
             Skuteczne usuwanie pluskiew wymaga odpowiedniej wiedzy,
             precyzji oraz właściwego doboru metod dezynsekcji.
-            Wykorzystujemy profesjonalne techniki termiczne
+            Wykorzystujemy techniki termiczne
             i chemiczne, dostosowując sposób odpluskwiania
             do skali problemu, miejsc występowania insektów
             oraz warunków panujących w danym obiekcie.

@@ -27,7 +27,7 @@ export default function StatsSection() {
               <span className="font-semibold text-zinc-900">
                 usuwanie i zwalczanie pluskiew domowych
               </span>.
-              Wykorzystujemy profesjonalne preparaty oraz metody
+              Wykorzystujemy preparaty oraz metody
               odpluskwiania dostosowane do warunków panujących
               w danym obiekcie i stopnia rozprzestrzenienia się
               insektów.
@@ -60,10 +60,7 @@ export default function StatsSection() {
               </div>
 
               <p className="max-w-sm text-right text-sm leading-6 text-zinc-600">
-                Zajmujemy się wyłącznie zwalczaniem pluskiew
-                domowych. Koncentrujemy naszą wiedzę, doświadczenie
-                oraz metody działania na jednym rodzaju szkodnika,
-                aby jak najlepiej odpowiadać na potrzeby klientów.
+Koncentrujemy się na jednym rodzaju szkodnika, dzięki czemu możemy dokładnie poznać jego zachowania, miejsca występowania oraz sposoby zwalczania.
               </p>
             </div>
 

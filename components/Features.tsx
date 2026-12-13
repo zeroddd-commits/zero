@@ -11,7 +11,7 @@ export default function Services() {
 {
   title: "Odpluskwianie mieszkań i domów",
   description:
-    "Profesjonalne usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
   icon: House,
   href: "/#cennik",
 },
@@ -25,7 +25,7 @@ export default function Services() {
     {
       title: "Usuwanie pluskiew dla firm",
       description:
-        "Profesjonalne odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+        "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
       icon: Building2,
       href: "/uslugi/dlafirm",
     },

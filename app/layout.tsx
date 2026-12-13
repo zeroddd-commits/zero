@@ -58,14 +58,14 @@ export const metadata: Metadata = {
     title: "Skuteczne usuwanie pluskiew | ZeroPluskiew.pl",
 
     description:
-      "Profesjonalne odpluskwianie mieszkań, domów i hoteli. Szybkie terminy, dyskretna obsługa i bezpłatna wycena telefoniczna.",
+      "Odpluskwianie mieszkań, domów i hoteli. Szybkie terminy, dyskretna obsługa i bezpłatna wycena telefoniczna.",
 
     images: [
       {
         url: "/images/hero.png",
         width: 1199,
         height: 1312,
-        alt: "ZeroPluskiew.pl – profesjonalne usuwanie pluskiew",
+        alt: "ZeroPluskiew.pl – usuwanie pluskiew",
       },
     ],
   },

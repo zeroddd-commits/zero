@@ -117,7 +117,7 @@ const faq = [
   },
   {
     q: "Jak szybko możecie przyjechać?",
-    a: "Termin realizacji ustalamy indywidualnie, uwzględniając lokalizację klienta oraz dostępność techników. W wielu przypadkach możliwa jest interwencja jeszcze tego samego dnia. Kontakt telefoniczny jest dostępny przez całą dobę.",
+    a: "Termin realizacji ustalamy indywidualnie, uwzględniając lokalizację klienta oraz dostępność techników. W wielu przypadkach możliwa jest interwencja 	jeszcze w dniu zgłoszenia. Kontakt telefoniczny jest dostępny przez całą dobę.",
   },
 ];
 
