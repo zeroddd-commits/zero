@@ -23,9 +23,8 @@ export default function StatsSection() {
             </p>
 
             <p className="mt-4 text-lg leading-7 text-zinc-600">
-              Naszą specjalizacją jest wyłącznie{" "}
               <span className="font-semibold text-zinc-900">
-                usuwanie i zwalczanie pluskiew domowych
+                Usuwanie i zwalczanie pluskiew domowych
               </span>.
               Wykorzystujemy preparaty oraz metody
               odpluskwiania dostosowane do warunków panujących

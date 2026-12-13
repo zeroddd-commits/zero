@@ -69,7 +69,7 @@ Wybór metody uzależniamy od stopnia infestacji oraz specyfiki obiektu. Każdy 
 Profesjonalne usuwanie pluskiew z mieszkań         </h3>
 
               <p className="mt-3 leading-relaxed text-zinc-600">
-               Profesjonalne zwalczanie pluskiew opiera się na sprawdzonych i skutecznych metodach, które umożliwiają eliminację owadów na wszystkich etapach rozwoju – od jaj, przez larwy, aż po dorosłe osobniki.
+               Profesjonalne zwalczanie pluskiew opiera się na sprawdzonych i skutecznych metodach, które umożliwiają eliminację owadów na wszystkich etapach rozwoju – od jaj, przez nimfe, aż po dorosłe osobniki.
               </p>
             </div>
 

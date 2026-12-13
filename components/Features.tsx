@@ -72,7 +72,7 @@ export default function Services() {
                 </p>
 
                 <div className="mt-auto flex items-center gap-2 pt-5 text-sm font-medium text-blue-600">
-                  Zobacz szczegóły
+                  Zobacz cennik
 
                   <ArrowRight
                     size={16}

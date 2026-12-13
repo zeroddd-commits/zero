@@ -19,7 +19,7 @@ export default function Seo() {
               </p>
 
               <p>
-                Stosujemy nowoczesne technologie oraz wieloletnie doświadczenie w branży DDD, co pozwala nam skutecznie eliminować zarówno dorosłe osobniki, jak i larwy oraz jaja pluskiew. Każde zlecenie traktujemy indywidualnie, dobierając odpowiednią metodę działania.
+                Stosujemy nowoczesne technologie oraz wieloletnie doświadczenie w branży DDD, co pozwala nam skutecznie eliminować zarówno dorosłe osobniki, jak i nimf oraz jaja pluskiew. Każde zlecenie traktujemy indywidualnie, dobierając odpowiednią metodę działania.
               </p>
 
               <p>

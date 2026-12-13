@@ -9,7 +9,7 @@ export default function Methods() {
     },
     {
       title: "Metoda termiczna – Biłgoraj",
-      desc: "Rozwiązanie niewymagające chemii. Wysoka temperatura skutecznie usuwa pluskwy, larwy oraz jaja.",
+      desc: "Rozwiązanie niewymagające chemii. Wysoka temperatura skutecznie usuwa pluskwy, nimfy oraz jaja.",
     },
     {
       title: "Zamgławianie ULV – Biłgoraj",

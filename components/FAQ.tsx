@@ -21,7 +21,7 @@ const faqLeft = [
   },
   {
     q: "Ile zabiegów potrzeba, aby pozbyć się pluskiew?",
-    a: "Liczba zabiegów zależy od stopnia zaawansowania problemu oraz zastosowanych metod zwalczania pluskiew. Często konieczne jest wykonanie dwóch lub trzech zabiegów w odpowiednich odstępach czasu. Pozwala to zwalczać również osobniki, które mogły wykluć się z jaj po pierwszej interwencji.",
+    a: "Standardowa usługa odpluskwiania obejmuje dwie wizyty wykonywane w ustalonym odstępie czasu. Podczas pierwszej wizyty oceniamy sytuację i przeprowadzamy zabieg. Podczas drugiej sprawdzamy efekty i wykonujemy kolejny zabieg. Jeżeli sytuacja wymaga dodatkowych działań, omawiamy ich zakres oraz ewentualne koszty z klientem.",
   },
   {
     q: "Jak przygotować mieszkanie do odpluskwiania?",

@@ -13,7 +13,7 @@ export default function MethodsSection() {
     {
       title: "Oprysk szczegółowy",
       type: "Precyzyjna aplikacja preparatu",
-      desc: "Oprysk szczegółowy polega na precyzyjnym nanoszeniu odpowiednio dobranych preparatów owadobójczych w miejscach występowania pluskiew. Szczególną uwagę poświęcamy konstrukcjom łóżek, szczelinom mebli, listwom przypodłogowym oraz innym potencjalnym kryjówkom insektów. W zależności od zastosowanego preparatu metoda może zapewniać również działanie resztkowe po zakończeniu zabiegu.",
+      desc: "Oprysk szczegółowy polega na precyzyjnym nanoszeniu odpowiednio dobranych preparatów owadobójczych w miejscach występowania pluskiew. Szczególną uwagę poświęcamy konstrukcjom łóżek, szczelinom mebli, listwom przypodłogowym oraz innym potencjalnym kryjówkom insektów. W zależności od zastosowanego preparatu metoda może zapewniać również przedłużone działanie preparatu po zakończeniu zabiegu.",
     },
     {
       title: "Metoda łączona – kompleksowe odpluskwianie",

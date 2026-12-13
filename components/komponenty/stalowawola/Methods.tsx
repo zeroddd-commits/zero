@@ -70,7 +70,7 @@ export default function Methods() {
 Profesjonalne zwalczanie pluskiew.          </h3>
 
               <p className="mt-3 leading-relaxed text-zinc-600">
-               Profesjonalne zwalczanie pluskiew wymaga zastosowania sprawdzonych i skutecznych metod, które pozwalają na eliminację owadów na każdym etapie ich rozwoju – od jaj, przez larwy, aż po osobniki dorosłe.
+               Profesjonalne zwalczanie pluskiew wymaga zastosowania sprawdzonych i skutecznych metod, które pozwalają na eliminację owadów na każdym etapie ich rozwoju – od jaj, przez nimfy, aż po osobniki dorosłe.
               </p>
             </div>
 

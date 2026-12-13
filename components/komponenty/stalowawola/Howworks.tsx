@@ -17,7 +17,7 @@ export default function HowWeWork() {
     },
     {
       title: "4. Eliminacja całych kolonii i cyklu rozwojowego",
-      desc: "Usuwamy nie tylko dorosłe osobniki, ale także jaja i larwy, co pozwala skutecznie przerwać cykl rozwojowy i zapobiec nawrotom.",
+      desc: "Usuwamy nie tylko dorosłe osobniki, ale także jaja i nimfy, co pozwala skutecznie przerwać cykl rozwojowy i zapobiec nawrotom.",
     },
     {
       title: "5. Kontrola skuteczności i zalecenia po zabiegu",

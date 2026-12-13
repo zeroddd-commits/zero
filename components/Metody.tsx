@@ -235,8 +235,7 @@ export default function PricingPreview() {
                   Jeżeli zabieg zostanie wykonany, dojazd
                   technika jest wliczony w cenę usługi.
                   Dotyczy to zarówno pierwszej, jak i drugiej
-                  wizyty. Nie pobieramy dodatkowych opłat
-                  za dojazd do wykonanego zabiegu.
+                  wizyty. 
                 </p>
 
               </div>
@@ -257,14 +256,7 @@ export default function PricingPreview() {
                 </h4>
 
                 <p className="mt-2 text-sm leading-6 text-zinc-600">
-                  Jeżeli po przyjeździe nie możemy wykonać
-                  zabiegu, np. z powodu nieprzygotowania
-                  mieszkania lub braku stwierdzonych oznak
-                  obecności pluskiew, pobieramy wyłącznie
-                  opłatę za dojazd w wysokości{" "}
-                  <strong className="font-semibold text-zinc-900">
-                    100 zł.
-                  </strong>
+               Opłata za dojazd w wysokości 100 zł obowiązuje, jeżeli podczas oględzin nie stwierdzimy oznak obecności pluskiew lub wykonanie zabiegu będzie niemożliwe z powodu nieprzygotowania mieszkania przez klienta. Jeżeli zabieg zostanie wykonany, dojazd jest wliczony w jego cenę.
                 </p>
 
               </div>

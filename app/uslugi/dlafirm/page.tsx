@@ -793,7 +793,7 @@ export default function ForCompanies() {
               {[
                 {
                   q: "Ile kosztuje usuwanie pluskiew w hotelu?",
-                  a: "Koszt zależy od liczby pomieszczeń, stopnia rozprzestrzenienia się pluskiew oraz zakresu niezbędnych zabiegów. Przygotowujemy indywidualną, bezpłatną wycenę dla każdego obiektu.",
+                  a: "Cena pojedynczego zabiegu usuwania pluskiew zaczyna się od 400 zł, a w przypadku metody łączonej od 450 zł. Standardowa usługa obejmuje dwie wizyty, których łączny koszt wynosi odpowiednio od 800 zł lub od 900 zł. Dojazd jest wliczony w cenę wykonanego zabiegu. Dokładną wycenę przedstawiamy telefonicznie przed umówieniem terminu.",
                 },
                 {
                   q: "Czy obsługujecie pilne zgłoszenia?",

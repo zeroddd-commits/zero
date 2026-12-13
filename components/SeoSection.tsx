@@ -21,8 +21,8 @@ export default function SeoSection() {
 </p>
 
               <p>
-                Wykonujemy profesjonalne <strong>usuwanie pluskiew</strong> w Stalowej Woli, Rzeszowie oraz Lublinie.
-                Stosujemy skuteczne metody eliminacji dorosłych osobników, larw i jaj.
+               <strong>	Usuwamy pluskwy</strong> w Stalowej Woli, Rzeszowie oraz Lublinie.
+                Stosujemy skuteczne metody eliminacji dorosłych osobników, nimf  i jaj.
               </p>
 
               <p>
@@ -77,8 +77,7 @@ export default function SeoSection() {
 
             <div className="mt-6 space-y-4 text-zinc-600 leading-relaxed">
 <p>
-  Każde zgłoszenie rozpoczynamy od dokładnej analizy sytuacji, obejmującej ocenę stopnia
-  infestacji oraz identyfikację miejsc występowania pluskiew. Na tej podstawie dobieramy
+  Każde zgłoszenie rozpoczynamy od dokładnej analizy sytuacji, obejmującej ocenę skali problemu oraz identyfikację miejsc występowania pluskiew. Na tej podstawie dobieramy
   najskuteczniejszą metodę zwalczania, dostosowaną do konkretnego przypadku i warunków w lokalu.
 </p>
 
@@ -89,7 +88,7 @@ export default function SeoSection() {
 
 <p>
   Po zakończonym zabiegu przekazujemy szczegółowe zalecenia, które pomagają ograniczyć
-  ryzyko ponownego pojawienia się pluskiew oraz wspierają utrzymanie długotrwałego efektu.
+  ryzyko ponownego pojawienia się pluskiew oraz	pomagają utrzymać efekty zabiegu.
 
               </p>
             </div>

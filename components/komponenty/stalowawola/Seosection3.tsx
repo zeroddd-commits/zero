@@ -26,7 +26,7 @@ export default function Seo() {
                 Dzięki nowoczesnym technologiom oraz doświadczeniu zapewniamy
                 realne efekty i bezpieczeństwo dla domowników. Wykonujemy
                 profesjonalne <strong>usuwanie pluskiew</strong>, eliminując
-                dorosłe osobniki, larwy oraz jaja.
+                dorosłe osobniki, nimfy oraz jaja.
               </p>
 
               <p>

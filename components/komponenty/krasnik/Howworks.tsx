@@ -17,7 +17,7 @@ export default function HowWeWork() {
     },
     {
       title: "4. Eliminacja wszystkich stadiów rozwoju owadów",
-      desc: "Zwalczamy nie tylko dorosłe osobniki, ale również jaja oraz larwy, co pozwala skutecznie przerwać cykl życia pluskiew i ograniczyć ryzyko ich ponownego pojawienia się.",
+      desc: "Zwalczamy nie tylko dorosłe osobniki, ale również jaja oraz nimfy, co pozwala skutecznie przerwać cykl życia pluskiew i ograniczyć ryzyko ich ponownego pojawienia się.",
     },
     {
       title: "5. Kontrola efektów i zalecenia po zabiegu",

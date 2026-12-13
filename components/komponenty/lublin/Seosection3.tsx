@@ -19,7 +19,7 @@ Dlaczego ZeroPluskiew.pl to skuteczny wybór w walce z pluskwami?            </h
               </p>
 
               <p>
-               Korzystamy z nowoczesnych technologii oraz wieloletniego doświadczenia, co pozwala nam osiągać skuteczne i bezpieczne rezultaty dla domowników. Realizujemy kompleksowe zwalczanie pluskiew, obejmujące eliminację dorosłych osobników, larw oraz jaj.
+               Korzystamy z nowoczesnych technologii oraz wieloletniego doświadczenia, co pozwala nam osiągać skuteczne i bezpieczne rezultaty dla domowników. Realizujemy kompleksowe zwalczanie pluskiew, obejmujące eliminację dorosłych osobników, nimf oraz jaj.
               </p>
 
               <p>

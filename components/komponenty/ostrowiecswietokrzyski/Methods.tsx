@@ -5,7 +5,7 @@ export default function Methods() {
   const methods = [
     {
       title: "Metoda łączona",
-      desc: "To kompleksowe podejście stosowane przy zwalczaniu pluskiew w Ostrowcu Świętokrzyskim. Łączy oprysk chemiczny, zamgławianie ULV oraz – w zależności od sytuacji – metody termiczne. Dzięki temu możliwe jest jednoczesne działanie na dorosłe osobniki, larwy oraz jaja ukryte w trudno dostępnych miejscach. Takie połączenie technologii znacząco zwiększa skuteczność całego procesu i ogranicza ryzyko nawrotu infestacji.",
+      desc: "To kompleksowe podejście stosowane przy zwalczaniu pluskiew w Ostrowcu Świętokrzyskim. Łączy oprysk chemiczny, zamgławianie ULV oraz – w zależności od sytuacji – metody termiczne. Dzięki temu możliwe jest jednoczesne działanie na dorosłe osobniki, nimfy oraz jaja ukryte w trudno dostępnych miejscach. Takie połączenie technologii znacząco zwiększa skuteczność całego procesu i ogranicza ryzyko nawrotu infestacji.",
     },
     {
       title: "Zamgławianie ULV",

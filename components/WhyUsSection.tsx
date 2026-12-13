@@ -8,7 +8,7 @@ export default function WhyUsSection() {
   const items = [
     {
       title: "Specjalizacja w usuwaniu pluskiew",
-      desc: "Koncentrujemy się wyłącznie na zwalczaniu pluskiew domowych. Dobieramy profesjonalne metody odpluskwiania do skali problemu, miejsc bytowania insektów oraz warunków panujących w danym obiekcie.",
+      desc: "Koncentrujemy się wyłącznie na zwalczaniu pluskiew domowych. Dobieramy profesjonalne metody odpluskwiania do skali problemu, miejsc bytowania insektów oraz warunków w lokalu.",
       icon: Target,
     },
     {
