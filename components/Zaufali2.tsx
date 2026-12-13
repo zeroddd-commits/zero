@@ -99,8 +99,7 @@ Koncentrujemy się na jednym rodzaju szkodnika, dzięki czemu możemy dokładnie
               <p className="max-w-sm text-right text-sm leading-6 text-zinc-600">
                 Jesteśmy dostępni telefonicznie przez całą dobę,
                 również w weekendy. W wielu przypadkach możemy
-                wykonać zabieg odpluskwiania jeszcze tego samego
-                dnia od zgłoszenia.
+                wykonać zabieg odpluskwiania jeszcze w dniu zgłoszenia.
               </p>
             </div>
 

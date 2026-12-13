@@ -1,14 +1,21 @@
-import { Check, Phone } from "lucide-react";
+import {
+  Check,
+  Phone,
+  CalendarDays,
+  Car,
+  Info,
+} from "lucide-react";
 
 export default function PricingPreview() {
   const prices = [
     {
       title: "Oprysk szczegółowy",
       price: "Od 400 zł / zabieg",
+      total: "Dwie wizyty od 800 zł",
       desc: "Precyzyjne zwalczanie pluskiew",
       featured: false,
       features: [
-        "Inspekcja miejsc bytowania pluskiew",
+        "Inspekcja miejsc występowania pluskiew",
         "Indywidualny dobór preparatu",
         "Precyzyjny oprysk kontaktowy",
         "Zalecenia po wykonaniu zabiegu",
@@ -17,18 +24,20 @@ export default function PricingPreview() {
     {
       title: "Zamgławianie ULV",
       price: "Od 400 zł / zabieg",
+      total: "Dwie wizyty od 800 zł",
       desc: "Chemiczna metoda odpluskwiania",
       featured: false,
       features: [
-        "Zamgławianie ULV",
-        "Rozprowadzenie preparatu",
-        "Dobór metody do warunków lokalowych",
+        "Inspekcja pomieszczeń",
+        "Indywidualny dobór preparatu",
+        "Zamgławianie pomieszczeń",
         "Zalecenia po wykonaniu zabiegu",
       ],
     },
     {
       title: "Parowanie",
       price: "Od 400 zł / zabieg",
+      total: "Dwie wizyty od 800 zł",
       desc: "Termiczne zwalczanie pluskiew",
       featured: false,
       features: [
@@ -41,13 +50,14 @@ export default function PricingPreview() {
     {
       title: "Metoda łączona",
       price: "Od 450 zł / zabieg",
+      total: "Dwie wizyty od 900 zł",
       desc: "Kompleksowe usuwanie pluskiew",
       featured: true,
       features: [
         "Połączenie kilku metod zwalczania",
         "Indywidualny plan odpluskwiania",
-        "Działanie w miejscach bytowania",
-        "Dobór liczby zabiegów do problemu",
+        "Inspekcja miejsc występowania pluskiew",
+        "Zalecenia po wykonaniu zabiegu",
       ],
     },
   ];
@@ -59,7 +69,7 @@ export default function PricingPreview() {
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
-        {/* HEADER */}
+        {/* NAGŁÓWEK */}
         <div className="mb-10 max-w-3xl">
 
           <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
@@ -71,11 +81,12 @@ export default function PricingPreview() {
           </h2>
 
           <p className="mt-4 text-base leading-7 text-zinc-600">
-            Koszt odpluskwiania zależy od powierzchni
-            mieszkania, liczby pomieszczeń, stopnia
-            rozprzestrzenienia się pluskiew oraz zastosowanej
-            metody. Oferujemy bezpłatną wycenę telefoniczną
-            jeszcze przed umówieniem zabiegu.
+            Koszt odpluskwiania zależy od powierzchni mieszkania,
+            liczby pomieszczeń, skali problemu oraz wybranej
+            metody. Pełna usługa obejmuje dwie wizyty.
+            Dokładną wycenę przedstawiamy bezpłatnie podczas
+            rozmowy telefonicznej, jeszcze przed ustaleniem
+            terminu zabiegu.
           </p>
 
           <a
@@ -85,11 +96,14 @@ export default function PricingPreview() {
             <Phone size={18} />
             Zadzwoń: 572 512 543
           </a>
+
         </div>
 
-        {/* GRID */}
+        {/* KARTY CENNIKA */}
         <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+
           {prices.map((item) => (
+
             <div
               key={item.title}
               className={`relative flex h-full flex-col rounded-2xl bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
@@ -99,7 +113,7 @@ export default function PricingPreview() {
               }`}
             >
 
-              {/* TITLE */}
+              {/* TYTUŁ */}
               <h3 className="text-xl font-bold text-zinc-900">
                 {item.title}
               </h3>
@@ -108,23 +122,32 @@ export default function PricingPreview() {
                 {item.desc}
               </p>
 
-              {/* PRICE */}
-              <div className="mt-5 flex min-h-[65px] items-center">
+              {/* CENA */}
+              <div className="mt-5 flex min-h-[65px] flex-col justify-center">
+
                 <p className="text-2xl font-extrabold text-blue-600">
                   {item.price}
                 </p>
+
+                <p className="mt-1 text-sm font-medium text-zinc-500">
+                  {item.total}
+                </p>
+
               </div>
 
               {/* SEPARATOR */}
               <div className="my-4 h-px bg-zinc-200" />
 
-              {/* FEATURES */}
+              {/* ZAKRES USŁUGI */}
               <ul className="space-y-4 text-sm text-zinc-600">
+
                 {item.features.map((feature) => (
+
                   <li
                     key={feature}
                     className="flex items-start gap-2"
                   >
+
                     <Check
                       size={17}
                       className="mt-0.5 shrink-0 text-blue-600"
@@ -133,12 +156,16 @@ export default function PricingPreview() {
                     <span className="leading-6">
                       {feature}
                     </span>
+
                   </li>
+
                 ))}
+
               </ul>
 
-              {/* CTA */}
+              {/* PRZYCISK */}
               <div className="mt-auto pt-8">
+
                 <a
                   href="tel:+48572512543"
                   className={`block w-full rounded-xl px-4 py-3 text-center text-sm font-semibold transition ${
@@ -149,27 +176,103 @@ export default function PricingPreview() {
                 >
                   Zapytaj o wycenę
                 </a>
+
               </div>
 
             </div>
+
           ))}
+
         </div>
 
-        {/* INFORMACJA POD CENNIKIEM */}
-        <div className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-6">
-          <h3 className="font-semibold text-zinc-900">
-            Od czego zależy cena odpluskwiania?
+        {/* ZASADY REALIZACJI USŁUGI */}
+        <div className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 lg:p-8">
+
+          <h3 className="text-xl font-bold text-zinc-900">
+            Co warto wiedzieć przed umówieniem wizyty?
           </h3>
 
-          <p className="mt-2 text-sm leading-7 text-zinc-600">
-            Każdy przypadek występowania pluskiew jest inny.
-            Na koszt usługi wpływa metraż mieszkania,
-            liczba pomieszczeń, stopień rozprzestrzenienia się
-            insektów oraz zakres niezbędnych zabiegów.
-            Podczas bezpłatnej rozmowy telefonicznej pomożemy
-            dobrać odpowiednią metodę i przedstawimy
-            indywidualną wycenę.
-          </p>
+          <div className="mt-6 grid gap-8 md:grid-cols-3">
+
+            {/* DWIE WIZYTY */}
+            <div className="flex items-start gap-4">
+
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                <CalendarDays size={22} />
+              </div>
+
+              <div>
+
+                <h4 className="font-semibold text-zinc-900">
+                  Dwie wizyty
+                </h4>
+
+                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                  Pełna usługa odpluskwiania obejmuje dwa
+                  zabiegi wykonywane w ustalonym odstępie
+                  czasu. Każda wizyta jest rozliczana osobno,
+                  zgodnie z przedstawioną wcześniej wyceną.
+                </p>
+
+              </div>
+
+            </div>
+
+            {/* DOJAZD */}
+            <div className="flex items-start gap-4">
+
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                <Car size={22} />
+              </div>
+
+              <div>
+
+                <h4 className="font-semibold text-zinc-900">
+                  Dojazd w cenie zabiegu
+                </h4>
+
+                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                  Jeżeli zabieg zostanie wykonany, dojazd
+                  technika jest wliczony w cenę usługi.
+                  Dotyczy to zarówno pierwszej, jak i drugiej
+                  wizyty. Nie pobieramy dodatkowych opłat
+                  za dojazd do wykonanego zabiegu.
+                </p>
+
+              </div>
+
+            </div>
+
+            {/* OPŁATA ZA DOJAZD */}
+            <div className="flex items-start gap-4">
+
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
+                <Info size={22} />
+              </div>
+
+              <div>
+
+                <h4 className="font-semibold text-zinc-900">
+                  Kiedy dojazd kosztuje 100 zł?
+                </h4>
+
+                <p className="mt-2 text-sm leading-6 text-zinc-600">
+                  Jeżeli po przyjeździe nie możemy wykonać
+                  zabiegu, np. z powodu nieprzygotowania
+                  mieszkania lub braku stwierdzonych oznak
+                  obecności pluskiew, pobieramy wyłącznie
+                  opłatę za dojazd w wysokości{" "}
+                  <strong className="font-semibold text-zinc-900">
+                    100 zł.
+                  </strong>
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
       </div>

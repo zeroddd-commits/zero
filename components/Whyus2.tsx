@@ -17,7 +17,7 @@ export default function Whyus() {
             <div className="mt-6 space-y-4 text-zinc-600 leading-relaxed text-base">
 
               <p>
-                <strong>Odpluskwianie to specjalistyczny</strong> zabieg dezynsekcji, którego celem jest wyeliminowanie pluskiew domowych oraz przerwanie ich cyklu rozwojowego.
+                <strong>Dobieramy metody zwalczania </strong> do poszczególnych stadiów rozwoju pluskiew. W razie potrzeby planujemy kolejne zabiegi, aby ograniczyć ryzyko ponownego pojawienia się problemu.
               </p>
 
               <p>
