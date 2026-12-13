@@ -69,37 +69,43 @@ export default function Whyus() {
 
         </div>
 
-        {/* ZDJĘCIA POD SPODEM */}
-        <div className="mt-16 grid gap-6 md:grid-cols-3">
+{/* ZDJĘCIA POD SPODEM */}
+<div className="mt-16 grid gap-6 md:grid-cols-3">
 
-          <div className="relative w-full h-64 overflow-hidden rounded-xl shadow-md">
-            <Image
-              src="/images/pluskwy_rzeszów.png"
-              alt="Pluskwy Rzeszów"
-              fill
-              className="object-cover"
-            />
-          </div>
+  {/* ZDJĘCIE 1 */}
+  <div className="relative w-full h-64 overflow-hidden rounded-xl shadow-md">
+    <Image
+      src="/images/odpluskwianie-mieszkania.png"
+      alt="Technik podczas odpluskwiania mieszkania"
+      fill
+      sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 390px"
+      className="object-cover"
+    />
+  </div>
 
-          <div className="relative w-full h-64 overflow-hidden rounded-xl shadow-md">
-            <Image
-              src="/images/pluskwy_rzeszów_12.png"
-              alt="Pluskwy Rzeszów 1"
-              fill
-              className="object-cover"
-            />
-          </div>
+  {/* ZDJĘCIE 2 */}
+  <div className="relative w-full h-64 overflow-hidden rounded-xl shadow-md">
+    <Image
+      src="/images/zamglawianie-lozka-na-pluskwy.png"
+      alt="Zamgławianie wnętrza łóżka podczas zwalczania pluskiew domowych"
+      fill
+      sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 390px"
+      className="object-cover"
+    />
+  </div>
 
-          <div className="relative w-full h-64 overflow-hidden rounded-xl shadow-md">
-            <Image
-              src="/images/pluskwy_rzeszów_2.png"
-              alt="Pluskwy Rzeszów 2"
-              fill
-              className="object-cover"
-            />
-          </div>
+  {/* ZDJĘCIE 3 */}
+  <div className="relative w-full h-64 overflow-hidden rounded-xl shadow-md">
+    <Image
+      src="/images/metody-zwalczania-pluskiew.png"
+      alt="Oprysk pod łóżkiem, ślady pluskiew na materacu oraz zamgławianie łóżka"
+      fill
+      sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 390px"
+      className="object-cover"
+    />
+  </div>
 
-        </div>
+</div>
 
       </div>
     </section>

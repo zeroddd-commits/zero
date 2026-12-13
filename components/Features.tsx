@@ -38,7 +38,7 @@ export default function Services() {
         {/* HEADER */}
         <div className="mb-10 max-w-3xl">
           <h2 className="text-3xl font-bold text-zinc-900">
-            Profesjonalne usuwanie pluskiew
+            Komu pomagamy w zwalczaniu pluskiew?
           </h2>
 
           <p className="mt-3 text-base leading-7 text-zinc-600">

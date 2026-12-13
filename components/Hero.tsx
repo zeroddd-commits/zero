@@ -130,8 +130,8 @@ export default function Hero() {
                 src="/images/hero.png"
                 alt="Pluskwa domowa, ślady ugryzień oraz profesjonalny zabieg odpluskwiania"
                 className="block h-auto w-full object-contain"
-                width={1648}
-                height={928}
+                width={1199}
+                height={1312}
                 fetchPriority="high"
               />
 

@@ -51,7 +51,7 @@ export default function StatsSection() {
             <div className="flex items-start justify-between gap-6 border-b border-zinc-200 pb-5">
               <div className="shrink-0">
                 <p className="text-4xl font-black text-blue-600">
-                  100 %
+                  100%
                 </p>
 
                 <p className="mt-1 font-semibold text-zinc-900">
