@@ -24,7 +24,7 @@ export default function Whyus() {
 
               <p>
                 Skuteczna <strong>dezynsekcja pluskiew</strong> wymaga zastosowania profesjonalnych metod, takich jak opryski ciśnieniowe, zamgławianie ULV czy zwalczanie wysoką temperaturą.
-                Odpowiednio dobrane preparaty pozwalają zlikwidować zarówno dorosłe osobniki, jak i larwy oraz jaja, dzięki czemu problem nie powraca.
+                Odpowiednio dobrane preparaty pozwalają zlikwidować zarówno dorosłe osobniki, jak i larwy oraz jaja, dzięki temu skutecznie zwalczamy pluskwy i ograniczamy ryzyko ponownego pojawienia się problemu.
               </p>
 
               <p>

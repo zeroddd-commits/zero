@@ -6,7 +6,7 @@ export default function Whyus() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
 
         <h2 className="text-3xl font-extrabold text-zinc-900 leading-tight">
-          Dezynsekcja – skuteczne zwalczanie pluskiew i szkodników
+          Dezynsekcja – skuteczne zwalczanie pluskiew.
         </h2>
 
         <div className="mt-10 space-y-10 text-zinc-600 leading-relaxed text-base">
@@ -21,7 +21,7 @@ export default function Whyus() {
 
 Objawy obecności pluskiew to przede wszystkim swędzące ukąszenia pojawiające się nocą, drobne plamki krwi na pościeli oraz charakterystyczne czarne kropki (odchody) na materacu i ramach łóżka. W zaawansowanych przypadkach można zauważyć również żywe osobniki w szczelinach mebli i łóżek.
 
-Skuteczna dezynsekcja w bloku wymaga dokładnej inspekcji wszystkich mieszkań oraz zastosowania metod takich jak oprysk chemiczny, zamgławianie ULV oraz parowanie wysokotemperaturowe. Kluczowe jest równoczesne działanie w wielu lokalach, ponieważ leczenie tylko jednego mieszkania zwykle nie rozwiązuje problemu i prowadzi do szybkiego nawrotu infestacji.
+Skuteczna dezynsekcja w bloku wymaga dokładnej inspekcji wszystkich mieszkań oraz zastosowania metod takich jak oprysk chemiczny, zamgławianie ULV oraz parowanie wysokotemperaturowe. Kluczowe jest równoczesne działanie w wielu lokalach, ponieważ dezynsekcja tylko jednego mieszkania zwykle nie rozwiązuje problemu i prowadzi do szybkiego nawrotu infestacji.
             </p>
           </div>
 
@@ -77,7 +77,7 @@ Istotną rolę odgrywa także edukacja użytkowników przestrzeni mieszkalnych i
 
 Najskuteczniejsze podejście polega na jednoczesnym przeprowadzeniu dezynsekcji w całym pionie lub klatce schodowej. Dzięki temu eliminuje się wszystkie potencjalne źródła problemu, a nie tylko jego pojedyncze ogniska. Wspólnoty mieszkaniowe odgrywają tu rolę organizacyjną, koordynując działania mieszkańców oraz specjalistów.
 
-Dobrze zaplanowana akcja obejmuje również monitoring po zabiegu oraz kontrole kontrolne, które pozwalają upewnić się, że problem został całkowicie usunięty. Takie podejście znacząco zwiększa skuteczność i ogranicza ryzyko nawrotów infestacji w budynku.
+Dobrze zaplanowana akcja obejmuje również monitoring po zabiegu oraz wizyty kontrolne, które pozwalają upewnić się, że problem został całkowicie usunięty. Takie podejście znacząco zwiększa skuteczność i ogranicza ryzyko nawrotów infestacji w budynku.
             </p>
           </div>
 

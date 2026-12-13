@@ -19,16 +19,15 @@ export default function Home() {
       <Hero />
       <Zaufali2 />
       <TextSeo />
+      <Metody />
+      <MethodsSection />
       <Features />
       <Whyus2 />
       <Seo />
       <WhyUsSection />
-      <MethodsSection />
       <SafetySection />
       <Miasta />
-      <Metody />
       <ImageScroller />
-      <Whyus />
       <FAQ />
     </>
   );

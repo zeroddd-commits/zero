@@ -17,7 +17,7 @@ export default function SeoSection() {
             <div className="mt-6 space-y-4 text-zinc-600 leading-relaxed">
 <p>
   Pojawienie się <strong>pluskiew domowych</strong> nie jest związane z higieną.
-  Najczęściej trafiają do mieszkań przez walizki, ubrania, meble używane, a także w trakcie podróży lub przemieszczania się między lokalami w budynkach wielorodzinnych. Mogą również migrować przez szczeliny w ścianach, instalacjach elektrycznych czy wentylacyjnych, co sprawia, że łatwo rozprzestrzeniają się pomiędzy sąsiednimi mieszkaniami. Nawet bardzo czyste i zadbane wnętrza nie są w stanie całkowicie uchronić się przed ich obecnością.
+  Najczęściej trafiają do mieszkań przez walizki, ubrania, używane meble , a także w trakcie podróży lub przemieszczania się między lokalami w budynkach wielorodzinnych. Mogą również migrować przez szczeliny w ścianach, instalacjach elektrycznych czy wentylacyjnych, co sprawia, że łatwo rozprzestrzeniają się pomiędzy sąsiednimi mieszkaniami. Nawet bardzo czyste i zadbane wnętrza nie są w stanie całkowicie uchronić się przed ich obecnością.
 </p>
 
               <p>
