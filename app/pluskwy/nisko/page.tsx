@@ -1,26 +1,63 @@
+import type { Metadata } from "next";
+
 import Hero from "@/components/komponenty/nisko/Hero";
-import Seosection from "@/components/komponenty/nisko/seosection";
-import Seosection2 from "@/components/komponenty/nisko/seosection2";
-import Howworks from "@/components/komponenty/nisko/Howworks";
-import Methods from "@/components/komponenty/nisko/Methods";
-import Price from "@/components/komponenty/nisko/Price";
-import Pytania from "@/components/komponenty/nisko/Pytania";
-import Seosection3 from "@/components/komponenty/nisko/Seosection3";
-import CTASection from "@/components/komponenty/nisko/CTASection";
-import Miasta from "@/components//Miasta";
+import WhyUsSection from "@/components/komponenty/nisko/WhyUsSection";
+import TextSeo from "@/components/komponenty/nisko/TextSeo";
+import Metody from "@/components/komponenty/nisko/Metody";
+import MethodsSection from "@/components/komponenty/nisko/MethodsSection";
+import Whyus2 from "@/components/komponenty/nisko/Whyus2";
+import SafetySection from "@/components/komponenty/nisko/SafetySection";
+import Seo from "@/components/komponenty/nisko/seo";
+import FAQ from "@/components/komponenty/nisko/faq";
+
+// SEO – Nisko
+const url = "https://www.zeropluskiew.pl/pluskwy/nisko";
+const image = "https://www.zeropluskiew.pl/images/hero.png";
+const socialTitle = "Usuwanie pluskiew w Nisku | ZeroPluskiew.pl";
+const description =
+  "Odpluskwianie mieszkań i domów w Nisku i okolicach. Od 400 zł za zabieg, dwie wizyty od 800 zł. Bezpłatna wycena telefoniczna 24/7.";
+
+export const metadata: Metadata = {
+  title: "Usuwanie pluskiew w Nisku – od 400 zł za zabieg",
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    title: socialTitle,
+    description,
+    url,
+    siteName: "ZeroPluskiew.pl",
+    locale: "pl_PL",
+    type: "website",
+    images: [
+      {
+        url: image,
+        width: 1199,
+        height: 1312,
+        alt: "Usuwanie pluskiew w Nisku",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: socialTitle,
+    description,
+    images: [image],
+  },
+};
+
+// Podstrona – Nisko
 export default function Page() {
   return (
-    <main>
+    <>
       <Hero />
-      <Seosection />
-      <Seosection2 />
-      <Howworks />
-      <Methods />
-      <Price />
-      <Pytania />
-      <Seosection3 />
-      <Miasta />
-      <CTASection />
-    </main>
+      <WhyUsSection />
+      <TextSeo />
+      <Metody />
+      <MethodsSection />
+      <Whyus2 />
+      <SafetySection />
+      <Seo />
+      <FAQ />
+    </>
   );
 }

@@ -1,26 +1,63 @@
+import type { Metadata } from "next";
+
 import Hero from "@/components/komponenty/krasnik/Hero";
-import Seosection from "@/components/komponenty/krasnik/seosection";
-import Seosection2 from "@/components/komponenty/krasnik/seosection2";
-import Howworks from "@/components/komponenty/krasnik/Howworks";
-import Methods from "@/components/komponenty/krasnik/Methods";
-import Price from "@/components/komponenty/krasnik/Price";
-import Pytania from "@/components/komponenty/krasnik/Pytania";
-import Seosection3 from "@/components/komponenty/krasnik/Seosection3";
-import CTASection from "@/components/komponenty/krasnik/CTASection";
-import Miasta from "@/components//Miasta";
+import WhyUsSection from "@/components/komponenty/krasnik/WhyUsSection";
+import TextSeo from "@/components/komponenty/krasnik/TextSeo";
+import Metody from "@/components/komponenty/krasnik/Metody";
+import MethodsSection from "@/components/komponenty/krasnik/MethodsSection";
+import Whyus2 from "@/components/komponenty/krasnik/Whyus2";
+import SafetySection from "@/components/komponenty/krasnik/SafetySection";
+import Seo from "@/components/komponenty/krasnik/seo";
+import FAQ from "@/components/komponenty/krasnik/faq";
+
+// SEO – Kraśnik
+const url = "https://www.zeropluskiew.pl/pluskwy/krasnik";
+const image = "https://www.zeropluskiew.pl/images/hero.png";
+const socialTitle = "Usuwanie pluskiew w Kraśniku | ZeroPluskiew.pl";
+const description =
+  "Zwalczanie pluskiew w mieszkaniach i domach w Kraśniku i okolicach. Od 400 zł za zabieg, dwie wizyty od 800 zł. Bezpłatna wycena telefoniczna 24/7.";
+
+export const metadata: Metadata = {
+  title: "Usuwanie pluskiew w Kraśniku – od 400 zł za zabieg",
+  description,
+  alternates: { canonical: url },
+  openGraph: {
+    title: socialTitle,
+    description,
+    url,
+    siteName: "ZeroPluskiew.pl",
+    locale: "pl_PL",
+    type: "website",
+    images: [
+      {
+        url: image,
+        width: 1199,
+        height: 1312,
+        alt: "Usuwanie pluskiew w Kraśniku",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: socialTitle,
+    description,
+    images: [image],
+  },
+};
+
+// Podstrona – Kraśnik
 export default function Page() {
   return (
-    <main>
+    <>
       <Hero />
-      <Seosection />
-      <Seosection2 />
-      <Howworks />
-      <Methods />
-      <Price />
-      <Pytania />
-      <Seosection3 />
-      <Miasta />
-      <CTASection />
-    </main>
+      <WhyUsSection />
+      <TextSeo />
+      <Metody />
+      <MethodsSection />
+      <Whyus2 />
+      <SafetySection />
+      <Seo />
+      <FAQ />
+    </>
   );
 }
