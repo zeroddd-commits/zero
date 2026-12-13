@@ -86,6 +86,10 @@ const links = [
     name: "FAQ",
     href: "/#faq",
   },
+  {
+    name: "Kontakt",
+    href: "/kontakt",
+  },
 ];
 
 export default function Navbar() {
