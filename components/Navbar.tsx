@@ -148,8 +148,8 @@ const css = `
   .zpn .zn-panel {border:0;padding:6px 0;box-shadow:none;max-height:none;overflow:visible}
 }
 @media(max-width:600px) {
-  .zpn .zn-wrap {padding:0 16px;gap:8px}
-  .zpn .zn-logo {gap:0;margin-left:-9px}
+  .zpn .zn-wrap {padding:0 16px 0 18px;gap:8px}
+  .zpn .zn-logo {gap:0;margin-left:0}
   .zpn .zn-logo img {width:46px;height:46px}
   .zpn .zn-logo b {font-size:17px}
   .zpn .zn-logo small,.zpn .zn-price svg {display:none}
@@ -157,7 +157,7 @@ const css = `
   .zpn .zn-cities .zn-list {grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:369px) {
-  .zpn .zn-wrap {padding:0 10px;gap:5px}
+  .zpn .zn-wrap {padding:0 10px 0 18px;gap:5px}
   .zpn .zn-price span {display:none}
   .zpn .zn-price {text-transform:capitalize}
   .zpn .zn-logo b {font-size:15px}
@@ -270,7 +270,7 @@ export default function Navbar() {
           {links.map(link => <Link key={link.href} className="zn-top" href={link.href} onClick={close}>{link.name}</Link>)}
         </nav>
         <Link className="zn-price" href="/#cennik" onClick={close} aria-label="Zobacz ceny">
-          <span>Zobacz</span>ceny<ChevronRight size={17} aria-hidden="true" />
+          <span>Zobacz</span>Cennik<ChevronRight size={17} aria-hidden="true" />
         </Link>
       </div>
     </header>
