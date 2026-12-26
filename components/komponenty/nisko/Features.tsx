@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Domy i mieszkania",
+    description: "W domu z kilkoma sypialniami ważne jest, gdzie śpią domownicy. Podczas rozmowy ustalimy, które miejsca warto obejrzeć.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Kwatery i noclegi",
+    description: "Jeśli w pokoju jest kilka łóżek, powiedz nam, przy którym znaleziono owada. Ustalimy, jak przygotować pokój do kontroli.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Firmy i zakłady pracy",
+    description: "Przy zgłoszeniu z zakładu pracy wskaż konkretne pomieszczenie, na przykład szatnię lub pokój socjalny. Uzgodnimy zakres oględzin.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Zwalczanie pluskiew <span>w Nisku</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          Obsługujemy Nisko i okoliczne miejscowości. Gdy dzwonisz w sprawie domu,
+          kwatery lub firmy, podaj miejscowość i liczbę pomieszczeń, które chcesz
+          zgłosić.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

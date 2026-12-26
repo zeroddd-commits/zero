@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Mieszkania i domy",
+    description: "Nie masz pewności, czy to pluskwa? Przed wizytą możesz przesłać zdjęcie owada znalezionego przy łóżku lub na kanapie.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Pokoje gościnne i hotele",
+    description: "Ustalimy z gospodarzem, które pokoje wymagają sprawdzenia i kiedy można je udostępnić na czas zabiegu.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Firmy i instytucje",
+    description: "Jeżeli z pomieszczenia korzysta kilka osób, ustalimy z administratorem, kto przygotuje lokal i przekaże zalecenia pracownikom.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Odpluskwianie <span>w Leżajsku</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          W Leżajsku i okolicach możesz zgłosić problem we własnym domu,
+          wynajmowanym pokoju lub lokalu firmy. Przy pierwszej rozmowie wystarczy
+          opisać, co udało się zauważyć.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

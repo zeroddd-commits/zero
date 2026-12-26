@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Mieszkania na wynajem i domy",
+    description: "Jeśli dzielisz mieszkanie z innymi osobami, powiedz, w których pokojach zauważono ślady. Pomożemy ustalić zakres oględzin.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Apartamenty i hotele",
+    description: "Przy kilku lokalach podaj adresy i numery apartamentów, których dotyczy zgłoszenie. Omówimy dostęp do każdego z nich.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Biura i lokale usługowe",
+    description: "Zapytamy o godziny pracy biura lub lokalu i o miejsca, w których znaleziono owady. Na tej podstawie zaplanujemy wizytę.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Komu pomagamy <span>w Lublinie?</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          Wynajmujesz pokój w Lublinie, zarządzasz apartamentami czy prowadzisz
+          firmę? Przy zgłoszeniu podaj dzielnicę i opisz, gdzie pojawiły się ślady
+          pluskiew.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

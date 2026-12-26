@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Mieszkania i domy",
+    description: "Jeśli ślady widać przy łóżku, powiedz nam też o innych miejscach, w których śpią domownicy. Ustalimy, co trzeba sprawdzić.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Pensjonaty i hotele",
+    description: "Przy zgłoszeniu podaj liczbę pokoi i wskaż te, w których goście zauważyli owady. Omówimy termin dyskretnej wizyty.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Firmy i instytucje",
+    description: "Z osobą odpowiedzialną za lokal ustalimy, które pomieszczenia obejrzeć i jak przygotować je do zabiegu.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Komu pomagamy <span>w Biłgoraju?</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          W Biłgoraju i okolicach usuwamy pluskwy z domów, mieszkań i obiektów
+          noclegowych. Jeśli zgłaszasz problem w firmie, powiedz nam, z których
+          pomieszczeń korzystają pracownicy.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

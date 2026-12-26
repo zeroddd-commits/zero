@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Mieszkania i domy",
+    description: "Przy zgłoszeniu mieszkania w bloku podaj liczbę pokoi i opisz, gdzie widać ślady. Wyjaśnimy, co przygotować przed przyjazdem.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Hotele i pensjonaty",
+    description: "Z obsługą obiektu ustalimy, w których pokojach pojawiły się zgłoszenia i jak zorganizować obie wizyty.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Lokale i instytucje",
+    description: "Jeśli lokal składa się z kilku części, wskaż miejsca dostępne dla klientów i zaplecze. Uzgodnimy, gdzie zacząć oględziny.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Odpluskwianie <span>w Ostrowcu Świętokrzyskim</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          Pomagamy mieszkańcom Ostrowca Świętokrzyskiego, właścicielom obiektów
+          noclegowych i zarządcom lokali. Jeśli zgłaszasz problem w imieniu innych
+          osób, ustalimy, kto udostępni pomieszczenia.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

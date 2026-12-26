@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Mieszkania i domy",
+    description: "Korzystasz z rozkładanej kanapy w salonie? Wspomnij o niej podczas rozmowy, nawet jeśli pierwsze ślady pojawiły się w sypialni.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Hotele i apartamenty",
+    description: "Przy wynajmie krótkoterminowym omówimy dostępność pokoi i terminy obu wizyt z osobą prowadzącą rezerwacje.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Biura i firmy",
+    description: "Jeśli pierwsze ślady zauważono w części wspólnej biura, wskaż konkretne meble lub miejsca. Od nich zaczniemy oględziny.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Usuwanie pluskiew <span>w Rzeszowie</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          W Rzeszowie przyjmujemy zgłoszenia od domowników, osób zarządzających
+          noclegami i przedsiębiorców. Podaj dzielnicę oraz rodzaj lokalu, a
+          ustalimy, jak zorganizować wizytę.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

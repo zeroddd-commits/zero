@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Domy i mieszkania",
+    description: "Jeżeli w domu są pokoje gościnne, powiedz, kiedy ostatnio z nich korzystano i gdzie zauważono owady. Zaplanujemy oględziny.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Pensjonaty i apartamenty",
+    description: "Przekaż nam, kiedy goście opuszczają pokój i kiedy planujesz kolejną rezerwację. Omówimy czas potrzebny na zabieg.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Lokale usługowe",
+    description: "Z właścicielem lokalu ustalimy, które miejsca trzeba udostępnić technikowi i jak przygotować przestrzeń dla klientów.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Odpluskwianie <span>w Sandomierzu</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          Prowadzisz w Sandomierzu pensjonat albo wynajmujesz apartament? Pomagamy
+          także w prywatnych mieszkaniach, domach i lokalach usługowych w mieście i
+          okolicy.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

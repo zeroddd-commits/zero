@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Mieszkania i domy",
+    description: "Jeśli zauważasz ślady w kilku pokojach, opisz każdy z nich podczas rozmowy. Ustalimy, jak przygotować miejsca do spania.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Kwatery pracownicze i hotele",
+    description: "Podaj liczbę pokoi i miejsc noclegowych. Z opiekunem kwatery omówimy przygotowanie łóżek i dostęp do pomieszczeń.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Zakłady pracy i biura",
+    description: "Przy pracy zmianowej uzgodnimy z osobą odpowiedzialną za obiekt, kiedy można udostępnić szatnie i pomieszczenia socjalne.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Komu pomagamy <span>w Stalowej Woli?</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          W Stalowej Woli usuwamy pluskwy z mieszkań, domów, kwater pracowniczych i
+          lokali firmowych. Możesz zadzwonić jako mieszkaniec, właściciel lub
+          zarządca obiektu.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (

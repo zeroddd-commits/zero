@@ -10,22 +10,22 @@ const photos = [
 
 const services = [
   {
-    title: "Odpluskwianie mieszkań i domów",
-    description: "Usuwanie pluskiew z mieszkań, domów jednorodzinnych oraz apartamentów. Dobieramy metody zwalczania do indywidualnych warunków i skali problemu.",
+    title: "Domy i mieszkania",
+    description: "Powiedz nam, czy ślady pojawiły się w jednym pokoju, czy w kilku. Wyjaśnimy, jak przygotować mieszkanie do wizyty.",
     icon: House,
     href: "#cennik",
     label: "Zobacz cennik",
   },
   {
-    title: "Odpluskwianie hoteli",
-    description: "Dyskretne zwalczanie pluskiew w hotelach, hostelach, pensjonatach i obiektach noclegowych, z uwzględnieniem specyfiki ich funkcjonowania.",
+    title: "Hotele i kwatery",
+    description: "Jeśli zgłoszenie pochodzi od gościa, zapytamy o numer pokoju i miejsce znalezienia owada. To pomoże zaplanować oględziny.",
     icon: Hotel,
     href: "/uslugi/dlafirm",
     label: "Oferta dla hoteli",
   },
   {
-    title: "Usuwanie pluskiew dla firm",
-    description: "Odpluskwianie obiektów firmowych, lokali użytkowych i budynków instytucji. Indywidualne podejście do każdego zlecenia.",
+    title: "Lokale firmowe",
+    description: "Opisz, do czego służy pomieszczenie, w którym zauważono pluskwy. Uzgodnimy zakres prac i dostęp do lokalu.",
     icon: Building2,
     href: "/uslugi/dlafirm",
     label: "Oferta dla firm",
@@ -115,18 +115,18 @@ const servicesCSS = `
 }
 `;
 
-export default function Features() {
+export default function Services() {
   return (
     <section className="zp-services" aria-labelledby="zp-services-title">
       <style>{servicesCSS}</style>
       <div className="zpv-wrap">
         <h2 id="zp-services-title">
-          Komu pomagamy <span>w zwalczaniu pluskiew?</span>
+          Usuwanie pluskiew <span>w Kraśniku</span>
         </h2>
         <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
+          Znalazłeś owada w sypialni, pokoju gościnnym lub miejscu pracy? W Kraśniku
+          i okolicach pomagamy mieszkańcom, gospodarzom obiektów noclegowych i
+          firmom.
         </p>
         <div className="zpv-grid">
           {photos.map((photo) => (
