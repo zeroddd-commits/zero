@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ScrollToTop from "./ScrollToTop";
+import CookieConsent from "@/components/CookieConsent";
+import MobileCallButton from "@/components/MobileCallButton";
 
 import "./globals.css";
 
@@ -94,7 +97,10 @@ export default function RootLayout({
       lang="pl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col
+        pb-[calc(90px+env(safe-area-inset-bottom))] md:pb-0">
+
+        <ScrollToTop />
 
         <Navbar />
 
@@ -103,6 +109,10 @@ export default function RootLayout({
         </main>
 
         <Footer />
+
+        <MobileCallButton />
+
+        <CookieConsent />
 
       </body>
     </html>

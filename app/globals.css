@@ -40,5 +40,5 @@ body {
   animation: fade .6s ease;
 }
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
