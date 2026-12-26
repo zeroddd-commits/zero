@@ -98,7 +98,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col
-        pb-[calc(90px+env(safe-area-inset-bottom))] md:pb-0">
+        pb-[calc(px+env(safe-area-inset-bottom))] md:pb-0">
 
         <ScrollToTop />
 
