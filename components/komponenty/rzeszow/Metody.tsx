@@ -8,8 +8,8 @@ const details = [
   },
   {
     icon: Car,
-    title: "Dojazd w cenie zabiegu",
-    text: "Jeśli wykonamy zabieg, nie płacisz dodatkowo za dojazd. Dotyczy to obu wizyt.",
+    title: "Dojazd w mieście i okolicy",
+    text: "Dojazd w Rzeszowie i okolicach jest wliczony w cenę każdego wykonanego zabiegu. Dotyczy to obu wizyt.",
   },
   {
     icon: Info,
@@ -78,7 +78,6 @@ const pricingCSS = `
 }
 .zp-price h3 {color:#102942;font-size:17px;font-weight:700;line-height:1.35}
 .zp-price li p {font-size:15px;line-height:1.55;margin-top:5px}
-/* Desktop: wysokość paska nawigacji widocznego nad sekcją. */
 @media (min-width:960px) {
   .zp-price {
     --zpp-nav:80px;
@@ -171,12 +170,12 @@ export default function Metody() {
         <div className="zpp-main">
           <div>
             <h2 id="cennik-title">
-              Cennik usuwania <span>pluskiew domowych</span>
+              Cennik odpluskwiania <span>w Rzeszowie</span>
             </h2>
             <p className="zpp-intro">
-              Nie musisz wybierać metody odpluskwiania. Na miejscu sprawdzimy,
-              gdzie występują pluskwy, i dobierzemy sposób działania.
-              Bezpłatną wycenę otrzymasz telefonicznie przed ustaleniem terminu.
+              Chcesz poznać łączny koszt usunięcia pluskiew z mieszkania? Zadzwoń i
+              podaj metraż, liczbę pokoi oraz dzielnicę Rzeszowa. Przed umówieniem
+              terminu bezpłatnie wycenimy całą usługę.
             </p>
           </div>
           <div className="zpp-card">
@@ -191,8 +190,8 @@ export default function Metody() {
               </div>
             </dl>
             <p className="zpp-note">
-              Pełna usługa obejmuje dwie wizyty. Przy większej liczbie
-              pomieszczeń cena może być wyższa.
+              Pełna usługa to dwa zabiegi. Więcej pomieszczeń może oznaczać wyższą cenę.
+              Metodę dobierzemy na miejscu.
             </p>
             <a className="zpp-phone" href="tel:+48572512543">
               <Phone size={20} aria-hidden="true" />
