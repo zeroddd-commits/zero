@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import treatment from "../public/images/ddd.png";
-import bedbugs from "../public/images/ddd2.png";
+import treatment from "../public/images/ddd.webp";
+import bedbugs from "../public/images/ddd2.webp";
 
 const seoCSS = `
 .zp-seo {

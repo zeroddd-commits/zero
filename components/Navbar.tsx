@@ -214,7 +214,7 @@ export default function Navbar() {
       <style>{css}</style>
       <div className="zn-wrap">
         <Link href="/" className="zn-logo" onClick={close}>
-          <img src="/images/logopluskwyrzeszow.png" alt="" width={58} height={58} />
+          <img src="/images/logopluskwyrzeszow.webp" alt="" width={58} height={58} />
           <span><b>ZeroPluskiew<span>.pl</span></b><small>Skuteczne usuwanie pluskiew.</small></span>
         </Link>
         <button type="button" className="zn-toggle" ref={toggle} aria-controls={uid}

@@ -98,7 +98,7 @@ export default function SeoSection() {
             <h2>Dlaczego pluskwy <span>pojawiają się w domu?</span></h2>
           </div>
           <Photo
-            src="/images/ddd2.png"
+            src="/images/ddd2.webp"
             alt="Pluskwy domowe, jaja i ciemne ślady na szwie materaca"
           />
           <div className="zpe-body">
@@ -132,7 +132,7 @@ export default function SeoSection() {
             <h2>Jak przebiega <span>odpluskwianie?</span></h2>
           </div>
           <Photo
-            src="/images/ddd.png"
+            src="/images/ddd.webp"
             alt="Technik wykonuje oprysk w pokoju przy oknie"
           />
           <div className="zpe-body">

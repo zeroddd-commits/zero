@@ -91,15 +91,15 @@ const imageRowCSS = `
 export default function ImageScroller() {
   const images = [
     {
-      src: "/images/ddd.png",
+      src: "/images/ddd.webp",
       alt: "Profesjonalne odpluskwianie mieszkania",
     },
     {
-      src: "/images/ddd2.png",
+      src: "/images/ddd2.webp.",
       alt: "Pluskwy domowe i ślady ich obecności",
     },
     {
-      src: "/images/pluskwy_rzeszów.png",
+      src: "/images/pluskwy_rzeszów.webp",
       alt: "Zwalczanie pluskiew domowych",
     },
   ];
