@@ -1,165 +1,86 @@
 import Image from "next/image";
+const blocks = [
+  [
+    "Jak rozpoznać obecność pluskiew?",
+    "Sprawdź, czy w szwach materaca, przy zagłówku i w szczelinach łóżka widać drobne ciemne kropki, wylinki lub owady. Zwróć też uwagę na niewielkie plamki krwi na pościeli.",
+    "Same ślady na skórze nie potwierdzają obecności pluskiew. Powiedz nam, co udało się zauważyć w pobliżu miejsca snu.",
+  ],
+  [
+    "Jak przebiegają obie wizyty?",
+    "Podczas pierwszej wizyty sprawdzamy zgłoszone miejsca i okoliczne kryjówki. Po potwierdzeniu obecności pluskiew dobieramy metodę, wykonujemy zabieg i przekazujemy zalecenia.",
+    "Na drugiej wizycie sprawdzamy efekty i wykonujemy kolejny zabieg. Jeśli między wizytami zauważysz nowe ślady, zanotuj ich lokalizację.",
+  ],
+ ] as const;
+const images = [
+  [
+    "/images/odpluskwianie-mieszkania.png",
+    "Technik podczas odpluskwiania mieszkania",
+  ],
+  [
+    "/images/zamglawianie-lozka-na-pluskwy.png",
+    "Zamgławianie wnętrza łóżka podczas zwalczania pluskiew domowych",
+  ],
+  [
+    "/images/metody-zwalczania-pluskiew.png",
+    "Oprysk pod łóżkiem, ślady pluskiew na materacu oraz zamgławianie łóżka",
+  ],
+ ] as const;
+
+const infoCSS = `
+.zpc-info {background:#fff;font:16px/1.6 var(--font-geist-sans,Arial),Arial,sans-serif;color:#102942}
+.zpc-info,.zpc-info * {box-sizing:border-box}
+.zpc-info .zpc-width {max-width:1280px;margin:auto;padding:56px 32px}
+.zpc-info h2,.zpc-info h3,.zpc-info p {margin:0}
+.zpc-info h2 {font-size:clamp(36px,3.8vw,50px);font-weight:760;letter-spacing:-.048em;line-height:1.1;text-wrap:balance}
+.zpc-info h2 span {color:#1958c8}
+.zpc-info p {color:#415870;margin-top:12px;text-wrap:pretty}
+.zpc-info .zpc-intro {max-width:740px;font-size:18px}
+.zpc-info .zpc-blocks,.zpc-info .zpc-pics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:26px}
+.zpc-info article {padding:26px;border:1px solid #d5e0e8;border-radius:22px;box-shadow:0 12px 30px -24px #16395940}
+.zpc-info h3 {font-size:21px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.zpc-info .zpc-pics {grid-template-columns:repeat(3,minmax(0,1fr))}
+.zpc-info .zpc-pics div {overflow:hidden;position:relative;aspect-ratio:1.65;border-radius:20px;background:#e8f0fc}
+.zpc-info img {object-fit:cover}
+@media(max-width:959px){
+ .zpc-info .zpc-width {max-width:670px;padding:38px 24px}
+ .zpc-info .zpc-blocks {grid-template-columns:minmax(0,1fr);gap:14px}
+ .zpc-info .zpc-pics {gap:12px}
+}
+@media(max-width:767px){
+ .zpc-info .zpc-width {padding:32px 18px}
+ .zpc-info h2 {font-size:clamp(27px,7.8vw,38px)}
+ .zpc-info .zpc-intro {font-size:16px}
+ .zpc-info article {padding:18px;border-radius:19px}
+ .zpc-info h3 {font-size:18px}
+ .zpc-info p {font-size:15px;margin-top:9px}
+ .zpc-info .zpc-pics {display:block;margin-top:16px}
+ .zpc-info .zpc-pics div:not(:last-child) {display:none}
+}
+`;
 
 export default function Whyus2() {
-  const images = [
-    {
-      src: "/images/odpluskwianie-mieszkania.png",
-      alt: "Technik podczas odpluskwiania mieszkania",
-    },
-    {
-      src: "/images/zamglawianie-lozka-na-pluskwy.png",
-      alt: "Zamgławianie wnętrza łóżka podczas zwalczania pluskiew domowych",
-    },
-    {
-      src: "/images/metody-zwalczania-pluskiew.png",
-      alt: "Oprysk pod łóżkiem, ślady pluskiew na materacu oraz zamgławianie łóżka",
-    },
-  ];
-
   return (
-    <section className="bg-white py-12 lg:py-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-
-        {/* NAGŁÓWEK */}
-        <div className="mb-10 max-w-3xl">
-
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
-            Pluskwy domowe
-          </span>
-
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-            Odpluskwianie mieszkań{" "}
-            <span className="text-blue-600">
-              w Stalowej Woli
-            </span>
-          </h2>
-
-          <p className="mt-4 text-base leading-7 text-zinc-600">
-            Podejrzewasz obecność pluskiew w swoim mieszkaniu?
-            Dowiedz się, jak rozpoznać pierwsze oznaki ich
-            występowania oraz jak przebiega profesjonalne
-            zwalczanie pluskiew domowych.
-          </p>
-
-        </div>
-
-        {/* KOLUMNY */}
-        <div className="grid items-stretch gap-6 lg:grid-cols-2">
-
-          {/* LEWA KOLUMNA */}
-          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 transition-all duration-300 hover:border-blue-600 hover:bg-white hover:shadow-lg lg:p-8">
-
-            <h3 className="text-2xl font-bold leading-tight tracking-tight text-slate-900">
-              Jak przebiega usuwanie pluskiew?
-            </h3>
-
-            <div className="mt-5 space-y-4 text-base leading-7 text-zinc-600">
-
-              <p>
-                Profesjonalne{" "}
-                <strong>
-                  zwalczanie pluskiew w Stalowej Woli
-                </strong>{" "}
-                rozpoczynamy od dokładnych oględzin mieszkania.
-                Sprawdzamy miejsca, w których mogą ukrywać się
-                owady, oraz oceniamy skalę problemu.
-              </p>
-
-              <p>
-                Szczególną uwagę poświęcamy łóżkom, materacom,
-                meblom tapicerowanym, listwom przypodłogowym
-                oraz trudno dostępnym szczelinom.
-                Na podstawie oględzin dobieramy odpowiednią
-                metodę dezynsekcji.
-              </p>
-
-              <p>
-                Pełna usługa odpluskwiania obejmuje{" "}
-                <strong>dwie wizyty</strong> wykonywane
-                w ustalonym odstępie czasu. Podczas drugiej
-                wizyty ponownie sprawdzamy miejsca występowania
-                pluskiew i przeprowadzamy kolejny zabieg.
-              </p>
-
-              <p>
-                Po zakończeniu prac przekazujemy indywidualne
-                zalecenia dotyczące dalszego użytkowania
-                mieszkania oraz ograniczenia ryzyka ponownego
-                pojawienia się pluskiew.
-              </p>
-
-            </div>
-
-          </div>
-
-          {/* PRAWA KOLUMNA */}
-          <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6 transition-all duration-300 hover:border-blue-600 hover:bg-white hover:shadow-lg lg:p-8">
-
-            <h3 className="text-2xl font-bold leading-tight tracking-tight text-slate-900">
-              Jak rozpoznać obecność pluskiew?
-            </h3>
-
-            <div className="mt-5 space-y-4 text-base leading-7 text-zinc-600">
-
-              <p>
-                Jednym z pierwszych sygnałów obecności{" "}
-                <strong>pluskiew domowych</strong> mogą być
-                swędzące ślady na skórze zauważone po
-                przebudzeniu. Zmiany mogą występować pojedynczo,
-                w skupiskach lub układać się w linię.
-              </p>
-
-              <p>
-                Warto zwrócić uwagę również na drobne ciemne
-                kropki na materacu, niewielkie plamki krwi
-                na pościeli, wylinki oraz obecność żywych
-                owadów w pobliżu miejsca snu.
-              </p>
-
-              <p>
-                Pluskwy mogą ukrywać się w szwach materaców,
-                zagłówkach, konstrukcjach łóżek, kanapach
-                oraz szczelinach mebli. Ich niewielkie rozmiary
-                utrudniają samodzielne wykrycie problemu.
-              </p>
-
-              <p>
-                Same ślady na skórze nie potwierdzają obecności
-                pluskiew. Jeżeli masz wątpliwości, skontaktuj
-                się z nami. Pomożemy ocenić sytuację i ustalić,
-                czy potrzebne są oględziny mieszkania.
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* GALERIA ZDJĘĆ */}
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-
-          {images.map((image) => (
-
-            <div
-              key={image.src}
-              className="group relative h-64 w-full overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 shadow-sm lg:h-72"
-            >
-
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(max-width: 767px) 100vw, (max-width: 1280px) 33vw, 390px"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-
-            </div>
-
+    <section className="zpc-info">
+      <style>{infoCSS}</style>
+      <div className="zpc-width">
+        <h2>Odpluskwianie mieszkań <span>w Stalowej Woli</span></h2>
+        <p className="zpc-intro">Przed rozmową warto zanotować, kiedy i w którym pokoju pojawiły się pierwsze ślady. Te informacje pomogą nam zaplanować oględziny.</p>
+        <div className="zpc-blocks">
+          {blocks.map(([title, first, second]) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p>{first}</p>
+              <p>{second}</p>
+            </article>
           ))}
-
         </div>
-
+        <div className="zpc-pics">
+          {images.map(([src,alt]) => (
+            <div key={src}>
+              <Image src={src} alt={alt} fill sizes="(max-width:767px) 95vw, (max-width:1280px) 32vw, 390px" />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

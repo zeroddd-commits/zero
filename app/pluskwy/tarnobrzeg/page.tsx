@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-
 import Hero from "@/components/komponenty/tarnobrzeg/Hero";
-import WhyUsSection from "@/components/komponenty/tarnobrzeg/WhyUsSection";
-import TextSeo from "@/components/komponenty/tarnobrzeg/TextSeo";
+import Zaufali2 from "@/components/komponenty/tarnobrzeg/Zaufali2";
+import ImageScroller from "@/components/komponenty/tarnobrzeg/ImageScroller";
 import Metody from "@/components/komponenty/tarnobrzeg/Metody";
 import MethodsSection from "@/components/komponenty/tarnobrzeg/MethodsSection";
-import Whyus2 from "@/components/komponenty/tarnobrzeg/Whyus2";
+import Features from "@/components/komponenty/tarnobrzeg/Features";
+import Whyus from "@/components/komponenty/tarnobrzeg/Whyus";
+import SeoSection from "@/components/komponenty/tarnobrzeg/SeoSection";
 import SafetySection from "@/components/komponenty/tarnobrzeg/SafetySection";
-import Seo from "@/components/komponenty/tarnobrzeg/seo";
-import FAQ from "@/components/komponenty/tarnobrzeg/faq";
+import Miasta from "@/components/komponenty/tarnobrzeg/Miasta";
+import FAQ from "@/components/komponenty/tarnobrzeg/FAQ";
 
-// SEO – Tarnobrzeg
 const url = "https://www.zeropluskiew.pl/pluskwy/tarnobrzeg";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Tarnobrzegu | ZeroPluskiew.pl";
 const description =
-  "Odpluskwianie mieszkań i domów w Tarnobrzegu i okolicach. Od 400 zł za zabieg, dwie wizyty od 800 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w Tarnobrzegu i okolicach. Od 450 zł za zabieg, dwie wizyty od 900 zł. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Tarnobrzegu – od 400 zł za zabieg",
+  title: "Usuwanie pluskiew w Tarnobrzegu – od 450 zł za zabieg",
   description,
   alternates: { canonical: url },
   openGraph: {
@@ -45,18 +45,19 @@ export const metadata: Metadata = {
   },
 };
 
-// Podstrona – Tarnobrzeg
 export default function Page() {
   return (
     <>
       <Hero />
-      <WhyUsSection />
-      <TextSeo />
+      <Zaufali2 />
+      <ImageScroller />
       <Metody />
       <MethodsSection />
-      <Whyus2 />
+      <Features />
+      <Whyus />
+      <SeoSection />
       <SafetySection />
-      <Seo />
+      <Miasta />
       <FAQ />
     </>
   );

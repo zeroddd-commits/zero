@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-
 import Hero from "@/components/komponenty/rzeszow/Hero";
-import WhyUsSection from "@/components/komponenty/rzeszow/WhyUsSection";
-import TextSeo from "@/components/komponenty/rzeszow/TextSeo";
+import Zaufali2 from "@/components/komponenty/rzeszow/Zaufali2";
+import ImageScroller from "@/components/komponenty/rzeszow/ImageScroller";
 import Metody from "@/components/komponenty/rzeszow/Metody";
 import MethodsSection from "@/components/komponenty/rzeszow/MethodsSection";
-import Whyus2 from "@/components/komponenty/rzeszow/Whyus2";
+import Features from "@/components/komponenty/rzeszow/Features";
+import Whyus from "@/components/komponenty/rzeszow/Whyus";
+import SeoSection from "@/components/komponenty/rzeszow/SeoSection";
 import SafetySection from "@/components/komponenty/rzeszow/SafetySection";
-import Seo from "@/components/komponenty/rzeszow/seo";
-import FAQ from "@/components/komponenty/rzeszow/faq";
+import Miasta from "@/components/komponenty/rzeszow/Miasta";
+import FAQ from "@/components/komponenty/rzeszow/FAQ";
 
-// SEO – Rzeszów
 const url = "https://www.zeropluskiew.pl/pluskwy/rzeszow";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Rzeszowie | ZeroPluskiew.pl";
 const description =
-  "Usuwanie pluskiew w domach i mieszkaniach w Rzeszowie i okolicach. Od 400 zł za zabieg, dwie wizyty od 800 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w Rzeszowie i okolicach. Od 450 zł za zabieg, dwie wizyty od 900 zł. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Rzeszowie – od 400 zł za zabieg",
+  title: "Usuwanie pluskiew w Rzeszowie – od 450 zł za zabieg",
   description,
   alternates: { canonical: url },
   openGraph: {
@@ -45,18 +45,19 @@ export const metadata: Metadata = {
   },
 };
 
-// Podstrona – Rzeszów
 export default function Page() {
   return (
     <>
       <Hero />
-      <WhyUsSection />
-      <TextSeo />
+      <Zaufali2 />
+      <ImageScroller />
       <Metody />
       <MethodsSection />
-      <Whyus2 />
+      <Features />
+      <Whyus />
+      <SeoSection />
       <SafetySection />
-      <Seo />
+      <Miasta />
       <FAQ />
     </>
   );

@@ -1,331 +1,216 @@
-import {
-  Check,
-  Phone,
-  CalendarDays,
-  Car,
-  Info,
-} from "lucide-react";
+import { CalendarDays, Car, Info, Phone } from "lucide-react";
+
+const details = [
+  {
+    icon: CalendarDays,
+    title: "Dwie wizyty",
+    text: "Zabiegi wykonujemy w ustalonym odstępie czasu. Za każdą wizytę płacisz osobno, zgodnie z wyceną.",
+  },
+  {
+    icon: Car,
+    title: "Dojazd w cenie zabiegu",
+    text: "Jeśli wykonamy zabieg, nie płacisz dodatkowo za dojazd. Dotyczy to obu wizyt.",
+  },
+  {
+    icon: Info,
+    title: "Kiedy dojazd kosztuje 100 zł?",
+    text: "Opłatę pobieramy, jeśli podczas oględzin nie znajdziemy śladów pluskiew lub nie możemy wykonać zabiegu, bo mieszkanie nie zostało przygotowane zgodnie z zaleceniami.",
+  },
+];
+
+const pricingCSS = `
+.zp-price {
+  scroll-margin-top:96px;
+  background:linear-gradient(180deg,#fff,#f8fafc);
+  color:#102942;
+  font:16px/1.5 var(--font-geist-sans,Arial),Arial,sans-serif;
+}
+.zp-price,.zp-price * {box-sizing:border-box}
+.zp-price .zpp-wrap {width:100%;max-width:1280px;margin:0 auto;padding:60px 32px}
+.zp-price .zpp-main {
+  display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);
+  align-items:center;gap:64px;
+}
+.zp-price h2,.zp-price h3,.zp-price p,.zp-price ul,.zp-price dl,
+.zp-price dt,.zp-price dd {margin:0;padding:0}
+.zp-price h2 {
+  color:#102942;font-size:clamp(36px,3.8vw,50px);font-weight:760;
+  line-height:1.08;letter-spacing:-.048em;text-wrap:balance;
+}
+.zp-price h2 span {display:block;color:#1958c8}
+.zp-price p {color:#415870;text-wrap:pretty}
+.zp-price .zpp-intro {max-width:520px;margin-top:20px;font-size:18px;line-height:1.6}
+.zp-price .zpp-card {
+  min-width:0;background:#fff;border:1px solid #d5e0e8;
+  border-radius:24px;padding:28px;box-shadow:0 18px 48px -28px #16395940;
+}
+.zp-price dl {
+  display:flex;flex-wrap:wrap;align-items:center;gap:14px;
+  border-bottom:1px solid #dce6ed;padding-bottom:18px;
+}
+.zp-price dl > div {flex:1 1 auto}
+.zp-price dt {font-size:14px;font-weight:600;line-height:1.4;color:#415870}
+.zp-price dd {
+  margin-top:5px;font-weight:780;font-size:clamp(32px,3.3vw,44px);
+  letter-spacing:-.045em;line-height:1.1;color:#1958c8;
+}
+.zp-price dd span {font-size:18px;letter-spacing:normal;font-weight:600}
+.zp-price .zpp-total {background:#e5f4ef;border-radius:15px;padding:12px 16px}
+.zp-price .zpp-total dt,.zp-price .zpp-total dd {color:#186856}
+.zp-price .zpp-total dd {font-size:25px;letter-spacing:-.025em}
+.zp-price .zpp-note {font-size:15px;line-height:1.55;margin:16px 0 20px}
+.zp-price .zpp-phone {
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;
+  width:100%;min-height:56px;padding:12px;border-radius:15px;
+  background:#1958c8;color:#fff;text-decoration:none;
+  font-size:17px;font-weight:650;line-height:1.3;box-shadow:0 7px 15px #1e57b721;
+}
+.zp-price .zpp-phone:hover {background:#1046a5}
+.zp-price .zpp-phone:focus-visible {outline:3px solid #3676cb;outline-offset:4px}
+.zp-price svg {flex:none}
+.zp-price ul {
+  display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:32px;list-style:none;
+  margin-top:40px;padding-top:30px;border-top:1px solid #d5e0e8;
+}
+.zp-price li {display:flex;align-items:flex-start;gap:12px}
+.zp-price li > svg {
+  box-sizing:content-box;padding:10px;background:#e8f0fc;color:#2156a6;border-radius:13px;
+}
+.zp-price h3 {color:#102942;font-size:17px;font-weight:700;line-height:1.35}
+.zp-price li p {font-size:15px;line-height:1.55;margin-top:5px}
+/* Desktop: wysokość paska nawigacji widocznego nad sekcją. */
+@media (min-width:960px) {
+  .zp-price {
+    --zpp-nav:80px;
+    scroll-margin-top:var(--zpp-nav);
+    background:linear-gradient(150deg,#fff 8%,#f2f7fd 65%,#f3faf8);
+  }
+  .zp-price .zpp-wrap {
+    min-height:calc(100vh - var(--zpp-nav));
+    min-height:calc(100svh - var(--zpp-nav));
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding-block:clamp(36px,6vh,84px);
+    gap:clamp(36px,6vh,80px);
+  }
+  .zp-price .zpp-main {gap:clamp(36px,5vw,68px)}
+  .zp-price h2 {font-size:clamp(38px,4.25vw,58px);letter-spacing:-.052em}
+  .zp-price .zpp-intro {
+    max-width:540px;margin-top:24px;
+    font-size:clamp(18px,1.4vw,20px);line-height:1.6;
+  }
+  .zp-price .zpp-card {
+    padding:clamp(24px,2.6vw,36px);
+    border-radius:28px;
+    box-shadow:0 24px 56px -28px #16395940;
+  }
+  .zp-price dl {padding-bottom:22px}
+  .zp-price dt {font-size:16px}
+  .zp-price dd {font-size:clamp(40px,4vw,56px)}
+  .zp-price dd span {font-size:21px}
+  .zp-price .zpp-total {padding:15px 18px}
+  .zp-price .zpp-total dd {font-size:clamp(26px,2.3vw,32px)}
+  .zp-price .zpp-note {font-size:16px;margin:20px 0 24px}
+  .zp-price .zpp-phone {min-height:58px}
+  .zp-price ul {
+    grid-template-columns:1fr 1fr 1.24fr;
+    gap:clamp(16px,1.8vw,24px);
+    margin:0;padding:0;border:0;
+  }
+  .zp-price li {
+    flex-direction:column;gap:16px;
+    background:#fff;border:1px solid #d5e0e8;border-radius:22px;
+    padding:clamp(20px,2vw,28px);
+    box-shadow:0 12px 30px -24px #16395938;
+  }
+  .zp-price li > svg {padding:12px;border-radius:14px}
+  .zp-price li:nth-child(2) > svg {background:#e5f4ef;color:#186856}
+  .zp-price h3 {font-size:clamp(18px,1.4vw,20px);letter-spacing:-.02em}
+  .zp-price li p {margin-top:8px;font-size:clamp(15px,1.15vw,16px)}
+}
+@media (min-width:960px) and (max-height:820px) {
+  .zp-price .zpp-wrap {padding-block:28px;gap:28px}
+  .zp-price .zpp-card {padding:22px 26px}
+  .zp-price dl {padding-bottom:14px}
+  .zp-price .zpp-note {margin:14px 0 16px}
+  .zp-price li {padding:18px;gap:10px}
+  .zp-price li > svg {padding:9px}
+  .zp-price li p {font-size:15px;line-height:1.45}
+}
+@media (max-width:959px) {
+  .zp-price .zpp-wrap {max-width:670px;padding:44px 24px}
+  .zp-price .zpp-main,.zp-price ul {grid-template-columns:minmax(0,1fr);gap:22px}
+  .zp-price ul {margin-top:28px;padding-top:24px}
+}
+@media (max-width:600px) {
+  .zp-price .zpp-wrap {padding:32px 18px}
+  .zp-price h2 {font-size:clamp(26px,7.8vw,38px)}
+  .zp-price .zpp-intro {margin-top:14px;font-size:16px;line-height:1.5}
+  .zp-price .zpp-card {padding:18px;border-radius:20px}
+  .zp-price dl {gap:10px;padding-bottom:15px}
+  .zp-price dd {font-size:clamp(27px,7.6vw,34px)}
+  .zp-price .zpp-total {padding:10px}
+  .zp-price .zpp-total dd {font-size:21px}
+  .zp-price .zpp-note {margin:14px 0 16px}
+  .zp-price .zpp-phone,.zp-price h3 {font-size:16px}
+  .zp-price li p {font-size:14px}
+}
+@media (max-width:359px) {
+  .zp-price dl > div {flex-basis:100%}
+  .zp-price .zpp-total {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .zp-price .zpp-total dd {margin:0}
+}
+`;
 
 export default function Metody() {
-  const prices = [
-    {
-      title: "Oprysk szczegółowy",
-      price: "Od 400 zł / zabieg",
-      total: "Dwie wizyty od 800 zł",
-      desc: "Precyzyjne zwalczanie pluskiew",
-      featured: false,
-      features: [
-        "Inspekcja miejsc występowania pluskiew",
-        "Indywidualny dobór preparatu",
-        "Precyzyjny oprysk kontaktowy",
-        "Zalecenia po wykonaniu zabiegu",
-      ],
-    },
-    {
-      title: "Zamgławianie ULV",
-      price: "Od 400 zł / zabieg",
-      total: "Dwie wizyty od 800 zł",
-      desc: "Chemiczna metoda odpluskwiania",
-      featured: false,
-      features: [
-        "Inspekcja pomieszczeń",
-        "Indywidualny dobór preparatu",
-        "Zamgławianie pomieszczeń",
-        "Zalecenia po wykonaniu zabiegu",
-      ],
-    },
-    {
-      title: "Parowanie",
-      price: "Od 400 zł / zabieg",
-      total: "Dwie wizyty od 800 zł",
-      desc: "Termiczne zwalczanie pluskiew",
-      featured: false,
-      features: [
-        "Działanie wysoką temperaturą",
-        "Zwalczanie pluskiew i ich jaj",
-        "Parowanie materaców i mebli",
-        "Precyzyjna praca w kryjówkach",
-      ],
-    },
-    {
-      title: "Metoda łączona",
-      price: "Od 450 zł / zabieg",
-      total: "Dwie wizyty od 900 zł",
-      desc: "Kompleksowe usuwanie pluskiew",
-      featured: true,
-      features: [
-        "Połączenie kilku metod zwalczania",
-        "Indywidualny plan odpluskwiania",
-        "Inspekcja miejsc występowania pluskiew",
-        "Zalecenia po wykonaniu zabiegu",
-      ],
-    },
-  ];
-
   return (
-    <section
-      id="cennik"
-      className="scroll-mt-16 bg-white pb-16 pt-12"
-    >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
-        {/* ================================== */}
-        {/* NAGŁÓWEK */}
-        {/* ================================== */}
-
-        <div className="mb-10 max-w-4xl">
-
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
-            Przejrzyste ceny
-          </span>
-
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-4xl">
-
-            Cennik usuwania pluskiew{" "}
-
-            <span className="text-blue-600">
-              w Stalowej Woli
-            </span>
-
-          </h2>
-
-          <p className="mt-4 max-w-3xl text-base leading-7 text-zinc-600">
-
-            Koszt odpluskwiania mieszkania w Stalowej Woli
-            zaczyna się od{" "}
-
-            <strong className="font-semibold text-zinc-900">
-              400 zł za zabieg.
-            </strong>{" "}
-
-            Ostateczna cena zależy od metrażu, liczby
-            pomieszczeń, skali problemu oraz wybranej metody.
-            Pełna usługa obejmuje dwie wizyty.
-            Bezpłatną wycenę otrzymasz telefonicznie
-            jeszcze przed umówieniem terminu.
-
-          </p>
-
-          <a
-            href="tel:+48572512543"
-            className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-600 transition hover:text-blue-700"
-          >
-            <Phone size={18} />
-
-            Zadzwoń: 572 512 543
-          </a>
-
-        </div>
-
-        {/* ================================== */}
-        {/* KARTY CENNIKA */}
-        {/* ================================== */}
-
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-
-          {prices.map((item) => (
-
-            <div
-              key={item.title}
-              className={`relative flex h-full flex-col rounded-2xl bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
-                item.featured
-                  ? "border-2 border-blue-600 shadow-md"
-                  : "border border-zinc-200 hover:border-blue-600"
-              }`}
-            >
-
-              {/* TYTUŁ */}
-              <h3 className="text-xl font-bold text-zinc-900">
-                {item.title}
-              </h3>
-
-              {/* OPIS METODY */}
-              <p className="mt-2 text-sm leading-6 text-zinc-500">
-                {item.desc}
-              </p>
-
-              {/* CENA */}
-              <div className="mt-5 flex min-h-[65px] flex-col justify-center">
-
-                <p className="text-2xl font-extrabold text-blue-600">
-                  {item.price}
-                </p>
-
-                <p className="mt-1 text-sm font-medium text-zinc-500">
-                  {item.total}
-                </p>
-
-              </div>
-
-              {/* SEPARATOR */}
-              <div className="my-4 h-px bg-zinc-200" />
-
-              {/* ZAKRES USŁUGI */}
-              <ul className="space-y-4 text-sm text-zinc-600">
-
-                {item.features.map((feature) => (
-
-                  <li
-                    key={feature}
-                    className="flex items-start gap-2"
-                  >
-
-                    <Check
-                      size={17}
-                      className="mt-0.5 shrink-0 text-blue-600"
-                      aria-hidden="true"
-                    />
-
-                    <span className="leading-6">
-                      {feature}
-                    </span>
-
-                  </li>
-
-                ))}
-
-              </ul>
-
-              {/* PRZYCISK */}
-              <div className="mt-auto pt-8">
-
-                <a
-                  href="tel:+48572512543"
-                  aria-label={`Zapytaj o wycenę – ${item.title} w Stalowej Woli`}
-                  className={`block w-full rounded-xl px-4 py-3 text-center text-sm font-semibold transition ${
-                    item.featured
-                      ? "bg-blue-600 text-white hover:bg-blue-700"
-                      : "border border-blue-200 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white"
-                  }`}
-                >
-                  Zapytaj o wycenę
-                </a>
-
-              </div>
-
-            </div>
-
-          ))}
-
-        </div>
-
-        {/* ================================== */}
-        {/* ZASADY REALIZACJI USŁUGI */}
-        {/* ================================== */}
-
-        <div className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 lg:p-8">
-
-          <h3 className="text-xl font-bold text-zinc-900">
-            Co warto wiedzieć przed umówieniem wizyty?
-          </h3>
-
-          <div className="mt-6 grid gap-8 md:grid-cols-3">
-
-            {/* DWIE WIZYTY */}
-            <div className="flex items-start gap-4">
-
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
-
-                <CalendarDays
-                  size={22}
-                  aria-hidden="true"
-                />
-
-              </div>
-
-              <div>
-
-                <h4 className="font-semibold text-zinc-900">
-                  Dwie wizyty
-                </h4>
-
-                <p className="mt-2 text-sm leading-6 text-zinc-600">
-
-                  Odpluskwianie obejmuje dwa zabiegi
-                  wykonywane w ustalonym odstępie czasu.
-                  Podczas drugiej wizyty sprawdzamy efekty
-                  pierwszego zabiegu i kontynuujemy zwalczanie
-                  pluskiew. Każda wizyta jest rozliczana osobno.
-
-                </p>
-
-              </div>
-
-            </div>
-
-            {/* DOJAZD */}
-            <div className="flex items-start gap-4">
-
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
-
-                <Car
-                  size={22}
-                  aria-hidden="true"
-                />
-
-              </div>
-
-              <div>
-
-                <h4 className="font-semibold text-zinc-900">
-                  Dojazd w cenie zabiegu
-                </h4>
-
-                <p className="mt-2 text-sm leading-6 text-zinc-600">
-
-                  Dojazd na terenie Stalowej Woli
-                  i obsługiwanych okolicznych miejscowości
-                  jest wliczony w cenę każdego wykonanego
-                  zabiegu. Dotyczy to zarówno pierwszej,
-                  jak i drugiej wizyty.
-
-                </p>
-
-              </div>
-
-            </div>
-
-            {/* OPŁATA ZA DOJAZD */}
-            <div className="flex items-start gap-4">
-
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-blue-600">
-
-                <Info
-                  size={22}
-                  aria-hidden="true"
-                />
-
-              </div>
-
-              <div>
-
-                <h4 className="font-semibold text-zinc-900">
-                  Kiedy dojazd kosztuje 100 zł?
-                </h4>
-
-                <p className="mt-2 text-sm leading-6 text-zinc-600">
-
-                  Jeżeli podczas oględzin nie stwierdzimy
-                  oznak obecności pluskiew lub nie będziemy
-                  mogli wykonać zabiegu z powodu
-                  nieprzygotowania mieszkania przez klienta,
-                  pobieramy wyłącznie opłatę za dojazd
-                  w wysokości{" "}
-
-                  <strong className="font-semibold text-zinc-900">
-                    100 zł.
-                  </strong>
-
-                </p>
-
-              </div>
-
-            </div>
-
+    <section id="cennik" className="zp-price" aria-labelledby="cennik-title">
+      <style>{pricingCSS}</style>
+      <div className="zpp-wrap">
+        <div className="zpp-main">
+          <div>
+            <h2 id="cennik-title">
+              Cennik usuwania <span>pluskiew domowych</span>
+            </h2>
+            <p className="zpp-intro">
+              Nie musisz wybierać metody odpluskwiania. Na miejscu sprawdzimy,
+              gdzie występują pluskwy, i dobierzemy sposób działania.
+              Bezpłatną wycenę otrzymasz telefonicznie przed ustaleniem terminu.
+            </p>
           </div>
-
+          <div className="zpp-card">
+            <dl>
+              <div>
+                <dt>Jeden zabieg</dt>
+                <dd><span>od</span> 450&nbsp;zł</dd>
+              </div>
+              <div className="zpp-total">
+                <dt>Dwie wizyty</dt>
+                <dd>od 900&nbsp;zł</dd>
+              </div>
+            </dl>
+            <p className="zpp-note">
+              Pełna usługa obejmuje dwie wizyty. Przy większej liczbie
+              pomieszczeń cena może być wyższa.
+            </p>
+            <a className="zpp-phone" href="tel:+48572512543">
+              <Phone size={20} aria-hidden="true" />
+              <span>Zadzwoń 572&nbsp;512&nbsp;543</span>
+            </a>
+          </div>
         </div>
-
+        <ul role="list">
+          {details.map(({ icon: Icon, title, text }) => (
+            <li key={title}>
+              <Icon size={21} aria-hidden="true" />
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

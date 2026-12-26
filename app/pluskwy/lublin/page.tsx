@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
-
 import Hero from "@/components/komponenty/lublin/Hero";
-import WhyUsSection from "@/components/komponenty/lublin/WhyUsSection";
-import TextSeo from "@/components/komponenty/lublin/TextSeo";
+import Zaufali2 from "@/components/komponenty/lublin/Zaufali2";
+import ImageScroller from "@/components/komponenty/lublin/ImageScroller";
 import Metody from "@/components/komponenty/lublin/Metody";
 import MethodsSection from "@/components/komponenty/lublin/MethodsSection";
-import Whyus2 from "@/components/komponenty/lublin/Whyus2";
+import Features from "@/components/komponenty/lublin/Features";
+import Whyus from "@/components/komponenty/lublin/Whyus";
+import SeoSection from "@/components/komponenty/lublin/SeoSection";
 import SafetySection from "@/components/komponenty/lublin/SafetySection";
-import Seo from "@/components/komponenty/lublin/seo";
-import FAQ from "@/components/komponenty/lublin/faq";
+import Miasta from "@/components/komponenty/lublin/Miasta";
+import FAQ from "@/components/komponenty/lublin/FAQ";
 
-// SEO – Lublin
 const url = "https://www.zeropluskiew.pl/pluskwy/lublin";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Lublinie | ZeroPluskiew.pl";
 const description =
-  "Odpluskwianie mieszkań i wynajmowanych pokoi w Lublinie i okolicach. Od 400 zł za zabieg, dwie wizyty od 800 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w Lublinie i okolicach. Od 450 zł za zabieg, dwie wizyty od 900 zł. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Lublinie – od 400 zł za zabieg",
+  title: "Usuwanie pluskiew w Lublinie – od 450 zł za zabieg",
   description,
   alternates: { canonical: url },
   openGraph: {
@@ -45,18 +45,19 @@ export const metadata: Metadata = {
   },
 };
 
-// Podstrona – Lublin
 export default function Page() {
   return (
     <>
       <Hero />
-      <WhyUsSection />
-      <TextSeo />
+      <Zaufali2 />
+      <ImageScroller />
       <Metody />
       <MethodsSection />
-      <Whyus2 />
+      <Features />
+      <Whyus />
+      <SeoSection />
       <SafetySection />
-      <Seo />
+      <Miasta />
       <FAQ />
     </>
   );

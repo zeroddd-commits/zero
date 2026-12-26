@@ -1,6 +1,4 @@
-"use client";
-
-import { useState, useId } from "react";
+import { ChevronDown, MessageCircle, Phone } from "lucide-react";
 
 const faqLeft = [
   {
@@ -108,137 +106,143 @@ const faqRight = [
   },
 ];
 
-function AccordionItem({ q, a, mobile }: { q: string; a: string; mobile: boolean }) {
-  const [open, setOpen] = useState(false);
-  const id = useId();
-
-  return (
-    <div className="border-b border-zinc-200 py-5" data-faq-mobile={mobile ? "yes" : "no"}>
-      <button
-        type="button"
-        id={`${id}-button`}
-        aria-expanded={open}
-        aria-controls={`${id}-answer`}
-        onClick={() => setOpen(!open)}
-        className="group flex w-full items-center justify-between gap-5 text-left"
-      >
-        <span
-          className={`font-semibold transition-colors ${
-            open
-              ? "text-blue-600"
-              : "text-zinc-900 group-hover:text-blue-600"
-          }`}
-        >
-          {q}
-        </span>
-
-        <span
-          aria-hidden="true"
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-lg font-medium transition-colors ${
-            open
-              ? "bg-blue-600 text-white"
-              : "bg-zinc-100 text-zinc-600 group-hover:bg-blue-50 group-hover:text-blue-600"
-          }`}
-        >
-          {open ? "−" : "+"}
-        </span>
-      </button>
-
-      <div
-        id={`${id}-answer`}
-        aria-labelledby={`${id}-button`}
-        hidden={!open}
-      >
-        <p className="mt-4 pr-8 text-sm leading-7 text-zinc-600">
-          {a}
-        </p>
-      </div>
-    </div>
-  );
+const faqCSS = `
+.zp-faq {
+  scroll-margin-top:96px;
+  color:#102942;background:linear-gradient(180deg,#f6f9fc,#fff 85%);
+  font:16px/1.5 var(--font-geist-sans,Arial),Arial,sans-serif;
 }
+.zp-faq,.zp-faq * {box-sizing:border-box}
+.zp-faq .zpf-wrap {max-width:1280px;margin:auto;padding:64px 32px}
+.zp-faq h2,.zp-faq h3,.zp-faq p {margin:0}
+.zp-faq .zpf-label {
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:22px;background:#e5f4ef;
+  color:#186856;font-size:14px;font-weight:650;
+}
+.zp-faq h2 {
+  margin-top:16px;font-size:clamp(36px,3.8vw,50px);font-weight:760;
+  line-height:1.1;letter-spacing:-.048em;text-wrap:balance;color:#102942;
+}
+.zp-faq h2 span {color:#1958c8}
+.zp-faq p {color:#415870;line-height:1.6;text-wrap:pretty}
+.zp-faq .zpf-intro {max-width:760px;margin-top:16px;font-size:18px}
+.zp-faq .zpf-grid {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;gap:24px;margin-top:32px;
+}
+.zp-faq .zpf-panel {
+  background:#fff;border:1px solid #d5e0e8;border-radius:24px;
+  padding:4px 24px;box-shadow:0 16px 38px -28px #16395940;
+}
+.zp-faq details {border-bottom:1px solid #dce6ed}
+.zp-faq details:last-child {border-bottom:0}
+.zp-faq summary {
+  list-style:none;cursor:pointer;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;min-height:70px;padding:15px 0;
+  font-size:16px;line-height:1.4;font-weight:650;color:#102942;
+}
+.zp-faq summary::-webkit-details-marker {display:none}
+.zp-faq summary svg {
+  flex:none;box-sizing:content-box;padding:7px;border-radius:11px;
+  color:#2156a6;background:#e8f0fc;
+}
+.zp-faq details[open] summary,.zp-faq summary:hover {color:#1958c8}
+.zp-faq details[open] summary svg {background:#1958c8;color:#fff;transform:rotate(180deg)}
+.zp-faq details p {font-size:15px;padding:0 16px 20px 0}
+.zp-faq :focus-visible {outline:3px solid #3676cb;outline-offset:3px;border-radius:10px}
+.zp-faq .zpf-contact {
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  margin-top:26px;padding:26px 30px;background:#edf8f5;
+  border:1px solid #cce6df;border-radius:22px;
+}
+.zp-faq h3 {font-size:21px;font-weight:700;color:#102942;line-height:1.3;letter-spacing:-.025em}
+.zp-faq .zpf-contact p {margin-top:5px;font-size:15px}
+.zp-faq .zpf-contact a {
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  min-height:56px;padding:12px 22px;flex:none;border-radius:15px;
+  background:#1958c8;color:#fff;text-decoration:none;font-size:17px;
+  font-weight:650;line-height:1.3;box-shadow:0 7px 15px #1e57b721;
+}
+.zp-faq .zpf-contact a:hover {background:#1046a5}
+@media (prefers-reduced-motion:no-preference) {
+  .zp-faq summary svg {transition:transform .18s ease,background .18s ease}
+}
+@media (max-width:959px) {
+  .zp-faq .zpf-wrap {max-width:670px;padding:44px 24px}
+  .zp-faq .zpf-grid {grid-template-columns:minmax(0,1fr);margin-top:24px;gap:18px}
+  .zp-faq .zpf-contact {display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:22px}
+}
+@media (max-width:767px) {
+  .zp-faq .zpf-intro,.zp-faq details[data-mobile="no"] {display:none}
+  .zp-faq .zpf-wrap {padding:32px 18px}
+  .zp-faq .zpf-label {font-size:13px;padding:5px 11px}
+  .zp-faq h2 {margin-top:14px;font-size:clamp(27px,7.8vw,38px)}
+  .zp-faq .zpf-grid {
+    display:block;margin-top:18px;padding:2px 16px;background:#fff;
+    border:1px solid #d5e0e8;border-radius:19px;box-shadow:0 16px 38px -28px #16395940;
+  }
+  .zp-faq .zpf-panel {display:contents}
+  .zp-faq details,.zp-faq details:last-child {border:0}
+  .zp-faq details[data-mobile="yes"] ~ details[data-mobile="yes"],
+  .zp-faq .zpf-panel + .zpf-panel details[data-mobile="yes"] {border-top:1px solid #dce6ed}
+  .zp-faq summary {min-height:54px;font-size:15px;padding:13px 0;gap:10px}
+  .zp-faq summary svg {padding:5px;border-radius:9px}
+  .zp-faq details p {font-size:15px;line-height:1.55;padding:0 0 16px}
+  .zp-faq .zpf-contact {margin-top:16px;padding:18px;gap:14px;border-radius:19px}
+  .zp-faq h3 {font-size:18px}
+  .zp-faq .zpf-contact p {font-size:14px}
+  .zp-faq .zpf-contact a {padding:12px;font-size:16px}
+}
+`;
 
 export default function Faq() {
   return (
-    <section
-      id="faq"
-      className="scroll-mt-8 bg-white py-16"
-    >
-      <style>{`
-        @media (max-width: 767px) {
-          #faq .faq-intro, #faq [data-faq-mobile="no"] { display: none; }
-          #faq .faq-heading { margin-bottom: 20px; }
-        }
-      `}</style>
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="faq" className="zp-faq" aria-labelledby="zpf-title">
+      <style>{faqCSS}</style>
+      <div className="zpf-wrap">
+        <span className="zpf-label">
+          <MessageCircle size={16} aria-hidden="true" />
+          Pytania i odpowiedzi
+        </span>
+        <h2 id="zpf-title">
+          Najczęściej zadawane pytania <span>o usuwanie pluskiew</span>
+        </h2>
+        <p className="zpf-intro">
+          Dowiedz się, jak wygląda profesjonalne odpluskwianie,
+          ile kosztuje zabieg, jak przygotować mieszkanie oraz
+          czego możesz spodziewać się po wykonaniu usługi.
+        </p>
 
-        {/* HEADER */}
-        <div className="faq-heading mx-auto mb-12 max-w-3xl text-center">
-
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-1 text-xs font-medium text-blue-700 ring-1 ring-inset ring-blue-200">
-            Pytania i odpowiedzi
-          </span>
-
-          <h2 className="mt-5 text-3xl font-bold text-zinc-900 sm:text-4xl">
-            Najczęściej zadawane pytania o usuwanie pluskiew
-          </h2>
-
-          <p className="faq-intro mt-4 leading-7 text-zinc-600">
-            Dowiedz się, jak wygląda profesjonalne odpluskwianie,
-            ile kosztuje zabieg, jak przygotować mieszkanie oraz
-            czego możesz spodziewać się po wykonaniu usługi.
-          </p>
+        <div className="zpf-grid">
+          {[faqLeft, faqRight].map((group) => (
+            <div className="zpf-panel" key={group[0]?.q}>
+              {group.map(({ q, a, mobile }) => (
+                <details key={q} data-mobile={mobile ? "yes" : "no"}>
+                  <summary>
+                    <span>{q}</span>
+                    <ChevronDown size={18} aria-hidden="true" />
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
+          ))}
         </div>
 
-        {/* FAQ GRID */}
-        <div className="grid items-start gap-x-12 lg:grid-cols-2">
-
+        <div className="zpf-contact">
           <div>
-            {faqLeft.map((item) => (
-              <AccordionItem
-                key={item.q}
-                q={item.q}
-                a={item.a}
-                mobile={item.mobile}
-              />
-            ))}
-          </div>
-
-          <div>
-            {faqRight.map((item) => (
-              <AccordionItem
-                key={item.q}
-                q={item.q}
-                a={item.a}
-                mobile={item.mobile}
-              />
-            ))}
-          </div>
-
-        </div>
-
-        {/* CTA */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-2xl border border-blue-100 bg-blue-50/60 p-6 text-center sm:flex-row sm:text-left lg:p-8">
-
-          <div>
-            <h3 className="text-xl font-bold text-zinc-900">
-              Masz dodatkowe pytania dotyczące pluskiew?
-            </h3>
-
-            <p className="mt-2 text-sm leading-6 text-zinc-600">
+            <h3>Masz dodatkowe pytania dotyczące pluskiew?</h3>
+            <p>
               Zadzwoń do nas. Odpowiemy na Twoje pytania
               i przygotujemy bezpłatną wycenę odpluskwiania.
             </p>
           </div>
-
-          <a
-            href="tel:+48572512543"
-            className="shrink-0 whitespace-nowrap rounded-xl bg-blue-600 px-7 py-4 text-center text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-700"
-          >
-            Zadzwoń: 572 512 543
+          <a href="tel:+48572512543">
+            <Phone size={19} aria-hidden="true" />
+            <span>Zadzwoń: 572&nbsp;512&nbsp;543</span>
           </a>
-
         </div>
-
       </div>
     </section>
   );
