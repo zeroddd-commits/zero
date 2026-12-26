@@ -286,7 +286,7 @@ export default function Hero() {
               </em></span>
             </h1>
             <p className="zp-intro">
-              <span className="zp-mini">Specjalizujemy się w usuwaniu pluskiew domowych. Nie masz pewności, czy to pluskwa? </span>
+              <span className="zp-mini">Zadzwoń, a podpowiemy, co zrobić. Nie potrzebujesz zdjęcia.</span>
               <span className="zp-wide">Specjalizujemy się w usuwaniu pluskiew domowych.
               Nie masz pewności, czy to pluskwa? Wyślij zdjęcie lub zadzwoń. Pomożemy Ci ją rozpoznać.</span>
             </p>
