@@ -12,7 +12,7 @@ export default function MobileCallButton() {
 
     const timer = setTimeout(() => {
       setVisible(true);
-    }, 10000);
+    }, 5000);
 
     return () => clearTimeout(timer);
   }, []);
