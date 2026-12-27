@@ -1,52 +1,62 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Calendar, Car, MapPin, Camera, ChevronRight, Copy, Mail, MessageCircle, MessageSquare, Phone, X } from "lucide-react";
+import { Calendar, Car, MapPin, Camera, Check, ChevronRight, Mail, MessageSquare, Phone, X } from "lucide-react";
 
 
 const email = "kontakt@zeropluskiew.pl";
 const phone = "+48572512543";
-// Wpisz adresy profili, aby pokazać dodatkowe opcje w oknie kontaktowym.
-const whatsappUrl = "";
-const messengerUrl = "";
 const displayPhone = "572 512 543";
-
-const channels = [
-  {
-    label: "WhatsApp",
-    href: whatsappUrl,
-    icon: MessageCircle,
-  },
-  {
-    label: "Messenger",
-    href: messengerUrl,
-    icon: MessageCircle,
-  },
-  {
-    label: "MMS",
-    href: `sms:${phone}`,
-    icon: MessageSquare,
-    detail: displayPhone,
-  },
-  {
-    label: "E-mail",
-    detail: email,
-    href: `mailto:${email}?subject=${encodeURIComponent("Czy to pluskwa? Zdjęcie owada")}`,
-    icon: Mail,
-  },
-];
 
 function ContactButtons() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const confirmation = useRef<HTMLDialogElement>(null);
+  const successTitle = useId();
+  const picker = useRef<HTMLInputElement>(null);
   const titleId = useId();
-  const [copyStatus, setCopyStatus] = useState("");
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState("");
+  const busy = useRef(false);
 
-  async function copyNumber() {
+  function choose(file?: File) {
+    setPhoto(null);
+    setStatus("");
+    if (!file) return;
+    if (file.size > 3 * 1024 * 1024) return setStatus("Wybierz zdjęcie do 3 MB.");
+    if (!file.size || !["image/jpeg","image/png","image/webp"].includes(file.type))
+      return setStatus("Wybierz zdjęcie JPG, PNG lub WebP.");
+    setPhoto(file);
+  }
+
+  async function sendPhoto(form: HTMLFormElement) {
+    if (!photo || busy.current) return;
+    busy.current = true;
+    setSending(true);
+    setStatus("");
     try {
-      await navigator.clipboard.writeText(phone);
-      setCopyStatus("Skopiowano numer");
+      const data = new FormData(form);
+      data.set("mode", "photo");
+      data.set("photo", photo);
+      const response = await fetch("/api/kontakt", {method:"POST", body:data});
+      const result = await response.json().catch(() => null);
+      if (response.ok && result?.ok === true) {
+        setPhoto(null);
+        if (dialog.current?.open) {
+          dialog.current.close();
+          confirmation.current?.showModal();
+        }
+      } else if (response.status === 413 || response.status === 415) {
+        setPhoto(null);
+        setStatus("Wybierz zdjęcie JPG, PNG lub WebP do 3 MB.");
+      } else {
+        setStatus(response.status === 429 ? "Spróbuj ponownie za kilka minut." : "Nie udało się potwierdzić wysyłki. Spróbuj ponownie lub wybierz MMS.");
+      }
     } catch {
-      setCopyStatus("Zaznacz i skopiuj numer");
+      setStatus("Nie udało się potwierdzić wysyłki. Sprawdź połączenie.");
+    } finally {
+      busy.current = false;
+      setSending(false);
     }
   }
 
@@ -61,11 +71,10 @@ function ContactButtons() {
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
-        aria-describedby={`${titleId}-description`}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}
-        onClose={() => setCopyStatus("")}
+        onClose={() => { if (!busy.current) choose(); }}
         style={{
           position: "fixed",
           inset: "50% auto auto 50%",
@@ -80,26 +89,64 @@ function ContactButtons() {
       >
         <div>
           <div className="zp-row">
-            <h2 id={titleId}>Wyślij zdjęcie owada</h2>
+            <h2 id={titleId}>Wyślij zdjęcie</h2>
             <button type="button" aria-label="Zamknij" onClick={() => dialog.current?.close()}>
               <X size={20} aria-hidden="true" />
             </button>
           </div>
-          <p id={`${titleId}-description`}>Zrób wyraźne zdjęcie z bliska. Wybierz sposób kontaktu i dołącz zdjęcie do wiadomości.</p>
-          {channels.filter(({ href }) => Boolean(href)).map(({ label, href, icon: Icon, detail }) => (
-            <div className="zp-channel" key={label}>
-              <a href={href} onClick={() => dialog.current?.close()}>
-                <Icon size={20} aria-hidden="true" />
-                <span>{label}{detail && <small>{detail}</small>}</span>
-                <ChevronRight size={16} aria-hidden="true" />
-              </a>
-              {label === "MMS" && <button type="button" onClick={copyNumber} aria-label="Kopiuj numer telefonu">
-                <Copy size={17} aria-hidden="true" /> Kopiuj
-              </button>}
+          <input ref={picker} type="file" hidden accept="image/jpeg,image/png,image/webp"
+            onChange={event => {
+              choose(event.currentTarget.files?.[0]);
+              event.currentTarget.value = "";
+            }} />
+          <div className="zp-options">
+            <div className="zp-mms-number">
+              <MessageSquare size={20} aria-hidden="true" />MMS
+              <strong>{displayPhone}</strong>
             </div>
-          ))}
-          <p role="status">{copyStatus}</p>
-          <p>Nie masz zdjęcia? <a href={`tel:${phone}`}>Zadzwoń {displayPhone}</a></p>
+            <a className="zp-mms-link" href={`sms:${phone}`}><MessageSquare size={20} aria-hidden="true" />MMS</a>
+            {!photo && <button type="button" onClick={() => picker.current?.click()}>
+              <Camera size={20} aria-hidden="true" />Wyślij zdjęcie
+            </button>}
+          </div>
+          {photo && <form className="zp-selected" onSubmit={event => {
+            event.preventDefault();
+            void sendPhoto(event.currentTarget);
+          }}>
+            <div className="zp-row">
+              <span>{photo.name}</span>
+              <button type="button" disabled={sending} aria-label="Usuń zdjęcie" onClick={() => choose()}><X size={16} /></button>
+            </div>
+            <label>Numer telefonu
+              <input type="tel" name="phone" autoComplete="tel" placeholder="np. 500 123 456"
+                maxLength={25} required readOnly={sending}
+                onInput={e => {
+                  const input = e.currentTarget;
+                  input.setCustomValidity(/^\+?[0-9 ()-]{7,25}$/.test(input.value.trim()) && /^\d{7,15}$/.test(input.value.replace(/\D/g,"")) ? "" : "Podaj poprawny numer telefonu (7–15 cyfr).");
+                }} />
+            </label>
+            <label className="zp-consent">
+              <input type="checkbox" name="consent" value="yes" required disabled={sending} />
+              Zgadzam się na kontakt telefoniczny w sprawie przesłanego zdjęcia.
+            </label>
+            <button type="submit" disabled={sending}>{sending ? "Wysyłanie…" : "Wyślij zdjęcie"}</button>
+          </form>}
+          <p role="status">{status}</p>
+          <p className="zp-call">Nie masz zdjęcia, ale podejrzewasz pluskwy?<br />
+            <strong><a href={`tel:${phone}`}>Zadzwoń {displayPhone}</a></strong>
+          </p>
+        </div>
+      </dialog>
+      <dialog ref={confirmation} className="zp-dialog zp-confirm"
+        aria-labelledby={successTitle} aria-describedby={`${successTitle}-text`}
+        onClick={event => {
+          if (event.target === event.currentTarget) confirmation.current?.close();
+        }}>
+        <div>
+          <span className="zp-check"><Check size={30} strokeWidth={2.5} aria-hidden="true" /></span>
+          <h2 id={successTitle}>Zdjęcie wysłane!</h2>
+          <p id={`${successTitle}-text`}>Dziękujemy! Sprawdzimy zdjęcie i oddzwonimy na podany numer.</p>
+          <button type="button" onClick={() => confirmation.current?.close()}>Zamknij</button>
         </div>
       </dialog>
     </>
@@ -161,6 +208,13 @@ const heroCSS = `
 .zph .zp-cities {margin:8px 0 0}
 .zph .zp-cities a {font-weight:500;display:inline;text-decoration:underline;text-underline-offset:3px}
 .zph .zp-dialog {padding:0;border:0;border-radius:22px;background:#fff;color:var(--ink);font:inherit;overflow:auto;box-shadow:0 12px 48px #10294230}
+.zph .zp-dialog.zp-confirm {position:fixed;inset:0;margin:auto;width:min(390px,calc(100% - 2rem));max-height:90dvh;height:fit-content;text-align:center}
+.zph .zp-confirm > div {padding:30px 24px 24px}
+.zph .zp-confirm .zp-check {display:grid;place-items:center;width:60px;height:60px;border-radius:50%;margin:0 auto 16px;background:#e2f6ee;color:#12654f}
+.zph .zp-dialog.zp-confirm h2 {font-size:24px;line-height:1.2}
+.zph .zp-dialog.zp-confirm p {margin:12px auto 22px;font-size:16px;line-height:1.5;text-wrap:balance}
+.zph .zp-dialog.zp-confirm button {justify-content:center;width:100%;padding:13px;font-size:16px;font-weight:650;background:var(--blue);color:white}
+.zph .zp-dialog.zp-confirm button:hover {background:#1046a5}
 .zph .zp-dialog::backdrop {background:#0b223d75}
 .zph .zp-dialog > div {padding:20px}
 .zph .zp-dialog h2 {margin:0;font-size:20px;font-weight:700}
@@ -168,12 +222,26 @@ const heroCSS = `
 .zph .zp-dialog p:empty {display:none}
 .zph .zp-dialog a {color:var(--blue);font-weight:600;text-decoration:none}
 .zph .zp-dialog button {display:flex;align-items:center;gap:4px;cursor:pointer;background:#edf4fc;color:#184891;border:0;border-radius:10px;padding:10px;font-size:13px}
-.zph .zp-row,.zph .zp-channel,.zph .zp-channel a {display:flex;align-items:center;justify-content:space-between;gap:6px}
-.zph .zp-channel {margin:10px 0;padding:10px;border:1px solid #d5e0e8;border-radius:14px}
-.zph .zp-channel a {flex:1;min-width:0;font-size:15px;overflow-wrap:anywhere}
-.zph .zp-channel a span {flex:1}
-.zph .zp-channel small {display:block;color:var(--body);font-size:13px;user-select:all}
-.zph .zp-channel svg {flex:none}
+.zph .zp-row {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.zph .zp-options {display:grid;gap:10px;margin:18px 0}
+.zph .zp-options a,.zph .zp-options .zp-mms-number,.zph .zp-options button {display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:14px;font:inherit;font-weight:650;background:#edf4fc;color:#184891}
+.zph .zp-options .zp-mms-link {display:none}
+.zph .zp-mms-number strong {white-space:nowrap;user-select:all;cursor:text}
+@media (max-width:767px) and (pointer:coarse), (max-width:767px) and (hover:none) {
+  .zph .zp-options .zp-mms-number {display:none}
+  .zph .zp-options .zp-mms-link {display:flex}
+}
+.zph .zp-options button {background:var(--blue);color:white}
+.zph .zp-options button:disabled {opacity:.7;cursor:wait}
+.zph .zp-dialog .zp-call {text-align:center;margin:0;text-wrap:balance}
+.zph .zp-call a {display:inline-block;font-size:17px;font-weight:700;margin-top:4px}
+.zph .zp-selected {overflow-wrap:anywhere;display:grid;gap:14px;margin-bottom:16px;font-size:14px}
+.zph .zp-selected input[type=tel] {display:block;width:100%;margin-top:5px;border:1px solid #aebfd0;border-radius:10px;padding:12px;font-size:16px;color:var(--ink);background:white;box-sizing:border-box}
+.zph .zp-consent {display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+.zph .zp-consent input {flex:none;width:18px;height:18px;margin:2px 0;accent-color:var(--blue)}
+.zph .zp-selected button[type=submit] {justify-content:center;padding:14px;margin:0;font-size:16px;font-weight:650;background:var(--blue);color:white}
+.zph .zp-selected button:disabled {opacity:.65;cursor:wait}
+.zph .zp-selected button {display:inline-flex;padding:5px;margin-left:6px}
 .zph details[open] + span {display:none}
 @media(min-width:960px) and (max-width:1130px) {
   .zph .zp-grid {gap:44px}
@@ -274,8 +342,7 @@ export default function Hero() {
             </h1>
             <p className="zp-intro">
               <span className="zp-mini">Usuwamy pluskwy w Kraśniku i okolicach. Zadzwoń, nawet jeśli nie masz zdjęcia.</span>
-              <span className="zp-wide">Specjalizujemy się w usuwaniu pluskiew domowych w Kraśniku i okolicach.
-              Nie masz pewności, czy to pluskwa? Wyślij zdjęcie lub zadzwoń. Pomożemy Ci ją rozpoznać.</span>
+              <span className="zp-wide">Profesjonalnie zwalczamy pluskwy domowe na terenie Kraśnika i okolic. Zastanawiasz się, czy znaleziony owad to pluskwa? Skontaktuj się z nami telefonicznie lub prześlij zdjęcie – pomożemy Ci go zidentyfikować.</span>
             </p>
             <ContactButtons />
             <a className="zp-mail" href={`mailto:${email}`}><Mail size={16} aria-hidden="true" />{email}</a>

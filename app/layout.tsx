@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import ScrollToTop from "./ScrollToTop";
 import CookieConsent from "@/components/CookieConsent";
 import MobileCallButton from "@/components/MobileCallButton";
+import KontaktChat from "./KontaktChat";
 
 import "./globals.css";
 
@@ -111,6 +112,8 @@ export default function RootLayout({
         <Footer />
 
         <MobileCallButton />
+
+        <KontaktChat />
 
         <CookieConsent />
 

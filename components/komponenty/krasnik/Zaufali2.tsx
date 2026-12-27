@@ -151,10 +151,7 @@ export default function Zaufali2() {
             Zwalczanie pluskiew <span>w Kraśniku</span>
           </h2>
           <p>
-            Obsługujemy mieszkania, domy i obiekty noclegowe w Kraśniku oraz okolicznych miejscowościach.
-            Każdy przypadek traktujemy indywidualnie, dobierając metody
-            odpluskwiania do warunków panujących w mieszkaniu oraz skali
-            problemu. Działamy szybko, dyskretnie i z dbałością o Twój komfort.
+           Świadczymy usługi usuwania pluskiew w mieszkaniach, domach prywatnych i obiektach noclegowych na terenie Kraśnika i okolic. Przed rozpoczęciem zabiegu oceniamy skalę problemu i dobieramy odpowiednią metodę odpluskwiania. Dbamy o sprawny przebieg całego procesu oraz Twój komfort.
           </p>
         </header>
 

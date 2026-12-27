@@ -122,11 +122,6 @@ export default function Services() {
         <h2 id="zp-services-title">
           Komu pomagamy <span>w zwalczaniu pluskiew?</span>
         </h2>
-        <p className="zpv-intro">
-          Specjalizujemy się w zwalczaniu pluskiew domowych.
-          Realizujemy zabiegi odpluskwiania dla klientów indywidualnych,
-          firm oraz obiektów noclegowych.
-        </p>
         <div className="zpv-grid">
           {photos.map((photo) => (
             <img key={photo.alt} className="zpv-photo" src={photo.src}

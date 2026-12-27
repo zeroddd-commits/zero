@@ -151,10 +151,7 @@ export default function Zaufali2() {
             Zwalczanie pluskiew <span>w Leżajsku</span>
           </h2>
           <p>
-            Obsługujemy mieszkania, domy i obiekty noclegowe w Leżajsku oraz okolicznych miejscowościach.
-            Każdy przypadek traktujemy indywidualnie, dobierając metody
-            odpluskwiania do warunków panujących w mieszkaniu oraz skali
-            problemu. Działamy szybko, dyskretnie i z dbałością o Twój komfort.
+            Oferujemy profesjonalne odpluskwianie mieszkań, domów i obiektów noclegowych w Leżajsku oraz okolicach. Każde zlecenie rozpoczynamy od oceny sytuacji, aby dobrać odpowiednią metodę eliminacji pluskiew. Stawiamy na szybką reakcję, dyskrecję i indywidualne podejście do klienta.
           </p>
         </header>
 

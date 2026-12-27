@@ -151,10 +151,7 @@ export default function Zaufali2() {
             Zwalczanie pluskiew <span>w Stalowej Woli</span>
           </h2>
           <p>
-            Obsługujemy mieszkania, domy i obiekty noclegowe w Stalowej Woli oraz okolicznych miejscowościach.
-            Każdy przypadek traktujemy indywidualnie, dobierając metody
-            odpluskwiania do warunków panujących w mieszkaniu oraz skali
-            problemu. Działamy szybko, dyskretnie i z dbałością o Twój komfort.
+            Realizujemy zabiegi odpluskwiania w mieszkaniach, domach i obiektach noclegowych na terenie Stalowej Woli oraz sąsiednich miejscowości. Zakres prac i metody zwalczania pluskiew dopasowujemy do charakterystyki obiektu oraz skali infestacji. Działamy szybko i dyskretnie, dbając o Twój komfort na każdym etapie usługi.
           </p>
         </header>
 

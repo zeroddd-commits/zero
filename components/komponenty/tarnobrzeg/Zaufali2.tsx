@@ -151,10 +151,7 @@ export default function Zaufali2() {
             Zwalczanie pluskiew <span>w Tarnobrzegu</span>
           </h2>
           <p>
-            Obsługujemy mieszkania, domy i obiekty noclegowe w Tarnobrzegu oraz okolicznych miejscowościach.
-            Każdy przypadek traktujemy indywidualnie, dobierając metody
-            odpluskwiania do warunków panujących w mieszkaniu oraz skali
-            problemu. Działamy szybko, dyskretnie i z dbałością o Twój komfort.
+           Zwalczamy pluskwy w mieszkaniach, domach oraz obiektach noclegowych w Tarnobrzegu i pobliskich miejscowościach. Sposób przeprowadzenia zabiegu dostosowujemy do warunków panujących w danym obiekcie oraz liczebności pluskiew. Pracujemy sprawnie, dyskretnie i z dbałością o każdy szczegół.
           </p>
         </header>
 

@@ -2,107 +2,77 @@ import { ChevronDown, MessageCircle, Phone } from "lucide-react";
 
 const faqLeft = [
   {
-    mobile: false,
-    q: "Na czym polega profesjonalne usuwanie pluskiew?",
-    a: "Profesjonalne usuwanie pluskiew polega na zwalczaniu owadów w miejscach ich występowania oraz przerwaniu ich cyklu rozwojowego. Wykorzystujemy metody termiczne i chemiczne, takie jak parowanie, zamgławianie ULV oraz oprysk szczegółowy. Sposób odpluskwiania dobieramy indywidualnie do skali problemu, rodzaju pomieszczeń oraz miejsc bytowania insektów.",
+    mobile: true,
+    q: "Ile kosztuje usuwanie pluskiew w Tarnobrzegu?",
+    a: "Jedna wizyta kosztuje od 450 zł, a dwie od 900 zł. Za każdą płacisz osobno. Cena zależy od liczby pomieszczeń, a wycenę telefoniczną otrzymasz bezpłatnie.",
   },
   {
     mobile: true,
-    q: "Czy odpluskwianie jest bezpieczne?",
-    a: "Zabiegi odpluskwiania wykonujemy zgodnie z procedurami bezpieczeństwa oraz zaleceniami producentów stosowanych preparatów. Przed rozpoczęciem prac informujemy klientów o sposobie przygotowania mieszkania, wymaganym czasie opuszczenia pomieszczeń oraz zasadach bezpiecznego powrotu do domu.",
+    q: "Czy możecie przyjechać dziś do Tarnobrzega?",
+    a: "Tak, jeśli mamy wolny termin i możemy dziś do Ciebie dojechać. Zadzwoń i podaj adres, a sprawdzimy dostępność. Odbieramy telefon przez całą dobę, również w weekendy.",
   },
   {
     mobile: true,
-    q: "Ile trwa zabieg usuwania pluskiew?",
-    a: "Standardowy zabieg odpluskwiania trwa zazwyczaj od 30 minut do około 2 godzin. Czas realizacji zależy od powierzchni mieszkania, liczby pomieszczeń, stopnia rozprzestrzenienia się pluskiew oraz zastosowanej metody zwalczania. Orientacyjny czas wykonania usługi podajemy podczas rozmowy telefonicznej.",
+    q: "Czy poza granicami Tarnobrzega dojazd jest płatny?",
+    a: "Dojazd do okolicznych miejscowości jest w cenie zabiegu. Pracujemy też w Grębowie, Gorzycach i Nowej Dębie. Opłata 100 zł obowiązuje, gdy nie stwierdzimy śladów pluskiew lub nie możemy wykonać zabiegu z powodu nieprzygotowania mieszkania.",
   },
   {
     mobile: true,
-    q: "Czy podczas odpluskwiania trzeba opuścić mieszkanie?",
-    a: "W przypadku zabiegów chemicznych domownicy oraz zwierzęta powinni opuścić mieszkanie na czas wykonywania prac i okres wskazany przez technika. Dokładny czas bezpiecznego powrotu zależy od zastosowanej metody oraz rodzaju użytych preparatów. Wszystkie zalecenia przekazujemy przed rozpoczęciem zabiegu.",
+    q: "Jak sprawdzić, czy to pluskwa?",
+    a: "Wybierz „Wyślij zdjęcie owada” na górze strony i dodaj wyraźne zdjęcie z bliska. Oddzwonimy i pomożemy Ci rozpoznać owada.",
   },
   {
     mobile: true,
-    q: "Ile zabiegów potrzeba, aby pozbyć się pluskiew?",
-    a: "Standardowa usługa odpluskwiania obejmuje dwie wizyty wykonywane w ustalonym odstępie czasu. Podczas pierwszej wizyty oceniamy sytuację i przeprowadzamy zabieg. Podczas drugiej sprawdzamy efekty i wykonujemy kolejny zabieg. Jeżeli sytuacja wymaga dodatkowych działań, omawiamy ich zakres oraz ewentualne koszty z klientem.",
-  },
-  {
-    mobile: true,
-    q: "Jak przygotować mieszkanie do odpluskwiania?",
-    a: "Odpowiednie przygotowanie mieszkania ma duże znaczenie dla skuteczności zabiegu. Należy zapewnić dostęp do łóżek, materaców, mebli oraz listew przypodłogowych, zabezpieczyć żywność i przedmioty osobiste zgodnie z otrzymanymi zaleceniami. Nie należy przenosić niezabezpieczonych rzeczy do innych pomieszczeń. Szczegółową instrukcję przygotowania mieszkania przekazujemy przed wizytą.",
+    q: "Ile wizyt potrzeba, żeby pozbyć się pluskiew?",
+    a: "Standardowo wykonujemy dwa zabiegi. Podczas drugiej wizyty sprawdzamy efekty i powtarzamy zabieg. Jeśli potrzebne będą dodatkowe prace, wcześniej omówimy z Tobą ich zakres i koszt.",
   },
   {
     mobile: false,
-    q: "Czy pluskwy mogą wrócić po odpluskwianiu?",
-    a: "Celem profesjonalnego odpluskwiania jest wyeliminowanie istniejącej populacji pluskiew. Ponowne pojawienie się owadów może wynikać z ich zawleczenia z zewnątrz lub przetrwania części populacji wymagającej kolejnego zabiegu. Dlatego istotne jest przestrzeganie zaleceń technika oraz wykonanie wszystkich zaplanowanych zabiegów.",
+    q: "Jak długo trwa zabieg?",
+    a: "Zwykle od 30 minut do 2 godzin. Dokładniejszy czas podamy przez telefon po ustaleniu liczby pomieszczeń i skali problemu.",
   },
   {
     mobile: false,
-    q: "Czy odpluskwianie niszczy również jaja pluskiew?",
-    a: "Skuteczność działania na jaja pluskiew zależy od zastosowanej metody. Odpowiednio wykonany zabieg gorącą parą pozwala eliminować jaja w miejscach, do których dociera wymagana temperatura. Nie wszystkie preparaty chemiczne działają bezpośrednio na jaja, dlatego stosujemy odpowiednio dobrane techniki oraz w razie potrzeby planujemy kolejne zabiegi.",
-  },
-  {
-    mobile: true,
-    q: "Po jakim czasie od zabiegu znikają pluskwy?",
-    a: "Pierwsze efekty odpluskwiania mogą być widoczne już w dniu wykonania zabiegu. W przypadku metod chemicznych proces eliminacji owadów może następować stopniowo. Czas potrzebny do całkowitego rozwiązania problemu zależy od liczebności populacji, zastosowanych metod oraz konieczności przeprowadzenia kolejnych zabiegów.",
-  },
-  {
-    mobile: false,
-    q: "Czy po odpluskwianiu można spać we własnym łóżku?",
-    a: "Powrót do normalnego użytkowania sypialni jest możliwy po upływie czasu wskazanego przez technika oraz wykonaniu wszystkich zaleconych czynności, w tym odpowiedniego wietrzenia, jeśli jest wymagane. Nie należy korzystać z pomieszczeń wcześniej, niż pozwalają na to zalecenia dotyczące zastosowanych preparatów.",
+    q: "Czy udzielacie gwarancji?",
+    a: "Tak. Przed zabiegiem wyjaśnimy, co obejmuje gwarancja, jak długo obowiązuje i na jakich warunkach możesz z niej skorzystać.",
   },
 ];
 
 const faqRight = [
   {
     mobile: true,
-    q: "Ile kosztuje usuwanie pluskiew w Tarnobrzegu?",
-    a: "Jeden zabieg kosztuje od 450 zł. Pełna usługa obejmuje dwie wizyty i kosztuje od 900 zł. Przy większej liczbie pomieszczeń cena może być wyższa. Za każdą wizytę płacisz osobno. Wycenę telefoniczną otrzymasz bezpłatnie.",
-  },
-  {
-    mobile: false,
-    q: "Skąd biorą się pluskwy w mieszkaniu?",
-    a: "Pluskwy najczęściej trafiają do mieszkań wraz z bagażem podróżnym, używanymi meblami, odzieżą oraz innymi przedmiotami. W budynkach wielorodzinnych mogą również przemieszczać się pomiędzy lokalami. Ich obecność nie świadczy o braku higieny. Problem może wystąpić zarówno w starszych mieszkaniach, jak i nowoczesnych apartamentach.",
+    q: "Jak przygotować mieszkanie do zabiegu?",
+    a: "Zapewnij dostęp do łóżek, materaców i listew przypodłogowych. Zabezpiecz żywność i rzeczy osobiste według naszych wskazówek. Nie przenoś niezabezpieczonych rzeczy do innych pokoi.",
   },
   {
     mobile: true,
-    q: "Jak rozpoznać obecność pluskiew w domu?",
-    a: "Do charakterystycznych oznak obecności pluskiew należą ciemne ślady odchodów na materacu, niewielkie plamki krwi na pościeli, pozostawione wylinki oraz widoczne owady w szczelinach łóżek i mebli. Swędzące zmiany skórne pojawiające się po nocy mogą również sugerować obecność pluskiew, jednak same ugryzienia nie wystarczają do potwierdzenia ich występowania.",
-  },
-  {
-    mobile: false,
-    q: "Czy przy pluskwach trzeba wyrzucać łóżko i materac?",
-    a: "W większości przypadków nie ma konieczności wyrzucania łóżka, materaca ani pozostałych mebli. Profesjonalne metody odpluskwiania umożliwiają zwalczanie owadów w wielu trudno dostępnych miejscach. Decyzję o ewentualnym usunięciu wyposażenia warto podjąć dopiero po konsultacji ze specjalistą, ponieważ wynoszenie niezabezpieczonych mebli może prowadzić do rozprzestrzenienia się pluskiew.",
-  },
-  {
-    mobile: false,
-    q: "Jakie metody zwalczania pluskiew stosujecie?",
-    a: "Wykorzystujemy parowanie, zamgławianie ULV, oprysk szczegółowy oraz metodę łączoną. Każda z tych technik ma określone zastosowanie. Dobieramy sposób działania do warunków panujących w mieszkaniu, miejsc bytowania pluskiew oraz stopnia rozprzestrzenienia się populacji.",
-  },
-  {
-    mobile: false,
-    q: "Gdzie najczęściej ukrywają się pluskwy?",
-    a: "Pluskwy najczęściej ukrywają się w pobliżu miejsc, w których człowiek śpi lub odpoczywa. Można je znaleźć w szwach materaców, konstrukcjach łóżek, zagłówkach, kanapach, szczelinach mebli oraz przy listwach przypodłogowych. Przy bardziej zaawansowanym problemie mogą występować również w innych częściach mieszkania.",
+    q: "Czy warto użyć sprayu przed Waszą wizytą?",
+    a: "Nie rób oprysku na własną rękę. Spray może wypłoszyć pluskwy do innych pomieszczeń i utrudnić ich zwalczenie. Jeśli oprysk już był, powiedz nam, czego użyto, gdzie i kiedy.",
   },
   {
     mobile: true,
-    q: "Czy za dojazd poza granice Tarnobrzega trzeba dopłacić?",
-    a: "Dojazd w okolicach Tarnobrzega jest wliczony w cenę każdego wykonanego zabiegu. Opłata 100 zł obowiązuje, gdy nie stwierdzimy oznak obecności pluskiew lub nie możemy wykonać zabiegu z powodu nieprzygotowania mieszkania zgodnie z zaleceniami.",
-  },
-  {
-    mobile: false,
-    q: "Czy udzielacie gwarancji na usuwanie pluskiew?",
-    a: "Oferujemy gwarancję na wykonane usługi odpluskwiania zgodnie z ustalonymi warunkami. Jej szczegóły przedstawiamy przed rozpoczęciem prac. Okres gwarancji nie oznacza, że zabieg działa wyłącznie przez określony czas. Celem odpluskwiania jest usunięcie istniejącej populacji owadów, natomiast warunki gwarancji określają zakres naszej odpowiedzialności po wykonaniu usługi.",
-  },
-  {
-    mobile: false,
-    q: "Czy usuwanie pluskiew odbywa się dyskretnie?",
-    a: "Tak. Szanujemy prywatność naszych klientów i rozumiemy, że obecność pluskiew może być dla wielu osób krępującym problemem. Dojeżdżamy nieoznakowanym samochodem oraz wykonujemy zabiegi z zachowaniem dyskrecji. Nie informujemy sąsiadów ani osób postronnych o celu naszej wizyty.",
+    q: "Czy na czas zabiegu trzeba wyjść z domu?",
+    a: "Przy zabiegu chemicznym wszyscy domownicy i zwierzęta muszą opuścić mieszkanie. Przed wizytą powiemy Ci, na jak długo i jak przygotować mieszkanie do bezpiecznego powrotu.",
   },
   {
     mobile: true,
-    q: "Czy można umówić zabieg jeszcze tego samego dnia?",
-    a: "Tak, w zależności od dostępności terminów oraz lokalizacji klienta możemy wykonać zabieg usuwania pluskiew jeszcze tego samego dnia. Jesteśmy dostępni telefonicznie przez całą dobę, również w weekendy. Skontaktuj się z nami, aby uzyskać bezpłatną wycenę i ustalić najbliższy możliwy termin realizacji.",
+    q: "Czy po zabiegu mogę spać we własnym łóżku?",
+    a: "Tak, nawet tej samej nocy, jeśli do tego czasu minie okres oczekiwania wskazany przez technika i spełnisz wszystkie zalecenia, w tym dotyczące wietrzenia.",
+  },
+  {
+    mobile: true,
+    q: "Kiedy zobaczę efekty odpluskwiania?",
+    a: "Już pierwszego dnia możesz zauważyć wyraźnie mniej pluskiew. Po oprysku preparat może działać jeszcze przez kolejne dni.",
+  },
+  {
+    mobile: false,
+    q: "Czy muszę wyrzucić łóżko lub materac?",
+    a: "Zwykle nie. Zanim wyniesiesz meble, skonsultuj się z nami. Przenosząc niezabezpieczony materac, możesz roznieść pluskwy po mieszkaniu.",
+  },
+  {
+    mobile: false,
+    q: "Czy wizyta jest dyskretna?",
+    a: "Tak. Przyjeżdżamy nieoznakowanym samochodem i nie informujemy sąsiadów o celu wizyty.",
   },
 ];
 
@@ -209,9 +179,7 @@ export default function FAQ() {
           Usuwanie pluskiew w Tarnobrzegu <span>– najczęstsze pytania</span>
         </h2>
         <p className="zpf-intro">
-          Dowiedz się, jak wygląda profesjonalne odpluskwianie,
-          ile kosztuje zabieg, jak przygotować mieszkanie oraz
-          czego możesz spodziewać się po wykonaniu usługi.
+          Mieszkasz w Tarnobrzegu lub w okolicy? Sprawdź, ile kosztuje zabieg, czy dojazd jest w cenie i kiedy możesz wrócić do własnego łóżka.
         </p>
 
         <div className="zpf-grid">

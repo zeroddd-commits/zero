@@ -57,9 +57,13 @@ export async function POST(req: Request) {
     const entry = data.get(key);
     return typeof entry === "string" ? entry.trim() : "";
   }
+  const quick = field("mode") === "photo";
   const city = field("city"), place = field("place"), details = field("details");
-  const phone = field("phone"), reply = field("reply");
-  if (field("website") || !city || city.length > 70 || /[\r\n]/.test(city) ||
+  const phone = field("phone"), reply = quick ? "" : field("reply");
+  if (field("website")) return fail(400);
+  if (quick) {
+    if (!phone || field("consent") !== "yes") return fail(400);
+  } else if (!city || city.length > 70 || /[\r\n]/.test(city) ||
       !places.includes(place) || !details || details.length > 1500 ||
       (!reply && !phone)) return fail(400);
   if (reply && (reply.length > 254 || !/^[a-z0-9._%+'-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(reply))) return fail(400);
@@ -74,6 +78,7 @@ export async function POST(req: Request) {
     if (!ext || file.type !== "image/" + ext) return fail(415);
     attachments.push({filename:"zdjecie."+ext,content,contentType:file.type});
   }
+  if (quick && attachments.length !== 1) return fail(400);
 
   const user = process.env.GMAIL_USER?.trim();
   const pass = process.env.GMAIL_APP_PASSWORD?.replace(/\s/g,"");
@@ -87,8 +92,12 @@ export async function POST(req: Request) {
       from:{name:"ZeroPluskiew.pl",address:user},
       to:user,
       ...(reply ? {replyTo:{name:"Klient",address:reply}} : {}),
-      subject:"Nowe zgłoszenie z ZeroPluskiew.pl",
-      text:[
+      subject:quick ? "Zdjęcie owada – prośba o kontakt" : "Nowe zgłoszenie z ZeroPluskiew.pl",
+      text:quick ? [
+        "Telefon: "+phone,
+        "Zaznaczona zgoda: Zgadzam się na kontakt telefoniczny w sprawie przesłanego zdjęcia.",
+        "Data zgłoszenia: "+new Date().toISOString(),
+      ].join("\n") : [
         "Miejscowość: "+city, "Obiekt: "+place,
         "Telefon: "+(phone || "brak"), "E-mail: "+(reply || "brak"),
         "", "Wiadomość:", details,

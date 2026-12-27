@@ -41,16 +41,16 @@ const faqLeft = [
     q: "Czy odpluskwianie niszczy również jaja pluskiew?",
     a: "Skuteczność działania na jaja pluskiew zależy od zastosowanej metody. Odpowiednio wykonany zabieg gorącą parą pozwala eliminować jaja w miejscach, do których dociera wymagana temperatura. Nie wszystkie preparaty chemiczne działają bezpośrednio na jaja, dlatego stosujemy odpowiednio dobrane techniki oraz w razie potrzeby planujemy kolejne zabiegi.",
   },
-  {
-    mobile: true,
-    q: "Po jakim czasie od zabiegu znikają pluskwy?",
-    a: "Pierwsze efekty odpluskwiania mogą być widoczne już w dniu wykonania zabiegu. W przypadku metod chemicznych proces eliminacji owadów może następować stopniowo. Czas potrzebny do całkowitego rozwiązania problemu zależy od liczebności populacji, zastosowanych metod oraz konieczności przeprowadzenia kolejnych zabiegów.",
-  },
-  {
-    mobile: true,
-    q: "Czy po odpluskwianiu można spać we własnym łóżku?",
-    a: "Powrót do normalnego użytkowania sypialni jest możliwy po upływie czasu wskazanego przez technika oraz wykonaniu wszystkich zaleconych czynności, w tym odpowiedniego wietrzenia, jeśli jest wymagane. Nie należy korzystać z pomieszczeń wcześniej, niż pozwalają na to zalecenia dotyczące zastosowanych preparatów.",
-  },
+{
+  mobile: true,
+  q: "Po jakim czasie od zabiegu znikają pluskwy?",
+  a: "Już od pierwszego dnia po zabiegu możesz zauważyć wyraźnie mniejszą liczbę pluskiew. W kolejnych dniach zastosowane preparaty nadal działają, eliminując pozostałe owady. Czas potrzebny do całkowitego pozbycia się pluskiew zależy od skali problemu oraz zastosowanej metody odpluskwiania.",
+},
+{
+  mobile: true,
+  q: "Czy po odpluskwianiu można spać we własnym łóżku?",
+  a: "Tak, zazwyczaj już w dniu zabiegu możesz spać we własnym łóżku. Nie ma potrzeby organizowania noclegu poza domem, jeśli upłynął zalecany czas oczekiwania i zostały wykonane wszystkie czynności wskazane przez technika. Po zabiegu dokładnie wyjaśnimy Ci, kiedy możesz bezpiecznie wrócić do sypialni.",
+},
 ];
 
 const faqRight = [
@@ -84,11 +84,11 @@ const faqRight = [
     q: "Gdzie najczęściej ukrywają się pluskwy?",
     a: "Pluskwy najczęściej ukrywają się w pobliżu miejsc, w których człowiek śpi lub odpoczywa. Można je znaleźć w szwach materaców, konstrukcjach łóżek, zagłówkach, kanapach, szczelinach mebli oraz przy listwach przypodłogowych. Przy bardziej zaawansowanym problemie mogą występować również w innych częściach mieszkania.",
   },
-  {
-    mobile: false,
-    q: "Czy domowe sposoby na pluskwy są skuteczne?",
-    a: "Domowe sposoby mogą pomóc ograniczyć liczbę pluskiew, jednak samodzielne wyeliminowanie całej populacji jest często trudne ze względu na liczne kryjówki owadów oraz ich jaja. Nieprawidłowe stosowanie preparatów może dodatkowo utrudnić późniejsze zwalczanie. W przypadku potwierdzonej obecności pluskiew warto skorzystać z profesjonalnej pomocy.",
-  },
+{
+  mobile: false,
+  q: "Czy domowe sposoby na pluskwy są skuteczne?",
+  a: "Nie stosuj na własną rękę przypadkowych sprayów i preparatów na pluskwy. Takie działania mogą jedynie pogorszyć sytuację, wypłoszyć owady z dotychczasowych kryjówek i doprowadzić do ich rozprzestrzenienia się po całym mieszkaniu. W efekcie profesjonalne odpluskwianie może być trudniejsze, dłuższe i bardziej kosztowne. Zanim użyjesz jakiegokolwiek preparatu, skontaktuj się z nami.",
+},
   {
     mobile: false,
     q: "Czy udzielacie gwarancji na usuwanie pluskiew?",

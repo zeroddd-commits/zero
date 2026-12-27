@@ -151,10 +151,7 @@ export default function Zaufali2() {
             Zwalczanie pluskiew <span>w Lublinie</span>
           </h2>
           <p>
-            Obsługujemy mieszkania, domy i obiekty noclegowe w Lublinie oraz okolicznych miejscowościach.
-            Każdy przypadek traktujemy indywidualnie, dobierając metody
-            odpluskwiania do warunków panujących w mieszkaniu oraz skali
-            problemu. Działamy szybko, dyskretnie i z dbałością o Twój komfort.
+            Przeprowadzamy odpluskwianie mieszkań, domów i obiektów noclegowych w Lublinie oraz okolicznych miejscowościach. Metodę zwalczania pluskiew dobieramy indywidualnie, uwzględniając specyfikę pomieszczeń i stopień zaawansowania problemu. Zapewniamy szybką realizację usługi i pełną dyskrecję.
           </p>
         </header>
 
