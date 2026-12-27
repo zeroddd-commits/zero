@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
@@ -36,17 +35,20 @@ export default function CookieConsent() {
   return (
     <section
       aria-label="Ustawienia plików cookies"
-      className="fixed bottom-4 left-4 right-4
-      sm:left-auto sm:right-6 sm:bottom-6
-      sm:w-[420px] z-[9999] rounded-2xl
+      className="fixed top-1/2 left-1/2
+      -translate-x-1/2 -translate-y-1/2
+      w-[calc(100%-2rem)] max-w-[420px]
+      z-[9999] rounded-2xl
       border border-[#dce4ec] bg-white
       p-5 sm:p-6 shadow-[0_12px_40px_rgba(16,40,63,0.12)]
       animate-fade"
     >
       <div className="mb-3 flex items-center gap-3">
-        <div className="flex h-12 w-12 shrink-0
+        <div
+          className="flex h-12 w-12 shrink-0
           items-center justify-center rounded-xl
-          bg-[#e8effb] text-[#1956bc]">
+          bg-[#e8effb] text-[#1956bc]"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             width="25"
@@ -59,15 +61,21 @@ export default function CookieConsent() {
             strokeLinejoin="round"
             aria-hidden="true"
           >
-            <path d="M12 2a10 10 0 1 0 10 10
-              4 4 0 0 1-4-4 4 4 0 0 1-6-6Z" />
-            <path d="M8.5 8.5h.01M16 15h.01
-              M12 12h.01M11 17h.01M7 14h.01" />
+            <path
+              d="M12 2a10 10 0 1 0 10 10
+              4 4 0 0 1-4-4 4 4 0 0 1-6-6Z"
+            />
+            <path
+              d="M8.5 8.5h.01M16 15h.01
+              M12 12h.01M11 17h.01M7 14h.01"
+            />
           </svg>
         </div>
 
-        <h2 className="text-lg font-bold
-          tracking-tight text-[#10283f]">
+        <h2
+          className="text-lg font-bold
+          tracking-tight text-[#10283f]"
+        >
           Dbamy o Twoją prywatność
         </h2>
       </div>
@@ -77,6 +85,7 @@ export default function CookieConsent() {
         działanie strony oraz, za Twoją zgodą, analizować
         ruch i ulepszać nasze usługi.
       </p>
+
       <div className="mt-5 grid grid-cols-2 gap-3">
         <button
           type="button"
