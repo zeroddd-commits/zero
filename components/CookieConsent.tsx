@@ -35,8 +35,8 @@ export default function CookieConsent() {
   return (
     <section
       aria-label="Ustawienia plików cookies"
-      className="fixed top-1/2 left-1/2
-      -translate-x-1/2 -translate-y-1/2
+      className="fixed bottom-24 sm:bottom-6
+      left-1/2 -translate-x-1/2
       w-[calc(100%-2rem)] max-w-[420px]
       z-[9999] rounded-2xl
       border border-[#dce4ec] bg-white
