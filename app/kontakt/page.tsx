@@ -223,7 +223,7 @@ export default function ContactSection() {
       <div className="zc-wrap">
         <div className="zc-grid">
           <div className="zc-info">
-            <h2 id={heading}>Kontakt z <span>ZeroPluskiew.pl</span></h2>
+            <h1 id={heading}>Kontakt z <span>ZeroPluskiew.pl</span></h1>
             <p className="zc-lead">
               <strong className="zc-question"></strong>
               Brak zdjęcia nie wyklucza obecności pluskiew.
@@ -279,15 +279,15 @@ const contactCSS = `
   background:linear-gradient(115deg,#fff 10%,#f6f9fc 58%,#e9f3fa);
 }
 .zpc,.zpc * {box-sizing:border-box}
-.zpc :is(h2,h3,p,address) {margin:0}
+.zpc :is(h1,h2,h3,p,address) {margin:0}
 .zpc a {text-decoration:none;color:inherit}
 .zpc svg {flex:none}
 .zpc button {cursor:pointer;font:inherit}
 .zpc :is(a,button,input,textarea,select):focus-visible {outline:3px solid #3676cb;outline-offset:3px}
 .zpc .zc-wrap {max-width:1280px;padding:64px 32px;margin:auto}
 .zpc .zc-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(36px,6vw,92px);align-items:center}
-.zpc .zc-info>h2 {font-size:clamp(37px,3.8vw,50px);letter-spacing:-.048em;font-weight:760;line-height:1.1}
-.zpc .zc-info>h2 span {color:var(--blue);display:inline-block}
+.zpc .zc-info>h1 {font-size:clamp(37px,3.8vw,50px);letter-spacing:-.048em;font-weight:760;line-height:1.1}
+.zpc .zc-info>h1 span {color:var(--blue);display:inline-block}
 .zpc h3 {font-size:22px;letter-spacing:-.03em;line-height:1.24;font-weight:720}
 .zpc p {color:var(--body);line-height:1.6;text-wrap:pretty}
 .zpc .zc-question {display:block;margin-bottom:8px;font-size:1.15em;line-height:1.32;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
@@ -349,7 +349,7 @@ const contactCSS = `
 }
 @media(max-width:600px){
   .zpc .zc-wrap {padding:34px 18px}
-  .zpc .zc-info>h2 {font-size:clamp(28px,8vw,38px)}
+  .zpc .zc-info>h1 {font-size:clamp(28px,8vw,38px)}
   .zpc .zc-lead {font-size:16px;margin:14px 0 6px}
   .zpc address a {gap:10px;font-size:clamp(15px,4.3vw,18px);padding:14px 0}
   .zpc address a:first-child {font-size:24px}
