@@ -347,7 +347,7 @@ export default function Hero() {
               </em></span>
             </h1>
             <p className="zp-intro">
-              <span className="zp-mini">Usuwamy pluskwy w Biłgoraju i okolicach. Zadzwoń, nawet jeśli nie masz zdjęcia.</span>
+              <span className="zp-mini">Profesjonalne odpluskwianie mieszkań i domów w Biłgoraju oraz okolicznych miejscowościach.</span>
               <span className="zp-wide">Specjalizujemy się w usuwaniu pluskiew domowych w Biłgoraju i okolicach.
               Nie masz pewności, czy to pluskwa? Wyślij zdjęcie lub zadzwoń. Pomożemy Ci ją rozpoznać.</span>
             </p>

@@ -347,7 +347,7 @@ export default function Hero() {
               </em></span>
             </h1>
             <p className="zp-intro">
-              <span className="zp-mini">Usuwamy pluskwy w Kraśniku i okolicach. Zadzwoń, nawet jeśli nie masz zdjęcia.</span>
+              <span className="zp-mini">Usuwamy pluskwy domowe w Kraśniku i okolicach. Dobieramy metodę zwalczania do skali problemu.</span>
               <span className="zp-wide">Profesjonalnie zwalczamy pluskwy domowe na terenie Kraśnika i okolic. Zastanawiasz się, czy znaleziony owad to pluskwa? Skontaktuj się z nami telefonicznie lub prześlij zdjęcie – pomożemy Ci go zidentyfikować.</span>
             </p>
             <ContactButtons />

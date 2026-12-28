@@ -347,7 +347,7 @@ export default function Hero() {
               </em></span>
             </h1>
             <p className="zp-intro">
-              <span className="zp-mini">Usuwamy pluskwy w Tarnobrzegu i okolicach. Zadzwoń, nawet jeśli nie masz zdjęcia.</span>
+              <span className="zp-mini">Skuteczna likwidacja pluskiew domowych w Tarnobrzegu i okolicach. Specjalistyczne odpluskwianie mieszkań.</span>
               <span className="zp-wide">Oferujemy skuteczne usuwanie pluskiew domowych w Tarnobrzegu i okolicach. Masz wątpliwości, czy zauważony owad to pluskwa? Zadzwoń do nas lub wyślij zdjęcie – pomożemy Ci to ustalić.</span>
             </p>
             <ContactButtons />

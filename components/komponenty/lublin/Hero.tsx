@@ -347,7 +347,7 @@ export default function Hero() {
               </em></span>
             </h1>
             <p className="zp-intro">
-              <span className="zp-mini">Usuwamy pluskwy w Lublinie i okolicach. Zadzwoń, nawet jeśli nie masz zdjęcia.</span>
+              <span className="zp-mini">Specjalizujemy się w zwalczaniu pluskiew domowych na terenie całego Lublina i okolic.</span>
               <span className="zp-wide">Skutecznie zwalczamy pluskwy domowe w Lublinie i okolicach. Podejrzewasz, że w Twoim domu pojawiły się pluskwy? Prześlij nam zdjęcie lub zadzwoń – pomożemy Ci rozpoznać problem.</span>
             </p>
             <ContactButtons />

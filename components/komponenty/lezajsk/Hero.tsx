@@ -347,7 +347,7 @@ export default function Hero() {
               </em></span>
             </h1>
             <p className="zp-intro">
-              <span className="zp-mini">Usuwamy pluskwy w Leżajsku i okolicach. Zadzwoń, nawet jeśli nie masz zdjęcia.</span>
+              <span className="zp-mini">Profesjonalne usuwanie pluskiew w Leżajsku i okolicach. Kompleksowe zabiegi odpluskwiania.</span>
               <span className="zp-wide">Zajmujemy się profesjonalnym zwalczaniem pluskiew domowych w Leżajsku i okolicach. Podejrzewasz obecność pluskiew w swoim domu? Prześlij nam zdjęcie lub zadzwoń – pomożemy Ci rozwiać wątpliwości.
 </span>
             </p>
