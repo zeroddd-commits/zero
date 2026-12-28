@@ -257,6 +257,15 @@ const heroCSS = `
 .zph .zp-selected button:disabled {opacity:.65;cursor:wait}
 .zph .zp-selected button {display:inline-flex;padding:5px;margin-left:6px}
 .zph details[open] + span {display:none}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .zph {min-height:calc(100vh - var(--zp-header-height, 80px));min-height:calc(100dvh - var(--zp-header-height, 80px))}
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .zph {
+    min-height: calc(100dvh - 80px);
+  }
+}
+
 @media(min-width:960px) and (max-width:1130px) {
   .zph .zp-grid {gap:44px}
   .zph .zp-actions > * {font-size:15px;padding:12px}
