@@ -54,11 +54,11 @@ const faqLeft = [
 ];
 
 const faqRight = [
-  {
-    mobile: true,
-    q: "Ile kosztuje usuwanie pluskiew?",
-    a: "Cena odpluskwiania zależy od powierzchni mieszkania, liczby pomieszczeń, stopnia występowania pluskiew oraz wybranej metody zwalczania. Oferujemy bezpłatną wycenę telefoniczną, dzięki której możesz poznać przewidywany koszt usługi jeszcze przed umówieniem wizyty. Aktualne informacje o cenach znajdziesz również w naszym cenniku.",
-  },
+{
+  mobile: true,
+  q: "Ile kosztuje usuwanie pluskiew?",
+  a: "W mieszkaniach do 80 m² obowiązuje stała cena 650 zł za wizytę, niezależnie od liczby pokoi. Pełna usługa obejmuje dwie wizyty w łącznej cenie 1300 zł. Za każdą wizytę płacisz osobno. Dojazd na obie wizyty jest w cenie. Większe mieszkania, domy i obiekty komercyjne wyceniamy indywidualnie.",
+},
   {
     mobile: false,
     q: "Skąd biorą się pluskwy w mieszkaniu?",

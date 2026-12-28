@@ -1,98 +1,98 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
+import { Phone, X } from "lucide-react";
+
+const DISMISSED = "mobile-call-dismissed";
+const DELAY = 5000;
 
 export default function MobileCallButton() {
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    if (dismissed) return;
     try {
-      if (sessionStorage.getItem("mobile-call-dismissed") === "true") {
-        setDismissed(true);
-        return;
-      }
-    } catch {}
+      if (sessionStorage.getItem(DISMISSED) === "true") return;
+    } catch {
+      // Nadal można zamknąć pasek w bieżącym widoku.
+    }
 
-    const timer = window.setTimeout(() => {
-      setVisible(true);
-    }, 5000);
+    let timer: number | undefined;
+    function hide() {
+      window.clearTimeout(timer);
+      setVisible(false);
+    }
+    function schedule() {
+      hide();
+      timer = window.setTimeout(() => setVisible(true), DELAY);
+    }
+    window.addEventListener("open-cookie-settings", hide);
+    window.addEventListener("cookie-consent-changed", schedule);
+    try {
+      const choice = localStorage.getItem("cookie-consent");
+      if (choice === "all" || choice === "necessary") schedule();
+    } catch {
+      // Czekamy na zdarzenie z CookieConsent.
+    }
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("open-cookie-settings", hide);
+      window.removeEventListener("cookie-consent-changed", schedule);
+    };
+  }, [dismissed]);
 
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  const handleClose = () => {
-    setVisible(false);
+  function close() {
     setDismissed(true);
-
     try {
-      sessionStorage.setItem("mobile-call-dismissed", "true");
-    } catch {}
-  };
+      sessionStorage.setItem(DISMISSED, "true");
+    } catch {
+      // Stan React wystarcza do zamknięcia paska.
+    }
+  }
 
-  if (dismissed) return null;
-
+  if (!visible || dismissed) return null;
   return (
-    <div
-      aria-hidden={!visible}
-      className={`
-        fixed inset-x-0 bottom-0 z-50 md:hidden
-        px-4 pt-3
-        pb-[calc(12px+env(safe-area-inset-bottom))]
-        transition-transform duration-300 ease-out
-        ${visible ? "translate-y-0" : "translate-y-full"}
-      `}
-    >
-      <div className="relative mx-auto max-w-lg">
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Zamknij pasek kontaktowy"
-          className="
-            absolute -right-2 -top-3 z-10
-            flex h-8 w-8 items-center justify-center
-            rounded-full border border-[#dce4ec]
-            bg-white text-[#475d70] shadow-md
-          "
-        >
-          ✕
-        </button>
-
-        <a
-          href="tel:+48531774225"
-          aria-label="Zadzwoń: 531 774 225"
-          className="
-            flex items-center justify-center gap-3
-            rounded-xl bg-[#1956bc] px-4 py-3
-            text-white shadow-lg
-            active:scale-[0.98]
-          "
-        >
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-          </svg>
-
-          <div className="text-center">
-            <div className="text-lg font-bold leading-tight">
-              531 774 225
-            </div>
-            <div className="mt-0.5 text-xs font-medium text-blue-100">
-              Zadzwoń • Bezpłatna wycena 24/7
-            </div>
-          </div>
-        </a>
-      </div>
-    </div>
+    <aside className="zp-callbar" aria-label="Kontakt telefoniczny">
+      <style>{`
+        .zp-callbar {display:none}
+        @media(max-width:767px) {
+          .zp-callbar {
+            position:fixed; z-index:50; left:12px; right:12px;
+            bottom:calc(10px + env(safe-area-inset-bottom));
+            display:flex; align-items:center; max-width:480px; margin:auto;
+            border-radius:16px; background:#1956bc; color:white;
+            box-shadow:0 6px 22px #10283f38; padding-right:6px;
+          }
+          .zp-callbar a {
+            display:flex; align-items:center; justify-content:center;
+            gap:12px; flex:1; min-height:60px; padding:6px;
+            color:white; text-decoration:none; border-radius:16px;
+          }
+          .zp-callbar strong {display:block; font-size:18px; line-height:1.25; font-weight:700}
+          .zp-callbar small {display:block; font-size:12px; line-height:1.45; color:#edf5ff}
+          .zp-callbar button {
+            display:grid; place-items:center; flex:none; width:44px; height:44px;
+            border:0; border-radius:12px; background:#ffffff1a; color:white; cursor:pointer;
+          }
+          .zp-callbar :is(a,button):focus-visible {outline:2px solid white; outline-offset:-4px}
+          body:has(.zp-consent,dialog[open],[aria-modal="true"]:not([aria-hidden="true"]),input:focus,textarea:focus,select:focus) .zp-callbar {display:none}
+          @media(prefers-reduced-motion:no-preference) {
+            .zp-callbar {animation:zpCallUp .22s ease-out}
+            @keyframes zpCallUp {from {transform:translateY(12px); opacity:0}}
+          }
+        }
+      `}</style>
+      <a href="tel:+48531774225" aria-label="Zadzwoń pod numer 531 774 225">
+        <Phone size={22} aria-hidden="true" />
+        <span>
+          <strong>531 774 225</strong>
+          <small>Zadzwoń · Bezpłatna wycena 24/7</small>
+        </span>
+      </a>
+      <button type="button" onClick={close} aria-label="Zamknij pasek kontaktowy">
+        <X size={20} aria-hidden="true" />
+      </button>
+    </aside>
   );
 }

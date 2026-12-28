@@ -1,36 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Cookie } from "lucide-react";
 
 const GTM_ID = "GTM-NLH7CK67";
+const KEY = "cookie-consent";
+type Choice = "necessary" | "all";
 
 function loadGoogleTagManager() {
-  if (typeof window === "undefined") return;
-
   if (document.getElementById("google-tag-manager")) return;
-
-  const w = window as Window & {
-    dataLayer?: Record<string, unknown>[];
-  };
-
-  w.dataLayer = w.dataLayer || [];
-
-  w.dataLayer.push({
-    "gtm.start": Date.now(),
-    event: "gtm.js",
-  });
-
+  const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+  w.dataLayer ??= [];
+  w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
   const script = document.createElement("script");
-
   script.id = "google-tag-manager";
   script.async = true;
-  script.src =
-    `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
-
-  script.onerror = () => {
-    script.remove();
-  };
-
+  script.src = `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+  script.onerror = () => script.remove();
   document.head.appendChild(script);
 }
 
@@ -38,134 +24,105 @@ export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("cookie-consent");
-
-    if (consent !== "all" && consent !== "necessary") {
-      setVisible(true);
+    let choice: string | null = null;
+    try {
+      choice = localStorage.getItem(KEY);
+    } catch {
+      // Przy zablokowanej pamięci pytamy ponownie po odświeżeniu.
     }
+    setVisible(choice !== "all" && choice !== "necessary");
+    if (choice === "all") loadGoogleTagManager();
 
-    if (consent === "all") {
-      loadGoogleTagManager();
+    const open = () => setVisible(true);
+    function sync(event: StorageEvent) {
+      if (event.key === KEY || event.key === null) window.location.reload();
     }
-
-    const openSettings = () => setVisible(true);
-
-    window.addEventListener(
-      "open-cookie-settings",
-      openSettings
-    );
-
+    window.addEventListener("open-cookie-settings", open);
+    window.addEventListener("storage", sync);
     return () => {
-      window.removeEventListener(
-        "open-cookie-settings",
-        openSettings
-      );
+      window.removeEventListener("open-cookie-settings", open);
+      window.removeEventListener("storage", sync);
     };
   }, []);
 
-  const saveConsent = (consent: "all" | "necessary") => {
-    const previousConsent =
-      localStorage.getItem("cookie-consent");
-
-    localStorage.setItem("cookie-consent", consent);
-
-    window.dispatchEvent(
-      new Event("cookie-consent-changed")
-    );
-
+  function saveConsent(choice: Choice) {
+    try {
+      localStorage.setItem(KEY, choice);
+    } catch {
+      // Zamknięcie paska działa również bez localStorage.
+    }
     setVisible(false);
-
-    if (consent === "all") {
-      loadGoogleTagManager();
-    }
-
-    if (
-      consent === "necessary" &&
-      previousConsent === "all"
-    ) {
-      window.location.reload();
-    }
-  };
+    window.dispatchEvent(new Event("cookie-consent-changed"));
+    if (choice === "all") loadGoogleTagManager();
+    else if (document.getElementById("google-tag-manager")) window.location.reload();
+  }
 
   if (!visible) return null;
-
   return (
-    <section
-      aria-label="Ustawienia plików cookies"
-      className="fixed bottom-24 sm:bottom-6
-      left-1/2 -translate-x-1/2
-      w-[calc(100%-2rem)] max-w-[420px]
-      z-[9999] rounded-2xl
-      border border-[#dce4ec] bg-white
-      p-5 sm:p-6 shadow-[0_12px_40px_rgba(16,40,63,0.12)]
-      animate-fade"
-    >
-      <div className="mb-3 flex items-center gap-3">
-        <div
-          className="flex h-12 w-12 shrink-0
-          items-center justify-center rounded-xl
-          bg-[#e8effb] text-[#1956bc]"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="25"
-            height="25"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.7"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path
-              d="M12 2a10 10 0 1 0 10 10
-              4 4 0 0 1-4-4 4 4 0 0 1-6-6Z"
-            />
-
-            <path
-              d="M8.5 8.5h.01M16 15h.01
-              M12 12h.01M11 17h.01M7 14h.01"
-            />
-          </svg>
+    <section className="zp-consent" aria-label="Ustawienia plików cookies">
+      <style>{`
+        .zp-consent, .zp-consent * { box-sizing:border-box }
+        .zp-consent {
+          position:fixed; z-index:9999; inset:auto 0 0;
+          background:#fff; color:#10283f;
+          border-top:1px solid #d5e2ef;
+          box-shadow:0 -6px 26px #10283f10;
+          padding:14px max(16px,env(safe-area-inset-right))
+            calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+          max-height:85dvh; overflow:auto;
+        }
+        .zp-consent-inner {
+          max-width:1216px; margin:auto; display:flex;
+          align-items:center; justify-content:space-between; gap:20px;
+        }
+        .zp-consent-copy {display:flex; align-items:center; gap:13px}
+        .zp-consent-copy svg {
+          color:#1956bc; background:#edf4ff; border-radius:50%;
+          padding:9px; width:42px; height:42px; flex:none;
+        }
+        .zp-consent p {margin:0; color:#425973; font-size:14px; line-height:1.45}
+        .zp-consent strong {display:block; color:#10283f; font-size:16px; font-weight:700}
+        .zp-consent-options {display:flex; gap:10px; flex:none}
+        .zp-consent button {
+          margin:0; min-height:44px; padding:9px 16px; border-radius:11px;
+          border:1px solid #1956bc; color:#1956bc; background:#fff;
+          font:inherit; font-size:14px; font-weight:600; line-height:1.25;
+          cursor:pointer;
+        }
+        .zp-consent button:last-child {color:white; background:#1956bc}
+        .zp-consent button:hover {background:#eff5ff}
+        .zp-consent button:last-child:hover {background:#124598}
+        .zp-consent button:focus-visible {outline:3px solid #649cff; outline-offset:2px}
+        @media(min-width:768px) {
+          .zp-consent {padding-right:max(224px,calc((100vw - 1216px)/2)); padding-left:max(24px,calc((100vw - 1216px)/2))}
+        }
+        @media(max-width:1023px) {
+          .zp-consent-inner {flex-direction:column; gap:10px; align-items:stretch}
+          .zp-consent-options {display:grid; grid-template-columns:1fr 1fr; gap:8px}
+        }
+        @media(max-width:767px) {
+          .zp-consent {padding:11px 14px calc(11px + env(safe-area-inset-bottom))}
+          .zp-consent-inner {max-width:560px}
+          .zp-consent-copy {gap:9px; align-items:flex-start}
+          .zp-consent-copy svg {width:30px; height:30px; padding:5px}
+          .zp-consent p {font-size:13px; line-height:1.4}
+          .zp-consent strong {display:inline; font-size:14px}
+          .zp-consent button {padding:7px 3px; font-size:13px}
+        }
+        @media(max-width:359px) {
+          .zp-consent-copy svg {display:none}
+          .zp-consent button {font-size:12px}
+        }
+      `}</style>
+      <div className="zp-consent-inner">
+        <div className="zp-consent-copy">
+          <Cookie aria-hidden="true" />
+          <p><strong>Pliki cookies.</strong>{" "}Używamy niezbędnych cookies i za Twoją zgodą analizujemy ruch.</p>
         </div>
-
-        <h2
-          className="text-lg font-bold
-          tracking-tight text-[#10283f]"
-        >
-          Dbamy o Twoją prywatność
-        </h2>
-      </div>
-
-      <p className="text-sm leading-relaxed text-[#475d70]">
-        Używamy plików cookies, aby zapewnić prawidłowe
-        działanie strony oraz, za Twoją zgodą, analizować
-        ruch i ulepszać nasze usługi.
-      </p>
-
-      <div className="mt-5 grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          onClick={() => saveConsent("necessary")}
-          className="cursor-pointer rounded-xl
-          border border-[#cbd5e1] bg-white px-3 py-3
-          text-sm font-semibold text-[#10283f]
-          transition-colors hover:bg-[#f1f5f9]"
-        >
-          Tylko niezbędne
-        </button>
-
-        <button
-          type="button"
-          onClick={() => saveConsent("all")}
-          className="cursor-pointer rounded-xl
-          bg-[#1956bc] px-3 py-3 text-sm
-          font-semibold text-white transition-colors
-          hover:bg-[#124598]"
-        >
-          Akceptuję wszystkie
-        </button>
+        <div className="zp-consent-options">
+          <button type="button" onClick={() => saveConsent("necessary")}>Tylko niezbędne</button>
+          <button type="button" onClick={() => saveConsent("all")}>Akceptuję wszystkie</button>
+        </div>
       </div>
     </section>
   );
