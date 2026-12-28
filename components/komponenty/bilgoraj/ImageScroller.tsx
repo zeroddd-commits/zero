@@ -95,7 +95,7 @@ export default function ImageScroller() {
       alt: "Profesjonalne odpluskwianie mieszkania",
     },
     {
-      src: "/images/ddd2.webp.",
+      src: "/images/ddd2webp.",
       alt: "Pluskwy domowe i ślady ich obecności",
     },
     {
