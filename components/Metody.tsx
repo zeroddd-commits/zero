@@ -183,11 +183,11 @@ export default function PricingPreview() {
             <dl>
               <div>
                 <dt>Jeden zabieg</dt>
-                <dd><span>od</span> 450&nbsp;zł</dd>
+                <dd><span>od</span> 650&nbsp;zł</dd>
               </div>
               <div className="zpp-total">
                 <dt>Dwie wizyty</dt>
-                <dd>od 900&nbsp;zł</dd>
+                <dd>od 1300&nbsp;zł</dd>
               </div>
             </dl>
             <p className="zpp-note">

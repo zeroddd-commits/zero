@@ -4,7 +4,7 @@ const faqLeft = [
   {
     mobile: true,
     q: "Ile kosztuje usuwanie pluskiew w Leżajsku?",
-    a: "Jedna wizyta kosztuje od 450 zł, a dwie od 900 zł. Za każdą płacisz osobno. Cena zależy od liczby pomieszczeń, a wycenę telefoniczną otrzymasz bezpłatnie.",
+    a: "Jedna wizyta kosztuje od 650 zł, a dwie od 1300 zł. Za każdą płacisz osobno. Cena zależy od liczby pomieszczeń, a wycenę telefoniczną otrzymasz bezpłatnie.",
   },
   {
     mobile: true,

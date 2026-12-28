@@ -15,10 +15,10 @@ const url = "https://www.zeropluskiew.pl/pluskwy/ostrowiecswietokrzyski";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Ostrowcu Świętokrzyskim | ZeroPluskiew.pl";
 const description =
-  "Zwalczanie pluskiew w Ostrowcu Świętokrzyskim i okolicach. Od 450 zł za zabieg, dwie wizyty od 900 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w Ostrowcu Świętokrzyskim i okolicach. Od 650 zł za zabieg, dwie wizyty od 1300 zł. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Ostrowcu Świętokrzyskim – od 450 zł za zabieg",
+  title: "Usuwanie pluskiew w Ostrowcu Świętokrzyskim – od 650 zł za zabieg",
   description,
   alternates: { canonical: url },
   openGraph: {

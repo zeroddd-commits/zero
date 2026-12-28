@@ -15,10 +15,10 @@ const url = "https://www.zeropluskiew.pl/pluskwy/stalowawola";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Stalowej Woli | ZeroPluskiew.pl";
 const description =
-  "Zwalczanie pluskiew w Stalowej Woli i okolicach. Od 450 zł za zabieg, dwie wizyty od 900 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w Stalowej Woli i okolicach. Od 650 zł za zabieg, dwie wizyty od 1300 zł. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Stalowej Woli – od 450 zł za zabieg",
+  title: "Usuwanie pluskiew w Stalowej Woli – od 650 zł za zabieg",
   description,
   alternates: { canonical: url },
   openGraph: {

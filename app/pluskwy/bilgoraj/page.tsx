@@ -15,10 +15,10 @@ const url = "https://www.zeropluskiew.pl/pluskwy/bilgoraj";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Biłgoraju | ZeroPluskiew.pl";
 const description =
-  "Zwalczanie pluskiew w Biłgoraju i okolicach. Od 450 zł za zabieg, dwie wizyty od 900 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w Biłgoraju i okolicach. Od 650 zł za zabieg, dwie wizyty od 1300 zł. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Biłgoraju – od 450 zł za zabieg",
+  title: "Usuwanie pluskiew w Biłgoraju – od 650 zł za zabieg",
   description,
   alternates: { canonical: url },
   openGraph: {
