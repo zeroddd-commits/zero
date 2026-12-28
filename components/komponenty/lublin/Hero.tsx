@@ -356,7 +356,7 @@ export default function Hero() {
           <div className="zp-visual">
             <picture>
               <source media="(max-width:600px)" srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
-              <img src="/images/hero.png" width={1199} height={1312} fetchPriority="high"
+              <img src="/images/hero-zp.webp" width={1199} height={1312} fetchPriority="high"
               alt="Pluskwa domowa, zabieg odpluskwiania i ślady po ugryzieniach" />
             </picture>
             <div className="zp-car">

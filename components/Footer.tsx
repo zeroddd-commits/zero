@@ -1,3 +1,4 @@
+import ZpSectionLink from "./ZpSectionLink";
 import Link from "next/link";
 
 const cities = [
@@ -117,8 +118,8 @@ export default function Footer() {
             © {new Date().getFullYear()} ZeroPluskiew.pl. Wszelkie prawa zastrzeżone.
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-3">
-            <Link className="hover:text-white" href="/#cennik">Cennik</Link>
-            <Link className="hover:text-white" href="/#faq">Pytania i odpowiedzi</Link>
+            <ZpSectionLink className="hover:text-white" href="/#cennik">Cennik</ZpSectionLink>
+            <ZpSectionLink className="hover:text-white" href="/#faq">Pytania i odpowiedzi</ZpSectionLink>
             <Link className="hover:text-white" href="/uslugi/dlafirm">Dla firm</Link>
           </div>
         </div>

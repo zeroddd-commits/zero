@@ -27,3 +27,4 @@ export default function Home() {
     </>
   );
 }
+export const metadata = { alternates: { canonical: "https://www.zeropluskiew.pl/" } };

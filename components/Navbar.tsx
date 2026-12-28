@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import ZpSectionLink from "./ZpSectionLink";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -267,11 +268,11 @@ export default function Navbar() {
               </div>
             </div>
           ))}
-          {links.map(link => <Link key={link.href} className="zn-top" href={link.href} onClick={close}>{link.name}</Link>)}
+          {links.map(link => <ZpSectionLink key={link.href} className="zn-top" href={link.href} onClick={close}>{link.name}</ZpSectionLink>)}
         </nav>
-        <Link className="zn-price" href="/#cennik" onClick={close} aria-label="Zobacz ceny">
+        <ZpSectionLink className="zn-price" href="/#cennik" onClick={close} aria-label="Zobacz ceny">
           <span>Zobacz</span>Cennik<ChevronRight size={17} aria-hidden="true" />
-        </Link>
+        </ZpSectionLink>
       </div>
     </header>
   );

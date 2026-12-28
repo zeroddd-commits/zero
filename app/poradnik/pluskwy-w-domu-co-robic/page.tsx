@@ -2,7 +2,9 @@ import Guide, { type Chapter } from "../_Guide";
 import { guides } from "../_dane";
 
 const guide = guides[3];
-export const metadata = { title: guide.title, description: guide.lead };
+export const metadata = {
+  alternates: { canonical: "https://www.zeropluskiew.pl/poradnik/pluskwy-w-domu-co-robic" },
+ title: guide.title, description: guide.lead };
 
 const chapters: Chapter[] = [
   {
