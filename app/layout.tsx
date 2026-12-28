@@ -98,9 +98,10 @@ export default function RootLayout({
       lang="pl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col
-        pb-[calc(px+env(safe-area-inset-bottom))] md:pb-0">
-
+      <body
+        className="min-h-full flex flex-col
+        pb-[env(safe-area-inset-bottom)] md:pb-0"
+      >
         <ScrollToTop />
 
         <Navbar />
@@ -116,7 +117,6 @@ export default function RootLayout({
         <KontaktChat />
 
         <CookieConsent />
-
       </body>
     </html>
   );

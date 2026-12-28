@@ -2,19 +2,58 @@
 
 import { useEffect, useState } from "react";
 
+const GTM_ID = "GTM-NLH7CK67";
+
+function loadGoogleTagManager() {
+  if (typeof window === "undefined") return;
+
+  if (document.getElementById("google-tag-manager")) return;
+
+  const w = window as Window & {
+    dataLayer?: Record<string, unknown>[];
+  };
+
+  w.dataLayer = w.dataLayer || [];
+
+  w.dataLayer.push({
+    "gtm.start": Date.now(),
+    event: "gtm.js",
+  });
+
+  const script = document.createElement("script");
+
+  script.id = "google-tag-manager";
+  script.async = true;
+  script.src =
+    `https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`;
+
+  script.onerror = () => {
+    script.remove();
+  };
+
+  document.head.appendChild(script);
+}
+
 export default function CookieConsent() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const consent = localStorage.getItem("cookie-consent");
 
-    if (!consent) {
+    if (consent !== "all" && consent !== "necessary") {
       setVisible(true);
+    }
+
+    if (consent === "all") {
+      loadGoogleTagManager();
     }
 
     const openSettings = () => setVisible(true);
 
-    window.addEventListener("open-cookie-settings", openSettings);
+    window.addEventListener(
+      "open-cookie-settings",
+      openSettings
+    );
 
     return () => {
       window.removeEventListener(
@@ -25,9 +64,27 @@ export default function CookieConsent() {
   }, []);
 
   const saveConsent = (consent: "all" | "necessary") => {
+    const previousConsent =
+      localStorage.getItem("cookie-consent");
+
     localStorage.setItem("cookie-consent", consent);
-    window.dispatchEvent(new Event("cookie-consent-changed"));
+
+    window.dispatchEvent(
+      new Event("cookie-consent-changed")
+    );
+
     setVisible(false);
+
+    if (consent === "all") {
+      loadGoogleTagManager();
+    }
+
+    if (
+      consent === "necessary" &&
+      previousConsent === "all"
+    ) {
+      window.location.reload();
+    }
   };
 
   if (!visible) return null;
@@ -65,6 +122,7 @@ export default function CookieConsent() {
               d="M12 2a10 10 0 1 0 10 10
               4 4 0 0 1-4-4 4 4 0 0 1-6-6Z"
             />
+
             <path
               d="M8.5 8.5h.01M16 15h.01
               M12 12h.01M11 17h.01M7 14h.01"
