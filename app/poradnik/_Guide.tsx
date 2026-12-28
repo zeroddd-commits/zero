@@ -117,7 +117,6 @@ export default function Guide({ guide, chapters, faq }: {
           <summary><span><MapPin size={20} aria-hidden />Gdzie usuwamy pluskwy?</span><Plus size={19} aria-hidden /></summary>
           <nav aria-label="Obszar działania">{cities.map(c=>
             <Link key={c.slug} href={`/pluskwy/${c.slug}`}>{c.name}</Link>)}
-            <Link href="/uslugi/pluskwy">Zakres usług</Link>
           </nav>
         </details>
       </div>
