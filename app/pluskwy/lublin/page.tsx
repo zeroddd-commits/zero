@@ -15,10 +15,10 @@ const url = "https://www.zeropluskiew.pl/pluskwy/lublin";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Lublinie | ZeroPluskiew.pl";
 const description =
-  "Zwalczanie pluskiew w Lublinie i okolicach. Od 650 zł za zabieg, dwie wizyty od 1300 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w Lublinie i okolicach. Mieszkania do 80 m² – 650 zł za wizytę, 1300 zł za dwie z dojazdem. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Lublinie – od 650 zł za zabieg",
+  title: "Usuwanie pluskiew w Lublinie – 650 zł za zabieg do 80 m²",
   description,
   alternates: { canonical: url },
   openGraph: {

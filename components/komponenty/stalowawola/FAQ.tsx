@@ -57,7 +57,7 @@ const faqRight = [
   {
     mobile: true,
     q: "Ile kosztuje usuwanie pluskiew w Stalowej Woli?",
-    a: "Jeden zabieg kosztuje od 650 zł. Pełna usługa obejmuje dwie wizyty i kosztuje od 1300 zł. Przy większej liczbie pomieszczeń cena może być wyższa. Za każdą wizytę płacisz osobno. Wycenę telefoniczną otrzymasz bezpłatnie.",
+    a: "W mieszkaniu do 80 m² jedna wizyta kosztuje 650 zł, a dwie łącznie 1300 zł. Za każdą wizytę płacisz osobno. Cena obejmuje dojazd i nie zależy od liczby pokoi. Większe mieszkania, domy i obiekty komercyjne wyceniamy indywidualnie.",
   },
   {
     mobile: false,

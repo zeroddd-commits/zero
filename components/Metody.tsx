@@ -4,7 +4,7 @@ const details = [
   {
     icon: CalendarDays,
     title: "Dwie wizyty",
-    text: "Zabiegi wykonujemy w ustalonym odstępie czasu. Za każdą wizytę płacisz osobno, zgodnie z wyceną.",
+    text: "Zabiegi wykonujemy w ustalonym odstępie czasu. Za każdą wizytę płacisz osobno.",
   },
   {
     icon: Car,
@@ -173,27 +173,20 @@ export default function PricingPreview() {
             <h2 id="cennik-title">
               Cennik usuwania <span>pluskiew domowych</span>
             </h2>
-            <p className="zpp-intro">
-              Nie musisz wybierać metody odpluskwiania. Na miejscu sprawdzimy,
-              gdzie występują pluskwy, i dobierzemy sposób działania.
-              Bezpłatną wycenę otrzymasz telefonicznie przed ustaleniem terminu.
-            </p>
+            <p className="zpp-intro">W mieszkaniach do 80 m² cena jest stała, niezależnie od liczby pokoi. Dojazd na obie wizyty jest w cenie.</p>
           </div>
           <div className="zpp-card">
             <dl>
               <div>
                 <dt>Jeden zabieg</dt>
-                <dd><span>od</span> 650&nbsp;zł</dd>
+                <dd>650&nbsp;zł</dd>
               </div>
               <div className="zpp-total">
                 <dt>Dwie wizyty</dt>
-                <dd>od 1300&nbsp;zł</dd>
+                <dd>1300&nbsp;zł</dd>
               </div>
             </dl>
-            <p className="zpp-note">
-              Pełna usługa obejmuje dwie wizyty. Przy większej liczbie
-              pomieszczeń cena może być wyższa.
-            </p>
+            <p className="zpp-note">Większe mieszkania, domy i obiekty komercyjne wyceniamy indywidualnie.</p>
             <a className="zpp-phone" href="tel:+48531774225">
               <Phone size={20} aria-hidden="true" />
               <span>Zadzwoń 531&nbsp;774&nbsp;225</span>

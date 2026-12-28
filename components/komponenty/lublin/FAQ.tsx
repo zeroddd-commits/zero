@@ -4,7 +4,7 @@ const faqLeft = [
   {
     mobile: true,
     q: "Ile kosztuje usuwanie pluskiew w Lublinie?",
-    a: "Jedna wizyta kosztuje od 650 zł, a dwie od 1300 zł. Za każdą płacisz osobno. Cena zależy od liczby pomieszczeń, a wycenę telefoniczną otrzymasz bezpłatnie.",
+    a: "W mieszkaniu do 80 m² jedna wizyta kosztuje 650 zł, a dwie łącznie 1300 zł. Za każdą wizytę płacisz osobno. Cena obejmuje dojazd i nie zależy od liczby pokoi. Większe mieszkania, domy i obiekty komercyjne wyceniamy indywidualnie.",
   },
   {
     mobile: true,

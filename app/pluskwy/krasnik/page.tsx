@@ -15,10 +15,10 @@ const url = "https://www.zeropluskiew.pl/pluskwy/krasnik";
 const image = "https://www.zeropluskiew.pl/images/hero.png";
 const socialTitle = "Usuwanie pluskiew w Kraśniku | ZeroPluskiew.pl";
 const description =
-  "Zwalczanie pluskiew w mieszkaniach i domach w Kraśniku i okolicach. Od 650 zł za zabieg, dwie wizyty od 1300 zł. Bezpłatna wycena telefoniczna 24/7.";
+  "Zwalczanie pluskiew w mieszkaniach i domach w Kraśniku i okolicach. Mieszkania do 80 m² – 650 zł za wizytę, 1300 zł za dwie z dojazdem. Bezpłatna wycena telefoniczna 24/7.";
 
 export const metadata: Metadata = {
-  title: "Usuwanie pluskiew w Kraśniku – od 650 zł za zabieg",
+  title: "Usuwanie pluskiew w Kraśniku – 650 zł za zabieg do 80 m²",
   description,
   alternates: { canonical: url },
   openGraph: {
