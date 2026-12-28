@@ -14,7 +14,7 @@ const details = [
   {
     icon: Info,
     title: "Kiedy dojazd kosztuje 100 zł?",
-    text: "Opłatę pobieramy, jeśli podczas oględzin nie znajdziemy śladów pluskiew lub nie możemy wykonać zabiegu, bo mieszkanie nie zostało przygotowane zgodnie z zaleceniami.",
+    text: "Opłatę za dojazd w wysokości 100 zł pobieramy wyłącznie wtedy, gdy nie możemy wykonać zabiegu z powodu nieprzygotowania mieszkania zgodnie z zaleceniami.",
   },
 ];
 

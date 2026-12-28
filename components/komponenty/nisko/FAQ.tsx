@@ -14,7 +14,7 @@ const faqLeft = [
   {
     mobile: true,
     q: "Czy poza granicami Niska dojazd jest płatny?",
-    a: "Dojazd do okolicznych miejscowości jest w cenie zabiegu. Pracujemy też w Rudniku nad Sanem, Ulanowie i Krzeszowie. Opłata 100 zł obowiązuje, gdy nie stwierdzimy śladów pluskiew lub nie możemy wykonać zabiegu z powodu nieprzygotowania mieszkania.",
+    a: "Dojazd do okolicznych miejscowości jest w cenie zabiegu. Pracujemy też w Rudniku nad Sanem, Ulanowie i Krzeszowie. Opłatę za dojazd w wysokości 100 zł pobieramy wyłącznie wtedy, gdy nie możemy wykonać zabiegu z powodu nieprzygotowania mieszkania zgodnie z zaleceniami.",
   },
   {
     mobile: true,
