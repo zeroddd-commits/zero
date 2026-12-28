@@ -19,8 +19,40 @@ const geistMono = Geist_Mono({
   subsets: ["latin", "latin-ext"],
 });
 
+const siteUrl = "https://www.zeropluskiew.pl";
+
+const cities = [
+  "Stalowa Wola",
+  "Nisko",
+  "Rzeszów",
+  "Lublin",
+  "Ostrowiec Świętokrzyski",
+  "Kraśnik",
+  "Tarnobrzeg",
+  "Sandomierz",
+  "Leżajsk",
+  "Biłgoraj",
+];
+
+// Miasta określają obszar dojazdu jednej firmy.
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": siteUrl + "/#firma",
+  name: "ZeroPluskiew.pl",
+  url: siteUrl + "/",
+  telephone: "+48572512543",
+  image: siteUrl + "/images/hero.png",
+  description: "Usuwanie pluskiew w mieszkaniach, domach i hotelach.",
+  areaServed: cities.map((name) => ({
+    "@type": "City",
+    name,
+    containedInPlace: { "@type": "Country", name: "Polska" },
+  })),
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.zeropluskiew.pl"),
+  metadataBase: new URL(siteUrl),
 
   title: {
     default: "Usuwanie pluskiew i odpluskwianie | ZeroPluskiew.pl",
@@ -102,6 +134,13 @@ export default function RootLayout({
         className="min-h-full flex flex-col
         pb-[env(safe-area-inset-bottom)] md:pb-0"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
+
         <ScrollToTop />
 
         <Navbar />

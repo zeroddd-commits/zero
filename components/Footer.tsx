@@ -1,27 +1,23 @@
 import Link from "next/link";
 
-export default function Footer() {
-  const cities = [
-    { name: "Rzeszów", slug: "rzeszow" },
-    { name: "Stalowa Wola", slug: "stalowawola" },
-    { name: "Sandomierz", slug: "sandomierz" },
-    { name: "Lublin", slug: "lublin" },
-    { name: "Kraśnik", slug: "krasnik" },
-    { name: "Ostrowiec Świętokrzyski", slug: "ostrowiecswietokrzyski" },
-    { name: "Biłgoraj", slug: "bilgoraj" },
-    { name: "Tarnobrzeg", slug: "tarnobrzeg" },
-    { name: "Leżajsk", slug: "lezajsk" },
-    { name: "Nisko", slug: "nisko" },
-  ];
+const cities = [
+  { name: "Rzeszów", slug: "rzeszow" },
+  { name: "Stalowa Wola", slug: "stalowawola" },
+  { name: "Sandomierz", slug: "sandomierz" },
+  { name: "Lublin", slug: "lublin" },
+  { name: "Kraśnik", slug: "krasnik" },
+  { name: "Ostrowiec Świętokrzyski", slug: "ostrowiecswietokrzyski" },
+  { name: "Biłgoraj", slug: "bilgoraj" },
+  { name: "Tarnobrzeg", slug: "tarnobrzeg" },
+  { name: "Leżajsk", slug: "lezajsk" },
+  { name: "Nisko", slug: "nisko" },
+];
 
+export default function Footer() {
   return (
     <footer className="bg-zinc-950 pb-10 pt-16 text-zinc-400">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-
-        {/* GRID 4 SEKCJE */}
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-
-          {/* 1. FIRMA */}
           <div>
             <Link
               href="/"
@@ -29,46 +25,21 @@ export default function Footer() {
             >
               ZeroPluskiew.pl
             </Link>
-
-            <p className="mt-4 text-sm leading-6 text-zinc-400">
-              Specjalizujemy się wyłącznie w profesjonalnym
-              usuwaniu pluskiew domowych. Odpluskwiamy mieszkania,
-              domy, hotele oraz obiekty firmowe. Działamy szybko,
-              skutecznie i z zachowaniem pełnej dyskrecji.
+            <p className="mt-4 text-sm leading-6">
+              Specjalizujemy się w usuwaniu pluskiew domowych. Dyskretnie
+              przeprowadzamy zabiegi w mieszkaniach, domach, hotelach
+              i lokalach firmowych.
             </p>
-
-            <div className="mt-6 text-sm">
-              <p className="text-zinc-500">
-                Dostępność telefoniczna
-              </p>
-
-              <p className="mt-1 font-medium text-zinc-300">
-                24/7 – również w weekendy
-              </p>
-            </div>
+            <p className="mt-6 text-sm font-medium text-zinc-300">
+              Odbieramy telefony 24/7, również w weekendy.
+            </p>
           </div>
 
-          {/* 2. DANE KONTAKTOWE */}
           <div>
-            <h4 className="mb-4 text-lg font-semibold text-white">
-              Dane kontaktowe
-            </h4>
-
-            <div className="space-y-4 text-sm">
-
+            <h2 className="mb-4 text-lg font-semibold text-white">Kontakt</h2>
+            <address className="space-y-4 text-sm not-italic">
               <div>
-                <p className="text-zinc-500">Adres</p>
-
-                <p className="mt-1 leading-6 text-zinc-300">
-                  ul. Techniczna 12
-                  <br />
-                  37-450 Stalowa Wola
-                </p>
-              </div>
-
-              <div>
-                <p className="text-zinc-500">Telefon</p>
-
+                <p>Telefon</p>
                 <a
                   href="tel:+48572512543"
                   className="mt-1 inline-block font-semibold text-blue-400 transition hover:text-blue-300"
@@ -76,90 +47,81 @@ export default function Footer() {
                   +48 572 512 543
                 </a>
               </div>
-
               <div>
-                <p className="text-zinc-500">E-mail</p>
-
+                <p>E-mail</p>
                 <a
                   href="mailto:kontakt@zeropluskiew.pl"
-                  className="mt-1 inline-block text-blue-400 transition hover:text-blue-300"
+                  className="mt-1 inline-block break-all text-blue-400 transition hover:text-blue-300"
                 >
                   kontakt@zeropluskiew.pl
                 </a>
               </div>
-
-            </div>
+              <Link
+                href="/kontakt"
+                className="inline-block text-zinc-300 underline underline-offset-4 hover:text-white"
+              >
+                Przejdź do strony kontaktowej
+              </Link>
+            </address>
           </div>
 
-          {/* 3. MIASTA – LINKOWANIE LOKALNE SEO */}
-          <div>
-            <h4 className="mb-4 text-lg font-semibold text-white">
+          <nav aria-labelledby="footer-cities">
+            <h2 id="footer-cities" className="mb-4 text-lg font-semibold text-white">
               Gdzie usuwamy pluskwy?
-            </h4>
-
-            <div className="flex flex-wrap gap-2 text-sm">
+            </h2>
+            <p className="mb-4 text-sm leading-6">
+              Dojeżdżamy do klientów w wybranych miejscowościach województw
+              podkarpackiego, lubelskiego i świętokrzyskiego.
+            </p>
+            <ul className="flex flex-wrap gap-2 text-sm">
               {cities.map((city) => (
-                <Link
-                  key={city.slug}
-                  href={`/pluskwy/${city.slug}`}
-                  title={`Usuwanie pluskiew – ${city.name}`}
-                  className="rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 transition hover:border-blue-500 hover:bg-zinc-800 hover:text-white"
-                >
-                  {city.name}
-                </Link>
+                <li key={city.slug}>
+                  <Link
+                    href={`/pluskwy/${city.slug}`}
+                    className="inline-block rounded-md border border-zinc-800 bg-zinc-900 px-3 py-1.5 transition hover:border-blue-500 hover:bg-zinc-800 hover:text-white"
+                  >
+                    {city.name}
+                  </Link>
+                </li>
               ))}
-            </div>
-
-            <p className="mt-5 text-xs leading-5 text-zinc-500">
-              oraz w okolicznych miejscowościach na terenie
-              województwa podkarpackiego, lubelskiego
-              i świętokrzyskiego.
+            </ul>
+            <p className="mt-4 text-sm leading-6">
+              Mieszkasz w okolicy? Zadzwoń i zapytaj o dojazd.
             </p>
-          </div>
+          </nav>
 
-          {/* 4. CTA */}
           <div>
-            <h4 className="mb-4 text-lg font-semibold text-white">
-              Masz problem z pluskwami?
-            </h4>
-
+            <h2 className="mb-4 text-lg font-semibold text-white">
+              Ile kosztuje odpluskwianie?
+            </h2>
             <p className="text-sm leading-6">
-              Nie czekaj, aż problem się rozprzestrzeni.
-              Skontaktuj się z nami, poznaj koszt odpluskwiania
-              i ustal najbliższy dostępny termin zabiegu.
+              Podaj miejscowość, metraż i liczbę pokoi, w których widać ślady
+              pluskiew. Sprawdzimy najbliższy termin i podamy cenę zabiegu
+              z dojazdem.
             </p>
-
             <a
               href="tel:+48572512543"
-              className="mt-6 inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-500"
+              className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-blue-700"
             >
               Zadzwoń: 572 512 543
             </a>
-
-            <p className="mt-4 text-xs text-zinc-500">
-              Bezpłatna wycena telefoniczna bez zobowiązań.
+            <p className="mt-4 text-xs leading-5">
+              Wycena telefoniczna jest bezpłatna i do niczego nie zobowiązuje.
             </p>
           </div>
-
         </div>
 
-        {/* SEPARATOR */}
         <div className="my-10 h-px bg-zinc-800" />
-
-        {/* DOLNA CZĘŚĆ STOPKI */}
-        <div className="flex flex-col justify-between gap-4 text-xs text-zinc-500 md:flex-row">
-
+        <div className="flex flex-col justify-between gap-4 text-xs md:flex-row">
           <p>
-            © {new Date().getFullYear()} ZeroPluskiew.pl.
-            Wszelkie prawa zastrzeżone.
+            © {new Date().getFullYear()} ZeroPluskiew.pl. Wszelkie prawa zastrzeżone.
           </p>
-
-          <p>
-            Usuwanie pluskiew • Odpluskwianie • Zwalczanie pluskiew domowych
-          </p>
-
+          <div className="flex flex-wrap gap-x-5 gap-y-3">
+            <Link className="hover:text-white" href="/#cennik">Cennik</Link>
+            <Link className="hover:text-white" href="/#faq">Pytania i odpowiedzi</Link>
+            <Link className="hover:text-white" href="/uslugi/dlafirm">Dla firm</Link>
+          </div>
         </div>
-
       </div>
     </footer>
   );
