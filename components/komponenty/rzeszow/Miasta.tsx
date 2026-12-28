@@ -183,7 +183,7 @@ export default function Miasta() {
             <div className="zpa-action">
               <a href="tel:+48531774225">
                 <Phone size={19} aria-hidden="true" />
-                <span>Zadzwoń: 572&nbsp;512&nbsp;543</span>
+                <span>Zadzwoń: 531&nbsp;774&nbsp;225</span>
               </a>
               <p>Bezpłatna wycena telefoniczna • Kontakt 24/7</p>
             </div>

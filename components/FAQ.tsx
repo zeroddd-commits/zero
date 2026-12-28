@@ -240,7 +240,7 @@ export default function Faq() {
           </div>
           <a href="tel:+48531774225">
             <Phone size={19} aria-hidden="true" />
-            <span>Zadzwoń: 572&nbsp;512&nbsp;543</span>
+            <span>Zadzwoń: 531&nbsp;774&nbsp;225</span>
           </a>
         </div>
       </div>

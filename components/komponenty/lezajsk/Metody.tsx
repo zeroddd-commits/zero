@@ -194,7 +194,7 @@ export default function Metody() {
             </p>
             <a className="zpp-phone" href="tel:+48531774225">
               <Phone size={20} aria-hidden="true" />
-              <span>Zadzwoń 572&nbsp;512&nbsp;543</span>
+              <span>Zadzwoń 531&nbsp;774&nbsp;225</span>
             </a>
           </div>
         </div>
