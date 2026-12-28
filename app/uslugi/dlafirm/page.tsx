@@ -167,7 +167,7 @@ const faq = [
   },
 ];
 
-const phoneLabel = "572 512 543";
+const phoneLabel = "531 774 225";
 const phone = "tel:+48" + phoneLabel.replace(/\s/g, "");
 
 function DesktopPhone() {

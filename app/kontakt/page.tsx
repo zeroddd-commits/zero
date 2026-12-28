@@ -5,11 +5,11 @@ import Link from "next/link";
 import { ArrowRight, Send, MapPin, Camera, ChevronRight, Copy, Mail, MessageCircle, MessageSquare, Phone, X } from "lucide-react";
 
 const email = "kontakt@zeropluskiew.pl";
-const phone = "+48690211377";
+const phone = "+48531774225";
 // Wpisz adresy profili, aby pokazać dodatkowe opcje w oknie kontaktowym.
 const whatsappUrl = "";
 const messengerUrl = "";
-const displayPhone = "690 211 377";
+const displayPhone = "531 774 225";
 
 const channels = [
   {

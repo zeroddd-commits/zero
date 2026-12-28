@@ -98,8 +98,8 @@ export default function Guide({ guide, chapters, faq }: {
             <p>Możesz zadzwonić także bez zdjęcia. Powiedz, gdzie zauważasz ślady i od kiedy. Podpowiemy, co zrobić dalej.</p>
           </div>
           <div className="pg-actions">
-            <a href="tel:+48572512543"><Phone size={20} aria-hidden />572 512 543</a>
-            <strong><Phone size={20} aria-hidden />572 512 543</strong>
+            <a href="tel:+48531774225"><Phone size={20} aria-hidden />531 774 225</a>
+            <strong><Phone size={20} aria-hidden />531 774 225</strong>
             <Link href="/#cennik">Zobacz cennik <ArrowRight size={17} aria-hidden /></Link>
           </div>
         </section>

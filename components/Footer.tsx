@@ -41,10 +41,10 @@ export default function Footer() {
               <div>
                 <p>Telefon</p>
                 <a
-                  href="tel:+48572512543"
+                  href="tel:+48531774225"
                   className="mt-1 inline-block font-semibold text-blue-400 transition hover:text-blue-300"
                 >
-                  +48 572 512 543
+                  +48 531 774 225
                 </a>
               </div>
               <div>
@@ -100,10 +100,10 @@ export default function Footer() {
               z dojazdem.
             </p>
             <a
-              href="tel:+48572512543"
+              href="tel:+48531774225"
               className="mt-6 inline-flex min-h-12 items-center justify-center rounded-xl bg-blue-600 px-5 py-3 text-center font-semibold text-white transition hover:bg-blue-700"
             >
-              Zadzwoń: 572 512 543
+              Zadzwoń: 531 774 225
             </a>
             <p className="mt-4 text-xs leading-5">
               Wycena telefoniczna jest bezpłatna i do niczego nie zobowiązuje.

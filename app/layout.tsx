@@ -41,7 +41,7 @@ const businessJsonLd = {
   "@id": siteUrl + "/#firma",
   name: "ZeroPluskiew.pl",
   url: siteUrl + "/",
-  telephone: "+48572512543",
+  telephone: "+48531774225",
   image: siteUrl + "/images/hero.png",
   description: "Usuwanie pluskiew w mieszkaniach, domach i hotelach.",
   areaServed: cities.map((name) => ({

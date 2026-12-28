@@ -193,7 +193,7 @@ export default function Metody() {
               Koszt może wzrosnąć, jeśli trzeba objąć zabiegiem więcej pokoi. Metodę
               dobierzemy podczas oględzin.
             </p>
-            <a className="zpp-phone" href="tel:+48572512543">
+            <a className="zpp-phone" href="tel:+48531774225">
               <Phone size={20} aria-hidden="true" />
               <span>Zadzwoń 572&nbsp;512&nbsp;543</span>
             </a>

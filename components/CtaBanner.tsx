@@ -13,10 +13,10 @@ export default function CtaBanner() {
         <span className="text-slate-200 hidden md:inline">•</span>
 
         <a
-          href="tel:+48572512543"
+          href="tel:+48531774225"
           className="inline-flex items-center gap-1 rounded-full bg-blue-500 px-3 py-1 text-xs md:text-sm font-semibold text-white shadow-sm transition hover:bg-blue-600"
         >
-          📞 572 512 543
+          📞 531 774 225
         </a>
       </div>
     </section>

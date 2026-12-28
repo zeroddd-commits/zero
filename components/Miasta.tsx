@@ -176,7 +176,7 @@ export default function Pluskwy() {
               Skontaktuj się z nami, aby sprawdzić możliwość dojazdu.
             </p>
             <div className="zpa-action">
-              <a href="tel:+48572512543">
+              <a href="tel:+48531774225">
                 <Phone size={19} aria-hidden="true" />
                 <span>Zadzwoń: 572&nbsp;512&nbsp;543</span>
               </a>

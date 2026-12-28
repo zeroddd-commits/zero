@@ -60,8 +60,8 @@ export default function MobileCallButton() {
         </button>
 
         <a
-          href="tel:+48572512543"
-          aria-label="Zadzwoń: 572 512 543"
+          href="tel:+48531774225"
+          aria-label="Zadzwoń: 531 774 225"
           className="
             flex items-center justify-center gap-3
             rounded-xl bg-[#1956bc] px-4 py-3
@@ -85,7 +85,7 @@ export default function MobileCallButton() {
 
           <div className="text-center">
             <div className="text-lg font-bold leading-tight">
-              572 512 543
+              531 774 225
             </div>
             <div className="mt-0.5 text-xs font-medium text-blue-100">
               Zadzwoń • Bezpłatna wycena 24/7

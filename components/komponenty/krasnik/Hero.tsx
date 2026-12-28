@@ -5,8 +5,8 @@ import { Calendar, Car, MapPin, Camera, Check, ChevronRight, Mail, MessageSquare
 
 
 const email = "kontakt@zeropluskiew.pl";
-const phone = "+48572512543";
-const displayPhone = "572 512 543";
+const phone = "+48531774225";
+const displayPhone = "531 774 225";
 
 function ContactButtons() {
   const dialog = useRef<HTMLDialogElement>(null);

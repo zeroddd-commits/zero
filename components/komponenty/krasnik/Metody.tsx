@@ -193,7 +193,7 @@ export default function Metody() {
               Cena może być wyższa, jeśli zabieg obejmie więcej pomieszczeń. Na miejscu
               sprawdzimy kryjówki i dobierzemy metodę.
             </p>
-            <a className="zpp-phone" href="tel:+48572512543">
+            <a className="zpp-phone" href="tel:+48531774225">
               <Phone size={20} aria-hidden="true" />
               <span>Zadzwoń 572&nbsp;512&nbsp;543</span>
             </a>
