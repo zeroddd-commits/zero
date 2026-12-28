@@ -104,7 +104,7 @@ export default function KontaktChat() {
               <p>Podaj miejscowość i numer telefonu. Oddzwonimy, żeby omówić problem i wycenić zabieg.</p>
               <form onSubmit={submit}>
                 <label>Miejscowość
-                  <input type="text" name="city" autoComplete="address-level2" placeholder="np. Tarnobrzeg"
+                  <input type="text" name="city" autoComplete="address-level2" placeholder=""
                     maxLength={70} required readOnly={sending} onChange={() => setError("")} />
                 </label>
                 <label>Numer telefonu
