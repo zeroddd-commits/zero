@@ -157,8 +157,8 @@ const styles = `
 .zq-tab,#zq-panel:not([open]){display:none}
 @media(max-width:767px){
 .zq-tab.zq-tab-ready{
-  display:grid;place-items:center;position:fixed;z-index:90;top:70%;
-  right:calc(12px + env(safe-area-inset-right,0px));transform:translateY(-50%);
+  display:grid;place-items:center;position:fixed;z-index:90;bottom:calc(24px + env(safe-area-inset-bottom,0px));
+  right:calc(16px + env(safe-area-inset-right,0px));transform:none;
   box-sizing:border-box;width:52px;height:52px;padding:0;margin:0;
   background:#fff;color:#102942;border:1px solid #dfe9f3;border-radius:50%;
   box-shadow:0 4px 16px #10294224,0 1px 3px #10294210;
