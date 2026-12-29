@@ -32,8 +32,8 @@ export async function POST(request:Request) {
       if(!ext || photo.type!=="image/"+ext) return bad(415);
       attachments.push({filename:"owad."+ext,content,contentType:photo.type});
     }
-    const user=process.env.SMTP_USER, pass=process.env.SMTP_PASS;
-    const to=process.env.SZYBKI_KONTAKT_TO || user;
+    const user=process.env.GMAIL_USER?.trim(), pass=process.env.GMAIL_APP_PASSWORD?.replace(/\s/g,"");
+    const to=user;
     if(!user || !pass || !to) return bad(503);
     const smtp=nodemailer.createTransport({service:"gmail", auth:{user,pass},connectionTimeout:8000,socketTimeout:15000});
     const result=await smtp.sendMail({from:user,to,attachments,
