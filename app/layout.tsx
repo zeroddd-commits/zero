@@ -1,3 +1,4 @@
+import IntroPluskwa from "./IntroPluskwa";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
@@ -134,6 +135,7 @@ export default function RootLayout({
         className="min-h-full flex flex-col
         pb-[env(safe-area-inset-bottom)] md:pb-0"
       >
+        <IntroPluskwa />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
