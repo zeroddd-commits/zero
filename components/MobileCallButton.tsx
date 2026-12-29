@@ -1,98 +1,156 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Phone, X } from "lucide-react";
-
-const DISMISSED = "mobile-call-dismissed";
-const DELAY = 5000;
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Camera, CheckCircle, Phone, X } from "lucide-react";
 
 export default function MobileCallButton() {
-  const [visible, setVisible] = useState(false);
-  const [dismissed, setDismissed] = useState(false);
-
+  const panel = useRef<HTMLDialogElement>(null);
+  const picker = useRef<HTMLInputElement>(null);
+  const busy = useRef(false);
+  const [photo, setPhoto] = useState<File | null>(null);
+  const [sending, setSending] = useState(false);
+  const [done, setDone] = useState(false);
+  const [error, setError] = useState("");
   useEffect(() => {
-    if (dismissed) return;
-    try {
-      if (sessionStorage.getItem(DISMISSED) === "true") return;
-    } catch {
-      // Nadal można zamknąć pasek w bieżącym widoku.
-    }
-
-    let timer: number | undefined;
-    function hide() {
-      window.clearTimeout(timer);
-      setVisible(false);
-    }
-    function schedule() {
-      hide();
-      timer = window.setTimeout(() => setVisible(true), DELAY);
-    }
-    window.addEventListener("open-cookie-settings", hide);
-    window.addEventListener("cookie-consent-changed", schedule);
-    try {
-      const choice = localStorage.getItem("cookie-consent");
-      if (choice === "all" || choice === "necessary") schedule();
-    } catch {
-      // Czekamy na zdarzenie z CookieConsent.
-    }
+    const wide = window.matchMedia("(min-width:768px)");
+    const close = () => panel.current?.close();
+    wide.addEventListener("change", close);
+    window.addEventListener("open-cookie-settings", close);
     return () => {
-      window.clearTimeout(timer);
-      window.removeEventListener("open-cookie-settings", hide);
-      window.removeEventListener("cookie-consent-changed", schedule);
+      wide.removeEventListener("change", close);
+      window.removeEventListener("open-cookie-settings", close);
     };
-  }, [dismissed]);
+  }, []);
 
-  function close() {
-    setDismissed(true);
+  function choose(file?: File) {
+    if (picker.current) picker.current.value = "";
+    setError("");
+    setPhoto(null);
+    if (!file) return;
+    if (!file.size || file.size > 3145728 || !["image/jpeg","image/png","image/webp"].includes(file.type)) {
+      setError("Wybierz zdjęcie JPG, PNG lub WebP do 3 MB.");
+      return;
+    }
+    setPhoto(file);
+  }
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (busy.current) return;
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const tel = String(data.get("phone") || "").trim();
+    if (!/^\+?[0-9 ()-]{7,25}$/.test(tel) || !/^\d{7,15}$/.test(tel.replace(/\D/g,""))) {
+      setError("Sprawdź numer telefonu. Wpisz od 7 do 15 cyfr.");
+      return;
+    }
+    if (photo) data.set("photo",photo);
+    busy.current = true;
+    setSending(true);
+    setError("");
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 30000);
     try {
-      sessionStorage.setItem(DISMISSED, "true");
+      const response = await fetch("/api/szybki-kontakt", {method:"POST",body:data,signal:controller.signal});
+      if (response.ok && (await response.json()).ok === true) {
+        form.reset();
+        setDone(true);
+      } else if ([413,415].includes(response.status)) {
+        setError("Nie udało się odczytać zdjęcia. Wybierz JPG, PNG lub WebP do 3 MB.");
+      } else if (response.status === 429) {
+        setError("Za dużo prób. Spróbuj za kilka minut lub zadzwoń.");
+      } else {
+        setError("Nie udało się potwierdzić wysyłki. Zadzwoń lub spróbuj ponownie.");
+      }
     } catch {
-      // Stan React wystarcza do zamknięcia paska.
+      setError("Nie udało się potwierdzić wysyłki. Sprawdź połączenie lub zadzwoń.");
+    } finally {
+      clearTimeout(timer);
+      busy.current = false;
+      setSending(false);
     }
   }
 
-  if (!visible || dismissed) return null;
-  return (
-    <aside className="zp-callbar" aria-label="Kontakt telefoniczny">
-      <style>{`
-        .zp-callbar {display:none}
-        @media(max-width:767px) {
-          .zp-callbar {
-            position:fixed; z-index:50; left:12px; right:12px;
-            bottom:calc(10px + env(safe-area-inset-bottom));
-            display:flex; align-items:center; max-width:480px; margin:auto;
-            border-radius:16px; background:#1956bc; color:white;
-            box-shadow:0 6px 22px #10283f38; padding-right:6px;
-          }
-          .zp-callbar a {
-            display:flex; align-items:center; justify-content:center;
-            gap:12px; flex:1; min-height:60px; padding:6px;
-            color:white; text-decoration:none; border-radius:16px;
-          }
-          .zp-callbar strong {display:block; font-size:18px; line-height:1.25; font-weight:700}
-          .zp-callbar small {display:block; font-size:12px; line-height:1.45; color:#edf5ff}
-          .zp-callbar button {
-            display:grid; place-items:center; flex:none; width:44px; height:44px;
-            border:0; border-radius:12px; background:#ffffff1a; color:white; cursor:pointer;
-          }
-          .zp-callbar :is(a,button):focus-visible {outline:2px solid white; outline-offset:-4px}
-          body:has(.zp-consent,dialog[open],[aria-modal="true"]:not([aria-hidden="true"]),input:focus,textarea:focus,select:focus) .zp-callbar {display:none}
-          @media(prefers-reduced-motion:no-preference) {
-            .zp-callbar {animation:zpCallUp .22s ease-out}
-            @keyframes zpCallUp {from {transform:translateY(12px); opacity:0}}
-          }
-        }
-      `}</style>
-      <a href="tel:+48531774225" aria-label="Zadzwoń pod numer 531 774 225">
-        <Phone size={22} aria-hidden="true" />
-        <span>
-          <strong>531 774 225</strong>
-          <small>Zadzwoń · Bezpłatna wycena 24/7</small>
-        </span>
-      </a>
-      <button type="button" onClick={close} aria-label="Zamknij pasek kontaktowy">
-        <X size={20} aria-hidden="true" />
-      </button>
-    </aside>
-  );
+  return <>
+    <button className="zq-tab" type="button" aria-haspopup="dialog" aria-controls="zq-panel"
+      onClick={() => panel.current?.showModal()}>
+      <Phone size={19} aria-hidden="true"/><span>Szybki kontakt</span>
+    </button>
+    <dialog ref={panel} id="zq-panel" aria-labelledby="zq-title"
+      onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
+      onClose={() => { if (done) { setDone(false); setPhoto(null); } }}>
+      <div className="zq-body">
+        <button type="button" className="zq-x" aria-label="Zamknij" onClick={()=>panel.current?.close()}><X size={21}/></button>
+        {done ? <div className="zq-done" role="status">
+          <CheckCircle size={44} color="#07836a"/>
+          <h2 id="zq-title">Zgłoszenie wysłane</h2>
+          <p>{photo ? "Zdjęcie dotarło razem ze zgłoszeniem. Obejrzymy je i oddzwonimy." : "Dziękujemy! Oddzwonimy tak szybko, jak to możliwe."}</p>
+          <button type="button" className="zq-send" onClick={()=>panel.current?.close()}>Zamknij</button>
+        </div> : <>
+          <h2 id="zq-title">Szybki kontakt</h2>
+          <p>Zostaw numer. Oddzwonimy tak szybko, jak to możliwe.</p>
+          <form onSubmit={send}>
+            <label>Imię <span>(opcjonalnie)</span>
+              <input name="name" type="text" autoComplete="given-name" maxLength={60} disabled={sending}/>
+            </label>
+            <label>Numer telefonu
+              <input name="phone" type="tel" autoComplete="tel" placeholder="np. 500 123 456" maxLength={25} required disabled={sending}/>
+            </label>
+            <div className="zq-id">
+              <strong>Identyfikacja pluskwy ze zdjęcia</strong>
+              <p>Dodaj zdjęcie owada. Pomożemy Ci ustalić, czy to pluskwa.</p>
+              <input hidden ref={picker} type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>choose(e.target.files?.[0])}/>
+              {photo ? <button type="button" disabled={sending} onClick={()=>choose()}><X size={18}/> Usuń zdjęcie <span>{photo.name}</span></button>
+                : <button type="button" disabled={sending} onClick={()=>picker.current?.click()}><Camera size={19}/> Dodaj zdjęcie (opcjonalnie)</button>}
+            </div>
+            <label className="zq-agree"><input type="checkbox" name="consent" value="yes" required disabled={sending}/>Zgadzam się na kontakt telefoniczny w sprawie zgłoszenia.</label>
+            {error && <div role="alert">{error}</div>}
+            <button type="submit" className="zq-send" disabled={sending}>{sending ? "Wysyłanie…" : photo ? "Wyślij zdjęcie i poproś o kontakt" : "Poproś o szybki kontakt"}</button>
+          </form>
+          <a href="tel:+48531774225"><Phone size={17}/> Zadzwoń 531 774 225</a>
+        </>}
+      </div>
+    </dialog>
+    <style>{styles}</style>
+  </>;
 }
+
+const styles = `
+.zq-tab,#zq-panel:not([open]){display:none}
+@media(max-width:767px){
+.zq-tab{display:flex;position:fixed;right:0;top:50%;transform:translateY(-50%);flex-direction:column;align-items:center;gap:9px;min-width:44px;padding:14px calc(11px + env(safe-area-inset-right)) 14px 11px;background:#1957c6;color:white;border:1px solid #ffffff50;border-right:none;border-radius:16px 0 0 16px;box-shadow:0 4px 16px #0f38752b;z-index:90;font:700 14px/1.2 var(--font-geist-sans,Arial),sans-serif;cursor:pointer}
+.zq-tab span{writing-mode:vertical-rl}
+}
+html:has(#zq-panel[open]){overflow:hidden}
+#zq-panel{position:fixed;inset:0;margin:auto;padding:0;width:min(410px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;border:0;border-radius:23px;background:white;color:#102942;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 70px #001c4630;font:15px/1.4 var(--font-geist-sans,Arial),sans-serif}
+#zq-panel::backdrop{background:rgba(5,26,52,.52)}
+#zq-panel *{box-sizing:border-box}
+#zq-panel .zq-body{padding:24px 20px 12px}
+#zq-panel h2{color:#102942;font-size:23px;letter-spacing:-.7px;font-weight:800;line-height:1.2;margin:0 32px 7px 0}
+#zq-panel p{font-size:14px;color:#425870;margin:0 0 16px;line-height:1.4}
+#zq-panel button,#zq-panel a{font:inherit;font-weight:700;display:flex;justify-content:center;align-items:center;gap:7px;min-height:44px;cursor:pointer;text-decoration:none;color:#154fae}
+#zq-panel button{border:0;background:transparent;padding:6px}
+#zq-panel .zq-x{position:absolute;right:9px;top:10px;width:44px;border-radius:50%;background:#f2f6fc}
+#zq-panel form{display:grid;grid-template-columns:minmax(0,1fr);gap:13px}
+#zq-panel label{font-size:14px;font-weight:650}
+#zq-panel label span{font-weight:400;color:#53697e}
+#zq-panel input:not([type=checkbox]):not([type=file]){display:block;width:100%;margin-top:4px;padding:10px 12px;height:45px;border:1px solid #bdcddd;border-radius:11px;background:white;color:#102942;font:400 16px Arial,sans-serif}
+#zq-panel input:focus-visible,#zq-panel button:focus-visible{outline:2px solid #1957c6;outline-offset:2px}
+#zq-panel .zq-id{padding:12px;background:#f0f6ff;border-radius:15px}
+#zq-panel .zq-id p{margin:4px 0 9px;font-size:13px}
+#zq-panel .zq-id button{background:white;border:1px solid #c9daed;border-radius:10px;width:100%;font-size:14px}
+#zq-panel .zq-id span{max-width:42%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#zq-panel .zq-agree{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:400;min-height:40px}
+#zq-panel input[type=checkbox]{width:22px;height:22px;flex-shrink:0;margin:0;accent-color:#1957c6}
+#zq-panel .zq-send{color:white;background:#1957c6;border-radius:13px;width:100%;min-height:49px}
+#zq-panel a{margin-top:4px;font-size:14px}
+#zq-panel [role=alert]{color:#a12727;font-size:14px}
+#zq-panel .zq-done{text-align:center;padding:24px 0 10px}
+#zq-panel .zq-done svg{margin:0 auto 15px}
+#zq-panel .zq-done h2{margin:0 0 10px}
+#zq-panel button:disabled{opacity:.65}
+@media(prefers-reduced-motion:no-preference){
+#zq-panel[open]{animation:zqIn .28s cubic-bezier(.22,.8,.25,1)}
+@keyframes zqIn{from{transform:translateX(110vw)}to{transform:translateX(0)}}
+}
+`;
