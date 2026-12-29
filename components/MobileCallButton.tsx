@@ -1,10 +1,48 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Camera, CheckCircle, Phone, X } from "lucide-react";
 
 export default function MobileCallButton() {
   const panel = useRef<HTMLDialogElement>(null);
+  const tab = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const button = tab.current;
+    if (!button) return;
+    const mobile = window.matchMedia("(max-width:767px)");
+    let frame = 0;
+    function measure() {
+      frame = 0;
+      const group = document.querySelector<HTMLElement>(".zph .zp-actions, .zp-actions");
+      const passed = group && group.getClientRects().length
+        ? group.getBoundingClientRect().bottom <= 0
+        : window.scrollY >= window.innerHeight;
+      button?.classList.toggle("zq-tab-ready", mobile.matches && passed);
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    const hero = document.querySelector(".zph");
+    if (hero) observer.observe(hero);
+    window.addEventListener("scroll", schedule, {passive:true});
+    window.addEventListener("resize", schedule);
+    window.addEventListener("pageshow", schedule);
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("pageshow", schedule);
+      cancelAnimationFrame(frame);
+      button.classList.remove("zq-tab-ready");
+    };
+  }, [pathname]);
   const picker = useRef<HTMLInputElement>(null);
   const busy = useRef(false);
   const [photo, setPhoto] = useState<File | null>(null);
@@ -72,9 +110,9 @@ export default function MobileCallButton() {
   }
 
   return <>
-    <button className="zq-tab" type="button" aria-haspopup="dialog" aria-controls="zq-panel"
+    <button ref={tab} className="zq-tab" type="button" aria-haspopup="dialog" aria-controls="zq-panel"
       onClick={() => panel.current?.showModal()}>
-      <Phone size={19} aria-hidden="true"/><span>Szybki kontakt</span>
+      <Phone size={16} aria-hidden="true"/><span>Kontakt</span>
     </button>
     <dialog ref={panel} id="zq-panel" aria-labelledby="zq-title"
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
@@ -118,7 +156,10 @@ export default function MobileCallButton() {
 const styles = `
 .zq-tab,#zq-panel:not([open]){display:none}
 @media(max-width:767px){
-.zq-tab{display:flex;position:fixed;right:0;top:50%;transform:translateY(-50%);flex-direction:column;align-items:center;gap:9px;min-width:44px;padding:14px calc(11px + env(safe-area-inset-right)) 14px 11px;background:#1957c6;color:white;border:1px solid #ffffff50;border-right:none;border-radius:16px 0 0 16px;box-shadow:0 4px 16px #0f38752b;z-index:90;font:700 14px/1.2 var(--font-geist-sans,Arial),sans-serif;cursor:pointer}
+.zq-tab.zq-tab-ready{display:flex;position:fixed;right:0;top:50%;transform:translateY(-50%);flex-direction:column;align-items:center;justify-content:center;gap:7px;isolation:isolate;box-sizing:border-box;width:calc(44px + env(safe-area-inset-right,0px));min-width:44px;height:112px;padding:0 env(safe-area-inset-right,0px) 0 12px;background:transparent;color:#fff;border:0;z-index:90;font:650 13px/1.1 var(--font-geist-sans,Arial),sans-serif;cursor:pointer;touch-action:manipulation}
+.zq-tab.zq-tab-ready::before{content:"";position:absolute;inset:0 0 0 12px;z-index:-1;background:#102942;border-radius:11px 0 0 11px;box-shadow:0 3px 12px #10294224}
+.zq-tab.zq-tab-ready:active::before{background:#1957c6}
+.zq-tab.zq-tab-ready:focus-visible{outline:2px solid #1957c6;outline-offset:2px}
 .zq-tab span{writing-mode:vertical-rl}
 }
 html:has(#zq-panel[open]){overflow:hidden}
