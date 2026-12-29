@@ -62,7 +62,7 @@ layer.innerHTML='<div style="width:152px;height:152px;position:absolute;top:50%;
 '<path d="M-21 -20 Q-21 -39 -12 -36 Q0 -26 12 -36 Q21 -39 21 -20 Q0 -6 -21 -20" fill="url(#head)" stroke="#722309"/></g>'+
 '<g id="mark" opacity="0" fill="#0c2d42"><ellipse cy="16" rx="29" ry="37"/><ellipse cy="-20" rx="22" ry="13"/><circle cy="-38" r="11"/><g stroke="#0c2d42" stroke-width="5" stroke-linecap="round" fill="none"><path d="M-6 -44l-9 -10m21 10 9 -10M-18 -16l-16 -7 -3 -11M18 -16l16 -7 3 -11M-22 0l-17 -3 -7 9M22 0l17 -3 7 9M-24 21l-14 8 -3 14M24 21l14 8 3 14"/></g><path d="M-31 6Q0 15 31 6M-31 21Q0 30 31 21M-26 35Q0 44 26 35M-24 -10Q0 0 24 -10" stroke="white" fill="none" stroke-width="3"/></g></g>'+
 '<g stroke="#1857bd" fill="none" stroke-width="10" stroke-linecap="round"><circle id="ring" r="76" transform="rotate(-135)" stroke-dasharray="478" stroke-dashoffset="478"/><g id="slash" stroke-dasharray="154" stroke-dashoffset="154"><path d="M-54 -54L54 54" stroke="white" stroke-width="16"/><path d="M-54 -54L54 54"/></g></g></svg></div>';
-const cover=document.createElement("div");cover.style.cssText="position:absolute;top:50%;left:50%;margin:-74px;width:148px;height:148px;border-radius:50%;background:white;z-index:0";layer.appendChild(cover);(layer.firstChild as HTMLElement).style.zIndex=1;
+const cover=document.createElement("div");cover.style.cssText="position:absolute;top:50%;left:50%;margin:-74px;width:148px;height:148px;border-radius:50%;background:white;z-index:0";layer.appendChild(cover);(layer.firstChild as HTMLElement).style.zIndex="1";
 
 const box=layer.firstElementChild as HTMLElement;
 const get=(id:string)=>layer.querySelector<SVGElement>('#'+id)!;
