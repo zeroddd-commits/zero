@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Camera, CheckCircle, Phone, X } from "lucide-react";
+import { Camera, CheckCircle, MessageCircle, Phone, X } from "lucide-react";
 
 export default function MobileCallButton() {
   const panel = useRef<HTMLDialogElement>(null);
@@ -110,9 +110,9 @@ export default function MobileCallButton() {
   }
 
   return <>
-    <button ref={tab} className="zq-tab" type="button" aria-haspopup="dialog" aria-controls="zq-panel"
+    <button ref={tab} className="zq-tab" aria-label="Otwórz formularz szybkiego kontaktu" type="button" aria-haspopup="dialog" aria-controls="zq-panel"
       onClick={() => panel.current?.showModal()}>
-      <Phone size={16} aria-hidden="true"/><span>Kontakt</span>
+      <MessageCircle size={26} strokeWidth={2.1} aria-hidden="true"/>
     </button>
     <dialog ref={panel} id="zq-panel" aria-labelledby="zq-title"
       onClick={e => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
@@ -156,11 +156,26 @@ export default function MobileCallButton() {
 const styles = `
 .zq-tab,#zq-panel:not([open]){display:none}
 @media(max-width:767px){
-.zq-tab.zq-tab-ready{display:flex;position:fixed;right:0;top:50%;transform:translateY(-50%);flex-direction:column;align-items:center;justify-content:center;gap:7px;isolation:isolate;box-sizing:border-box;width:calc(44px + env(safe-area-inset-right,0px));min-width:44px;height:112px;padding:0 env(safe-area-inset-right,0px) 0 12px;background:transparent;color:#fff;border:0;z-index:90;font:650 13px/1.1 var(--font-geist-sans,Arial),sans-serif;cursor:pointer;touch-action:manipulation}
-.zq-tab.zq-tab-ready::before{content:"";position:absolute;inset:0 0 0 12px;z-index:-1;background:#102942;border-radius:11px 0 0 11px;box-shadow:0 3px 12px #10294224}
-.zq-tab.zq-tab-ready:active::before{background:#1957c6}
-.zq-tab.zq-tab-ready:focus-visible{outline:2px solid #1957c6;outline-offset:2px}
-.zq-tab span{writing-mode:vertical-rl}
+.zq-tab.zq-tab-ready{
+  display:grid;place-items:center;position:fixed;z-index:90;top:70%;
+  right:calc(12px + env(safe-area-inset-right,0px));transform:translateY(-50%);
+  box-sizing:border-box;width:52px;height:52px;padding:0;margin:0;
+  background:#fff;color:#102942;border:1px solid #dfe9f3;border-radius:50%;
+  box-shadow:0 4px 16px #10294224,0 1px 3px #10294210;
+  cursor:pointer;touch-action:manipulation;
+}
+.zq-tab.zq-tab-ready svg{display:block;width:26px;height:26px}
+.zq-tab.zq-tab-ready::after,.zq-tab.zq-tab-ready::before{
+  content:"";position:absolute;top:0;right:0;width:14px;height:14px;
+  pointer-events:none;box-sizing:border-box;border-radius:50%;
+}
+.zq-tab.zq-tab-ready::after{background:#099873;border:2px solid white}
+.zq-tab.zq-tab-ready:active{background:#edf5ff}
+.zq-tab.zq-tab-ready:focus-visible{outline:3px solid #1957c6;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .zq-tab.zq-tab-ready::before{background:#099873;animation:zq-dot-pulse 2.4s ease-out infinite}
+ @keyframes zq-dot-pulse{0%{opacity:.32;transform:scale(.9)}70%,100%{opacity:0;transform:scale(1.95)}}
+}
 }
 html:has(#zq-panel[open]){overflow:hidden}
 #zq-panel{position:fixed;inset:0;margin:auto;padding:0;width:min(410px,94vw);max-width:94vw;max-height:92vh;max-height:92dvh;border:0;border-radius:23px;background:white;color:#102942;overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 70px #001c4630;font:15px/1.4 var(--font-geist-sans,Arial),sans-serif}
