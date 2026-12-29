@@ -100,7 +100,7 @@ export default function Guide({ guide, chapters, faq }: {
           <div className="pg-actions">
             <a href="tel:+48531774225"><Phone size={20} aria-hidden />531 774 225</a>
             <strong><Phone size={20} aria-hidden />531 774 225</strong>
-            <Link href="/#cennik">Zobacz cennik <ArrowRight size={17} aria-hidden /></Link>
+            <Link href="/#cennik">Cennik <ArrowRight size={17} aria-hidden /></Link>
           </div>
         </section>
         <section id="poradniki">
