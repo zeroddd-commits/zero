@@ -118,9 +118,9 @@ function tick(now:number){
  if(reduced.matches){end("Ograniczenie ruchu");return}
  if(previous!==undefined) elapsed+=Math.min(80,Math.max(0,now-previous));
  previous=now;
- if(elapsed>=3500){complete("Koniec");return}
- if(demo) badge.textContent="V4 · "+(elapsed/1000).toFixed(2)+" / 3,50 s";
- try {draw(elapsed/1.4)} catch {end("Błąd rysowania");return}
+ if(elapsed>=2500){complete("Koniec");return}
+ if(demo) badge.textContent="V4 · "+(elapsed/1000).toFixed(2)+" / 2,50 s";
+ try {draw(elapsed)} catch {end("Błąd rysowania");return}
  frame=requestAnimationFrame(tick);
 }
 draw(0);
