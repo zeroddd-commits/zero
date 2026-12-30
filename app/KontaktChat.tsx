@@ -157,7 +157,7 @@ export default function KontaktChat() {
               </form>
             </>
           )}
-          <a href="tel:+48572512543">Zadzwoń teraz · 572 512 543</a>
+          <a href="tel:+48531774225">Zadzwoń teraz · 531 774 225</a>
         </div>
       </section>
     </aside>,
